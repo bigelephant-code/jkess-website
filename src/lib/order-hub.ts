@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { ValidatedCheckout } from './paypal-checkout'
 import type { PayPalOrderDetails } from './paypal-server'
 import { getPayPalOrder, PayPalVerificationError, verifyCompletedPayPalOrder } from './paypal-server'
-import { getOrderHubDrafts, removeOrderHubDraft, listStoredPaidOrders, saveOrderHubDraft, type StoredOrderRecord } from './order-store'
+import { saveRegisterDraft, getOrderHubDrafts, removeOrderHubDraft, listStoredPaidOrders, saveOrderHubDraft, type StoredOrderRecord } from './order-store'
 import { sandboxUsesProductionHub } from './checkout-environment'
 import { getCurrency, isSupportedPaymentCurrency } from './shipping-zones'
 
@@ -13,6 +13,10 @@ export class OrderHubSyncError extends Error {
 export type HubPayload = Record<string, unknown> & { orderNumber: string; paypalOrderId: string }
 
 export async function syncOrderToHub(payload: HubPayload) {
+  if (process.env.ORDER_REGISTER_CENTRAL_ADMIN==='1') {
+    if((process.env.ORDER_REGISTER_READ_TOKEN||'').length<32)throw new OrderHubSyncError(503,'register_not_configured')
+    return false
+  }
   const url = process.env.JKBMS_ORDER_HUB_URL || ''
   const secret = process.env.JKBMS_ORDER_HUB_SECRET || ''
   if (sandboxUsesProductionHub(process.env.PAYPAL_ENVIRONMENT || process.env.PAYPAL_ENV, url)) {
@@ -50,6 +54,9 @@ export function checkoutHubPayload(checkout: ValidatedCheckout, order: PayPalOrd
 
 export async function fileCheckoutDraft(checkout: ValidatedCheckout, order: PayPalOrderDetails) {
   const payload = checkoutHubPayload(checkout, order)
+  if((process.env.ORDER_REGISTER_READ_TOKEN||'').length>=32){
+    await saveRegisterDraft({orderNumber:checkout.orderNumber,createdAt:order.create_time||new Date().toISOString(),customer:checkout.customer,items:checkout.items})
+  }
   if (await syncOrderToHub(payload)) await saveOrderHubDraft(payload.paypalOrderId, payload)
 }
 
@@ -69,6 +76,7 @@ export function verifyReconcileRequest(request: Request, raw: string) {
 }
 
 export async function syncStoredOrder(record: StoredOrderRecord) {
+  if(process.env.ORDER_REGISTER_CENTRAL_ADMIN==='1' && (process.env.ORDER_REGISTER_READ_TOKEN||'').length>=32)return
   if (!isSupportedPaymentCurrency(record.currency)) throw new OrderHubSyncError(409, 'unsupported_record_currency')
   const verified = await verifyCompletedPayPalOrder({ paypalOrderId: record.paypalOrderId, orderNumber: record.orderNumber, expectedTotalCents: Math.round(Number(record.amount) * 100), expectedCurrency: record.currency })
   try { await syncVerifiedPayment(verified.order); return } catch (error) { if (!(error instanceof OrderHubSyncError) || error.status !== 404) throw error }

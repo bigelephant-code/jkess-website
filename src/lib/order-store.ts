@@ -10,6 +10,7 @@ import { selectOrderStorageConfig } from '@/lib/checkout-environment'
 import { validAffiliateSource, type AttributedAffiliateSource } from '@/lib/affiliate-link-source'
 import { enqueueAffiliatePaid, type AffiliatePaidTask } from '@/lib/affiliate-report-queue'
 import { enqueueAffiliateRefund, type AffiliateRefundTask } from '@/lib/affiliate-refund-queue'
+import { readRegisterPage } from './read-register-page'
 import { randomBytes } from 'node:crypto'
 import type { CheckoutFxQuote } from './checkout-fx-quote'
 import type { RefundedOrderReference } from './paypal-refund-validation'
@@ -87,8 +88,8 @@ function redisConfiguration() {
   return config
 }
 
-async function redisCommand<T = unknown>(command: Array<string | number>) {
-  const { url, token } = redisConfiguration()
+async function redisCommand<T = unknown>(command: Array<string | number>, config?: { url: string; token: string }) {
+  const { url, token } = config ?? redisConfiguration()
   const response = await fetch(url, {
     method: 'POST',
     headers: {
@@ -97,6 +98,7 @@ async function redisCommand<T = unknown>(command: Array<string | number>) {
     },
     body: JSON.stringify(command),
     cache: 'no-store',
+    ...(config === undefined ? {} : { redirect: 'error' as const, signal: AbortSignal.timeout(10000) }),
   })
 
   const payload = (await response.json().catch(() => null)) as RedisResponse<T> | null
@@ -174,7 +176,10 @@ export async function saveRefundedOrderReference(reference: RefundedOrderReferen
 }
 
 export async function queueVerifiedRefund(input: AffiliateRefundTask) {
-  return enqueueAffiliateRefund((command) => redisCommand(command), input)
+  const result=await enqueueAffiliateRefund((command) => redisCommand(command), input)
+  // Full refunds supersede earlier partial refunds. Webhook replays keep the same disposition.
+  await redisCommand([input.action==='cancel'?'HSET':'HSETNX','jkess:register:refunds',input.orderNumber,input.action==='cancel'?'REFUNDED':'PARTIALLY_REFUNDED'])
+  return result
 }
 
 export async function saveCheckoutFxQuote(quote: CheckoutFxQuote) {
@@ -420,6 +425,44 @@ export async function getOrderHubDrafts() {
   if (!ids.length) return []
   const values = await redisCommand<Array<string | null>>(['MGET', ...ids.map(id => `jkess:hub:${id}`)])
   return values.filter((value): value is string => !!value).map(value => JSON.parse(value) as Record<string, unknown> & { orderNumber: string; paypalOrderId: string })
+}
+
+type RegisterDraft = {
+  orderNumber:string; createdAt:string; customer:StoredOrderCustomer;
+  items:{name:string;variant?:string;quantity:number}[]
+}
+const registerDraftKey=(number:string)=>'jkess:register:draft:'+number
+export async function saveRegisterDraft(draft:RegisterDraft){
+  await redisPipeline([
+    ['SET', registerDraftKey(draft.orderNumber), JSON.stringify(draft)],
+    ['ZADD','jkess:register:drafts',Date.parse(draft.createdAt),draft.orderNumber],
+  ])
+}
+
+export async function registerOrders(offset:number,count:number){
+  const token = process.env.JKESS_REGISTER_REDIS_READ_ONLY_TOKEN
+  const url = process.env.JKESS_REGISTER_REDIS_URL
+  let config: { url: string; token: string }
+  if (url || token) {
+    if (!url || !token || !/^https:\/\/[a-z0-9-]+\.upstash\.io\/?$/.test(url) ||
+        process.env.PAYPAL_ENVIRONMENT === 'sandbox' || process.env.PAYPAL_ENV === 'sandbox')
+      throw new OrderStoreConfigurationError('Invalid production register configuration.')
+    config = { url, token }
+  } else {
+    config = redisConfiguration()
+  }
+  const page = await readRegisterPage(<T>(cmd: (string | number)[]) => redisCommand<T>(cmd, config), offset, count)
+  return page.map(({number, paid, draft, refund})=>{
+    if(paid){
+      const o=JSON.parse(paid) as StoredOrderRecord
+      return {number,detail:{'电话':o.customer.phone||'','收件地址':o.customer.address||Object.values(o.shippingAddress||{}).filter(Boolean).join(', '),'订单金额':o.amount+' '+o.currency,'支付订单号':o.paypalOrderId,'买家留言':o.customer.notes||''},orderedAt:o.createdAt,name:o.customer.name||o.payerName,company:o.customer.company,email:o.customer.email||o.payerEmail,
+        lines:o.items.map(l=>({model:l.sku||l.name,quantity:l.quantity})),status:refund||o.status,paid:!refund && o.status==='COMPLETED',shipped:false,actual:'',tracking:'',carrier:'',notes:o.customer.notes||''}
+    }
+    if(!draft)throw Error('Missing indexed order')
+    const o=JSON.parse(draft) as RegisterDraft
+    return {number,detail:{'电话':o.customer.phone||'','收件地址':o.customer.address||'','买家留言':o.customer.notes||''},orderedAt:o.createdAt,name:o.customer.name,company:o.customer.company,email:o.customer.email,
+      lines:o.items.map(l=>({model:l.variant||l.name,quantity:l.quantity})),status:'CREATED',paid:false,shipped:false,actual:'',tracking:'',carrier:'',notes:o.customer.notes||''}
+  })
 }
 
 export async function listStoredPaidOrders(offset: number, count: number) {

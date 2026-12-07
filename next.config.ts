@@ -51,6 +51,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/downloads/:path+.:ext(pdf|docx|doc|xlsx|xls|pptx|ppt|zip|rar|7z)",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex",
+          },
+        ],
+      },
     ];
   },
 };

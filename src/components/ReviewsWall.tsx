@@ -36,6 +36,8 @@ const reviews: Review[] = [
 ]
 
 const colors = ['#ff6b6b', '#339af0', '#20c997', '#f06595', '#ff922b', '#7048e8', '#22c55e', '#eab308']
+const rowOneReviews = reviews.slice(0, 10)
+const rowTwoReviews = reviews.slice(10)
 
 export default function ReviewsWall() {
   return (
@@ -45,7 +47,7 @@ export default function ReviewsWall() {
         {/* Row 1: scroll right to left */}
         <div className="relative overflow-hidden">
           <div className="flex gap-5 animate-scroll-left" style={{ animationDuration: '50s' }}>
-            {[...reviews, ...reviews].map((review, i) => (
+            {[...rowOneReviews, ...rowOneReviews].map((review, i) => (
               <ReviewCard key={`r1-${i}`} review={review} index={i} />
             ))}
           </div>
@@ -54,8 +56,8 @@ export default function ReviewsWall() {
         {/* Row 2: scroll left to right */}
         <div className="relative overflow-hidden">
           <div className="flex gap-5 animate-scroll-right" style={{ animationDuration: '50s' }}>
-            {[...reviews, ...reviews].map((review, i) => (
-              <ReviewCard key={`r2-${i}`} review={review} index={i} />
+            {[...rowTwoReviews, ...rowTwoReviews].map((review, i) => (
+              <ReviewCard key={`r2-${i}`} review={review} index={i + 10} />
             ))}
           </div>
         </div>
@@ -95,12 +97,8 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
       </div>
 
       {/* Bottom: stars */}
-      <div className="flex items-center gap-0.5 mt-4">
-        {[...Array(5)].map((_, si) => (
-          <svg key={si} width="14" height="14" viewBox="0 0 24 24" fill="#1f2937">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-          </svg>
-        ))}
+      <div className="mt-4 text-sm leading-none tracking-[0.12em] text-gray-800" aria-label="5 out of 5 stars">
+        ★★★★★
       </div>
     </div>
   )

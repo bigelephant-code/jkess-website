@@ -78,30 +78,6 @@ export const jkessOfferShippingDetails = [
   },
 ]
 
-export const jkessMerchantShippingPolicy = {
-  '@id': merchantShippingPolicyId,
-  '@type': 'MerchantShippingPolicy',
-  name: 'JKESS direct checkout shipping policy',
-  url: absoluteUrl('/shipping-policy'),
-  description:
-    'EU delivery addresses receive free standard shipping. The United States, supported Southeast Asia, Japan, South Korea, and listed Middle East destinations use a flat $150 shipping charge per order. Other destinations require a shipping quote before online payment.',
-  shippingDestination: [definedRegion(euCountries), definedRegion(flatRateCountries)],
-  additionalProperty: [
-    {
-      '@type': 'PropertyValue',
-      name: 'Quote-only destinations',
-      value:
-        'Destinations outside the current direct-checkout country lists are reviewed separately through Request a Quote before payment.',
-    },
-    {
-      '@type': 'PropertyValue',
-      name: 'Duties and taxes',
-      value:
-        'Import duties, taxes, customs clearance fees, brokerage charges, and destination-country compliance costs are not included unless expressly stated in checkout or quotation terms.',
-    },
-  ],
-}
-
 export const jkessMerchantReturnPolicy = {
   '@id': merchantReturnPolicyId,
   '@type': 'MerchantReturnPolicy',
@@ -136,7 +112,7 @@ export const jkessMerchantReturnPolicy = {
 
 export const jkessOrganization = {
   '@id': organizationId,
-  '@type': ['Organization', 'LocalBusiness', 'ManufacturingBusiness'],
+  '@type': 'Organization',
   name: companyProfile.brandName,
   legalName: companyProfile.companyName,
   alternateName: 'JKBMS',

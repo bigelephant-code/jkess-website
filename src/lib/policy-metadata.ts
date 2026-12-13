@@ -1,4 +1,4 @@
-import { buildPageMetadata } from '@/lib/seo'
+import { buildPageMetadata, policyIndexableSeoLocales } from '@/lib/seo'
 import { getPolicy, type PolicySlug } from '@/lib/policies'
 
 export function buildPolicyMetadata(lang: string, slug: PolicySlug) {
@@ -15,5 +15,6 @@ export function buildPolicyMetadata(lang: string, slug: PolicySlug) {
       'energy storage terms',
     ],
     image: '/images/jkess-logo.png',
+    indexableLocales: policyIndexableSeoLocales,
   })
 }

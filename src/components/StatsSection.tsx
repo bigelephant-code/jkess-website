@@ -14,32 +14,12 @@ interface StatsData {
 }
 
 function StaggerText({ text, className }: { text: string; className?: string }) {
-  const shouldReduceMotion = useReducedMotion()
-
   return (
-    <motion.span
-      className={`flex group cursor-default ${className || ''}`}
-      initial="rest"
-      animate="rest"
-      variants={{
-        rest: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
-        hover: { transition: { staggerChildren: 0.025 } },
-      }}
-      whileHover={shouldReduceMotion ? undefined : 'hover'}
+    <span
+      className={`block cursor-default opacity-60 transition-all duration-200 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:via-purple-500 group-hover:to-pink-500 group-hover:bg-clip-text group-hover:text-transparent group-hover:opacity-100 ${className || ''}`}
     >
-      {(text || '').split('').map((char, index) => (
-        <motion.span
-          key={`${char}-${index}`}
-          className="inline-block transition-all duration-200 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:via-purple-500 group-hover:to-pink-500 group-hover:bg-clip-text group-hover:text-transparent group-hover:opacity-100 opacity-50"
-          variants={{
-            rest: { y: 0, transition: { duration: 0.2 } },
-            hover: { y: -2, transition: { duration: 0.2 } },
-          }}
-        >
-          {char === ' ' ? '\u00A0' : char}
-        </motion.span>
-      ))}
-    </motion.span>
+      {text}
+    </span>
   )
 }
 

@@ -297,6 +297,57 @@ export async function getInventorySnapshot(): Promise<InventorySnapshot> {
   ) as InventorySnapshot
 }
 
+/**
+ * Bounded-timeout, read-only inventory lookup for static/ISR structured data.
+ * Never performs writes or sets `cache: 'no-store'`, falling back cleanly to
+ * INITIAL_INVENTORY so public product pages stay fast and cacheable while
+ * client-side `/api/inventory` keeps live stock accurate.
+ */
+export async function getInventorySnapshotForStructuredData(
+  timeoutMs = 1500
+): Promise<InventorySnapshot> {
+  const config = selectOrderStorageConfig({
+    paypalEnvironment: process.env.PAYPAL_ENVIRONMENT || process.env.PAYPAL_ENV,
+    productionUrl: process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL,
+    productionToken: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN,
+    sandboxUrl: process.env.JKESS_SANDBOX_UPSTASH_REDIS_REST_URL,
+    sandboxToken: process.env.JKESS_SANDBOX_UPSTASH_REDIS_REST_TOKEN,
+  })
+  if (!config) {
+    return { ...INITIAL_INVENTORY }
+  }
+
+  try {
+    const response = await fetch(config.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify([
+        'MGET',
+        ...managedInventorySlugs.map((slug) => key.inventory(slug)),
+      ]),
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(timeoutMs),
+    })
+
+    const payload = (await response.json().catch(() => null)) as RedisResponse<Array<string | number | null>> | null
+    if (!response.ok || !payload || payload.error || !Array.isArray(payload.result)) {
+      return { ...INITIAL_INVENTORY }
+    }
+
+    return Object.fromEntries(
+      managedInventorySlugs.map((slug, index) => [
+        slug,
+        normalizedInventory(payload.result?.[index], INITIAL_INVENTORY[slug]),
+      ])
+    ) as InventorySnapshot
+  } catch {
+    return { ...INITIAL_INVENTORY }
+  }
+}
+
 export async function decrementInventoryForPaidOrder(
   orderNumber: string,
   items: Array<Pick<StoredOrderItem, 'sku' | 'quantity'>>

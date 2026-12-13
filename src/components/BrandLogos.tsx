@@ -4,8 +4,11 @@ import Image from 'next/image'
 import { useTranslate } from '@/i18n/client'
 
 const brandLogos = Array.from({ length: 15 }, (_, i) => ({
+  id: i + 1,
   src: `/images/brands-processed/brand-${i + 1}.png`,
 }))
+const rowOneLogos = brandLogos.slice(0, 8)
+const rowTwoLogos = brandLogos.slice(8)
 
 export default function BrandLogos() {
   const t = useTranslate()
@@ -15,7 +18,7 @@ export default function BrandLogos() {
         <div className="relative">
           <div className="relative overflow-hidden py-4">
             <div className="flex gap-16 animate-scroll-left">
-              {[...brandLogos, ...brandLogos].map((logo, i) => (
+              {[...rowOneLogos, ...rowOneLogos].map((logo, i) => (
                 <div
                   key={`row1-${i}`}
                   className="flex-shrink-0 w-28 h-14 md:w-36 md:h-16 flex items-center justify-center"
@@ -23,7 +26,7 @@ export default function BrandLogos() {
                   <div className="relative w-full h-full flex items-center justify-center">
                     <Image
                       src={logo.src}
-                      alt={`Partner ${(i % 15) + 1}`}
+                      alt={`Partner ${logo.id}`}
                       fill
                       className="object-contain"
                       sizes="144px"
@@ -37,7 +40,7 @@ export default function BrandLogos() {
 
           <div className="relative overflow-hidden py-4">
             <div className="flex gap-16 animate-scroll-right">
-              {[...brandLogos, ...brandLogos].map((logo, i) => (
+              {[...rowTwoLogos, ...rowTwoLogos].map((logo, i) => (
                 <div
                   key={`row2-${i}`}
                   className="flex-shrink-0 w-28 h-14 md:w-36 md:h-16 flex items-center justify-center"
@@ -45,7 +48,7 @@ export default function BrandLogos() {
                   <div className="relative w-full h-full flex items-center justify-center">
                     <Image
                       src={logo.src}
-                      alt={`Partner ${(i % 15) + 1}`}
+                      alt={`Partner ${logo.id}`}
                       fill
                       className="object-contain"
                       sizes="144px"

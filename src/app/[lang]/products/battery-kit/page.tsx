@@ -6,7 +6,7 @@ import {
   productIndexableSeoLocales,
 } from '@/lib/seo'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 const PRODUCT_SLUG = 'battery-kit'
 const PRODUCT_PATH = `/products/${PRODUCT_SLUG}`

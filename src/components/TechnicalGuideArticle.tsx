@@ -8,10 +8,10 @@ import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import {
   canonicalSeoPath,
-  defaultIndexableSeoLocales,
   isSeoLocaleIndexable,
   localizedSeoPath,
   pageLanguageAlternates,
+  technicalGuideIndexableSeoLocales,
 } from '@/lib/seo'
 import { getLocalizedUiCopy } from '@/lib/localized-ui'
 
@@ -42,8 +42,8 @@ function guideKeywords(guide: TechnicalGuide) {
 
 export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string): Metadata {
   const path = `/guides/${guide.slug}`
-  const canonical = absoluteUrl(canonicalSeoPath(lang, path, defaultIndexableSeoLocales))
-  const indexable = isSeoLocaleIndexable(lang, defaultIndexableSeoLocales)
+  const canonical = absoluteUrl(canonicalSeoPath(lang, path, technicalGuideIndexableSeoLocales))
+  const indexable = isSeoLocaleIndexable(lang, technicalGuideIndexableSeoLocales)
 
   return {
     title: `${guide.seoTitle} | JKESS`,
@@ -51,7 +51,7 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
     keywords: guideKeywords(guide),
     alternates: {
       canonical,
-      languages: pageLanguageAlternates(path, defaultIndexableSeoLocales),
+      languages: pageLanguageAlternates(path, technicalGuideIndexableSeoLocales),
     },
     robots: {
       index: indexable,
@@ -252,7 +252,12 @@ export default function TechnicalGuideArticle({
                     </div>
                   ))}
                 </div>
-                <Link href={localizedSeoPath(lang, '/shipping-quote')} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100">
+                {guide.relatedProducts.includes('high-voltage-kit') && (
+                  <Link href={localizedSeoPath(lang, '/products/high-voltage-kit')} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-5 py-3 text-sm font-bold text-black transition hover:bg-green-400">
+                    Explore High Voltage BMS Kit <ArrowRight size={16} />
+                  </Link>
+                )}
+                <Link href={localizedSeoPath(lang, '/shipping-quote')} className={`${guide.relatedProducts.includes('high-voltage-kit') ? 'mt-3' : 'mt-7'} inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100`}>
                   {ui.requestProjectQuote} <ArrowRight size={16} />
                 </Link>
               </aside>

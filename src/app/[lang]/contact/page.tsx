@@ -1,27 +1,28 @@
-import { buildPageMetadata, localizedSeoPath } from '@/lib/seo'
+import { getCorePageCopy } from '@/lib/core-page-metadata'
+import { buildPageMetadata, coreLocalizedSeoLocales, localizedSeoPath } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jkessOrganization, jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import ContactPageClient from './client'
 
-export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return params.then(({ lang }) =>
-    buildPageMetadata({
-      lang,
-      path: '/contact',
-      title: 'Contact JKESS | Energy Storage Project Inquiry',
-      description:
-        'Contact JKESS for battery kit, BMS, high voltage kit, and commercial energy storage cabinet project inquiries.',
-      keywords: [
-        'contact JKESS',
-        'energy storage inquiry',
-        'battery kit supplier',
-        'BMS supplier China',
-        'commercial ESS quote',
-      ],
-      image: '/images/contact-banner-bg.webp',
-    })
-  )
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  const copy = await getCorePageCopy(lang, 'contact')
+  return buildPageMetadata({
+    lang,
+    path: '/contact',
+    title: copy.title,
+    description: copy.description,
+    keywords: [
+      'contact JKESS',
+      'energy storage inquiry',
+      'battery kit supplier',
+      'BMS supplier China',
+      'commercial ESS quote',
+    ],
+    image: '/images/contact-banner-bg.webp',
+    indexableLocales: coreLocalizedSeoLocales,
+  })
 }
 
 function contactJsonLd(lang: string) {

@@ -1,14 +1,71 @@
 import type { NextConfig } from "next";
 
+const LOCALE_SEGMENT = ":lang(en|de|fr|es|it|nl|pt|sv|da|fi|pl|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|ru|uk|fa|tr)";
+
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 640, 750, 828, 1080, 1200, 1600, 1920],
     imageSizes: [32, 48, 64, 80, 96, 128, 256, 384],
     qualities: [60, 70, 72, 75, 85],
     minimumCacheTTL: 2678400,
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/images/6u-battery-kit/:path*",
+        destination: "/images/6u-kit/:path*",
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      {
+        source: "/applications",
+        destination: "/commercial-energy-storage",
+        statusCode: 301,
+      },
+      {
+        source: `/${LOCALE_SEGMENT}/applications`,
+        destination: "/commercial-energy-storage",
+        statusCode: 301,
+      },
+      {
+        source: "/guides",
+        destination: "/news",
+        statusCode: 301,
+      },
+      {
+        source: `/${LOCALE_SEGMENT}/guides`,
+        destination: "/news",
+        statusCode: 301,
+      },
+      {
+        source: "/solutions",
+        destination: "/commercial-energy-storage",
+        statusCode: 301,
+      },
+      {
+        source: `/${LOCALE_SEGMENT}/solutions`,
+        destination: "/commercial-energy-storage",
+        statusCode: 301,
+      },
+      {
+        source: "/quote-preparation",
+        destination: "/shipping-quote",
+        statusCode: 301,
+      },
+      {
+        source: `/${LOCALE_SEGMENT}/quote-preparation`,
+        destination: "/shipping-quote",
+        statusCode: 301,
+      },
+    ];
   },
   async headers() {
     return [

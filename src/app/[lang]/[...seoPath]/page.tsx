@@ -10,14 +10,15 @@ import {
   nonBrandLandingPages,
   type NonBrandLandingPage,
 } from '@/lib/non-brand-pages'
-import { localizedSeoPath } from '@/lib/seo'
 import {
   canonicalSeoPath,
-  defaultIndexableSeoLocales,
   isSeoLocaleIndexable,
+  localizedSeoPath,
+  nonBrandPageIndexableSeoLocales,
   pageLanguageAlternates,
 } from '@/lib/seo'
-import { absoluteUrl, siteUrl } from '@/lib/site'
+import { resolveNonBrandBreadcrumbItems } from '@/lib/breadcrumbs'
+import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 
 interface PageProps {
@@ -34,36 +35,6 @@ export function generateStaticParams() {
 
 function pagePath(segments: string[]) {
   return segments.join('/')
-}
-
-function breadcrumbName(segment: string) {
-  if (segment === 'europe') return 'Europe'
-  return segment
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ')
-}
-
-function breadcrumbItems(page: NonBrandLandingPage, lang: string) {
-  const segments = page.path.split('/')
-  const items = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-  ]
-
-  segments.forEach((segment, index) => {
-    const subPath = `/${segments.slice(0, index + 1).join('/')}`
-    const isCurrentPage = index === segments.length - 1
-    const matchingPage = getNonBrandLandingPage(segments.slice(0, index + 1).join('/'))
-
-    items.push({
-      '@type': 'ListItem',
-      position: index + 2,
-      name: isCurrentPage ? page.title : matchingPage?.title || breadcrumbName(segment),
-      item: absoluteUrl(canonicalSeoPath(lang, subPath)),
-    })
-  })
-
-  return items
 }
 
 function pageKeywords(page: NonBrandLandingPage) {
@@ -120,8 +91,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const page = localizeNonBrandLandingPage(sourcePage, lang)
 
   const path = `/${page.path}`
-  const canonical = absoluteUrl(canonicalSeoPath(lang, path, defaultIndexableSeoLocales))
-  const indexable = isSeoLocaleIndexable(lang, defaultIndexableSeoLocales)
+  const indexableLocales = nonBrandPageIndexableSeoLocales(sourcePage.path)
+  const canonical = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
+  const indexable = isSeoLocaleIndexable(lang, indexableLocales)
 
   return {
     title: `${page.seoTitle ?? page.title} | JKESS`,
@@ -129,7 +101,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: pageKeywords(page),
     alternates: {
       canonical,
-      languages: pageLanguageAlternates(path, defaultIndexableSeoLocales),
+      languages: pageLanguageAlternates(path, indexableLocales),
     },
     robots: {
       index: indexable,
@@ -166,7 +138,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
   const path = `/${page.path}`
-  const url = absoluteUrl(canonicalSeoPath(lang, path))
+  const indexableLocales = nonBrandPageIndexableSeoLocales(page.path)
+  const url = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
   const primaryType = page.kind === 'category' ? 'CollectionPage' : page.kind === 'guide' ? 'TechArticle' : 'WebPage'
   const ui = nonBrandUiCopy(lang)
 
@@ -229,7 +202,7 @@ function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
       primaryEntity,
       {
         '@type': 'BreadcrumbList',
-        itemListElement: breadcrumbItems(page, lang),
+        itemListElement: resolveNonBrandBreadcrumbItems(page, lang),
       },
       {
         '@type': 'ItemList',

@@ -1,32 +1,33 @@
-import { buildPageMetadata, localizedSeoPath } from '@/lib/seo'
+import { getCorePageCopy } from '@/lib/core-page-metadata'
+import { buildPageMetadata, coreLocalizedSeoLocales, localizedSeoPath } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jkessOrganization, jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import AboutPageClient from './client'
 
-export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return params.then(({ lang }) =>
-    buildPageMetadata({
-      lang,
-      path: '/about',
-      title: 'About JKESS | JKBMS Energy Storage Manufacturer',
-      description:
-        'JKESS began as a team in 2017, JKBMS was established in 2023, and the brand launched in 2024. Factory scale, global warehouses, R&D, and distributors.',
-      keywords: [
-        'about JKESS',
-        'JKBMS manufacturer',
-        'energy storage manufacturer',
-        'BMS factory',
-        'battery storage company',
-        '70,000 square meter battery factory',
-        '2.1 GWh production capacity',
-        'battery storage distributor',
-        'energy storage agent recruitment',
-        'global battery storage partner',
-      ],
-      image: '/images/company-building.webp',
-    })
-  )
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  const copy = await getCorePageCopy(lang, 'about')
+  return buildPageMetadata({
+    lang,
+    path: '/about',
+    title: copy.title,
+    description: copy.description,
+    keywords: [
+      'about JKESS',
+      'JKBMS manufacturer',
+      'energy storage manufacturer',
+      'BMS factory',
+      'battery storage company',
+      '70,000 square meter battery factory',
+      '2.1 GWh production capacity',
+      'battery storage distributor',
+      'energy storage agent recruitment',
+      'global battery storage partner',
+    ],
+    image: '/images/company-building.webp',
+    indexableLocales: coreLocalizedSeoLocales,
+  })
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {

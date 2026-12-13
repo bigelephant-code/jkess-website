@@ -5,11 +5,13 @@ import { specificationLandingPages } from '@/lib/specification-pages'
 import { technicalGuides } from '@/lib/technical-guides'
 import { absoluteUrl } from '@/lib/site'
 import {
-  authorizedDistributorIndexableSeoLocales,
-  defaultIndexableSeoLocales,
   localizedSeoPath,
+  nonBrandPageIndexableSeoLocales,
   pageLanguageAlternates,
   productIndexableSeoLocales,
+  specificationPageIndexableSeoLocales,
+  staticPathIndexableSeoLocales,
+  technicalGuideIndexableSeoLocales,
 } from '@/lib/seo'
 
 const policyPaths = [
@@ -128,14 +130,8 @@ function staticChangeFrequency(path: string): MetadataRoute.Sitemap[number]['cha
   return 'monthly'
 }
 
-function indexableSeoAlternates(path: string) {
-  return pageLanguageAlternates(path, defaultIndexableSeoLocales)
-}
-
 function staticIndexableLocales(path: string) {
-  return path === '/authorized-distributors'
-    ? authorizedDistributorIndexableSeoLocales
-    : defaultIndexableSeoLocales
+  return staticPathIndexableSeoLocales(sitemapPath(path))
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -178,15 +174,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  for (const page of [...nonBrandLandingPages, ...specificationLandingPages]) {
+  for (const page of nonBrandLandingPages) {
     const path = `/${page.path}`
-    const languageAlternates = indexableSeoAlternates(path)
+    const indexableLocales = nonBrandPageIndexableSeoLocales(page.path)
+    const languageAlternates = pageLanguageAlternates(path, indexableLocales)
     const revisedOn = nonBrandPageLastModified[page.path]
     const pageLastModified = revisedOn
       ? new Date(`${revisedOn}T00:00:00.000Z`)
       : siteLastModified
 
-    for (const locale of defaultIndexableSeoLocales) {
+    for (const locale of indexableLocales) {
       entries.push({
         url: absoluteUrl(localizedSeoPath(locale, path)),
         lastModified: pageLastModified,
@@ -200,14 +197,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  for (const page of specificationLandingPages) {
+    const path = `/${page.path}`
+    const languageAlternates = pageLanguageAlternates(path, specificationPageIndexableSeoLocales)
+    const revisedOn = nonBrandPageLastModified[page.path]
+    const pageLastModified = revisedOn
+      ? new Date(`${revisedOn}T00:00:00.000Z`)
+      : siteLastModified
+
+    for (const locale of specificationPageIndexableSeoLocales) {
+      entries.push({
+        url: absoluteUrl(localizedSeoPath(locale, path)),
+        lastModified: pageLastModified,
+        changeFrequency: 'weekly',
+        priority: 0.85,
+        images: [absoluteUrl(page.image)],
+        alternates: {
+          languages: languageAlternates,
+        },
+      })
+    }
+  }
+
   for (const guide of technicalGuides) {
     const path = `/guides/${guide.slug}`
-    const languageAlternates = indexableSeoAlternates(path)
+    const languageAlternates = pageLanguageAlternates(path, technicalGuideIndexableSeoLocales)
     // Guides carry their own revision date. Reporting the shared site date here
     // would tell crawlers the page is unchanged on the day it was edited.
     const guideLastModified = new Date(`${guide.dateModified}T00:00:00.000Z`)
 
-    for (const locale of defaultIndexableSeoLocales) {
+    for (const locale of technicalGuideIndexableSeoLocales) {
       entries.push({
         url: absoluteUrl(localizedSeoPath(locale, path)),
         lastModified: guideLastModified,

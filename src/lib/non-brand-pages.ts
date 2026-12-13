@@ -704,7 +704,7 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
       'Explore 6U and 19-inch rack battery enclosure kits for 51.2V LiFePO4 storage, telecom backup, residential solar, and modular equipment-room installations.',
     intro:
       'A rack battery enclosure is designed to place a battery module inside a standard cabinet or equipment rack. The JKESS 6U kit is intended for compact LiFePO4 assembly projects where front service access, cabinet depth, airflow, parallel expansion, and inverter communication need to be planned before installation.',
-    image: '/images/6u-battery-kit/1.webp',
+    image: '/images/6u-kit/1.webp',
     highlights: [
       { label: 'Form factor', value: '6U, 19-inch rack-mount' },
       { label: 'Nominal platform', value: '51.2V LiFePO4' },
@@ -3345,9 +3345,9 @@ const searchConsoleLandingPages: NonBrandLandingPage[] = [
     // Ranks ~3rd for "c&i ess custom sourcing" with no clicks. The old SERP
     // title ran to 68 characters and never showed the literal "C&I" the buyer
     // typed, so nothing in the result matched their query visually.
-    seoTitle: 'C&I ESS Cabinet Custom Sourcing & Manufacturing',
+    seoTitle: 'C&I ESS Cabinet Manufacturer & Custom B2B Supplier',
     description:
-      'C&I ESS cabinet custom sourcing: configuration, cooling, PCS, EMS, BMS, certification documents, lead time, and what to send for a quotation.',
+      'Factory-direct C&I ESS custom sourcing & cabinet supplier (64–261kWh, air/liquid cooling, PCS, EMS, BMS). Request a tailored B2B project quotation from JKESS.',
     intro:
       'Buyers searching for an ESS cabinet manufacturer or C&I ESS custom sourcing usually need more than a product card. A commercial cabinet quotation should define capacity, AC power, PCS, EMS, BMS, cooling, fire protection, site conditions, documentation, shipping, and installation boundary.',
     image: '/images/tness-ci-ess/main-1.webp',

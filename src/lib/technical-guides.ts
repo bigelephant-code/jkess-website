@@ -37,9 +37,9 @@ export const technicalGuides: TechnicalGuide[] = [
     slug: 'bcu-vs-bmu',
     eyebrow: 'High-voltage BMS architecture',
     title: 'BCU vs BMU: Roles in a High-Voltage Battery Management System',
-    seoTitle: 'BCU vs BMU: What a BMU Is in a Battery System',
+    seoTitle: 'BCU vs BMU Battery Guide: High-Voltage BMS Roles',
     description:
-      'A BMU (battery monitoring unit) is the module-level board in a high-voltage BMS. See how it differs from the BCU master controller and how they work together.',
+      'Learn what a BMU battery monitoring unit does vs a BCU master controller in high-voltage BMS racks, plus sizing, CAN/RS485 interfaces, and JKESS HV kits.',
     image: '/images/hv-kit/1.jpg',
     datePublished: '2026-06-29',
     dateModified: '2026-08-10',

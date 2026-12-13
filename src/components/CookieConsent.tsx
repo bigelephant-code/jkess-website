@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type SyntheticEvent } from 'react'
 import Link from 'next/link'
 import { useI18n } from '@/i18n/client'
+import { createGtagFunction } from '@/lib/analytics'
 import { localizedPath } from '@/lib/lang'
 
 const CONSENT_KEY = 'jkess-cookie-consent'
@@ -67,9 +68,7 @@ function initializeGoogleConsent() {
   if (typeof window === 'undefined') return
 
   window.dataLayer = window.dataLayer || []
-  window.gtag = window.gtag || function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
-  }
+  window.gtag = window.gtag || createGtagFunction()
 
   if (window.jkessGoogleConsentInitialized) return
   window.jkessGoogleConsentInitialized = true

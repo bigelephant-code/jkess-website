@@ -1,9 +1,10 @@
 import { products } from '@/lib/products'
 import { defaultLocale } from '@/i18n/config'
+import { getCorePageCopy } from '@/lib/core-page-metadata'
 import {
   buildPageMetadata,
   canonicalSeoPath,
-  defaultIndexableSeoLocales,
+  coreLocalizedSeoLocales,
   localizedSeoPath,
 } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
@@ -11,37 +12,39 @@ import { jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import { ProductsPageClient } from './client'
 
-export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return params.then(({ lang }) =>
-    buildPageMetadata({
-      lang,
-      path: '/products',
-      title: 'Energy Storage Products | JKESS Battery Kits and BMS',
-      description:
-        'Browse JKESS energy storage products, including LiFePO4 battery kits, 6U rack battery kits, high voltage BMS kits, and commercial ESS cabinets.',
-      keywords: [
-        'JKESS products',
-        'battery kit',
-        '6U battery kit',
-        'high voltage kit',
-        'commercial ESS cabinet',
-        'LiFePO4 storage system',
-        'Spain LiFePO4 battery kit',
-        'Austria battery kit shipping',
-        'Belgium battery storage distributor',
-        'Sweden commercial energy storage',
-        'Denmark rack battery kit',
-        'Portugal solar storage battery kit',
-      ],
-      image: products[0]?.images[0] || '/images/jkess-logo.png',
-    })
-  )
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  const copy = await getCorePageCopy(lang, 'products')
+  return buildPageMetadata({
+    lang,
+    path: '/products',
+    title: copy.title,
+    description: copy.description,
+    keywords: [
+      'JKESS Battery Box',
+      'JKESS products',
+      'LiFePO4 battery kit',
+      '6U rack battery kit',
+      'high voltage BMS',
+      'high voltage kit',
+      'commercial ESS cabinet',
+      'LiFePO4 storage system',
+      'Spain LiFePO4 battery kit',
+      'Austria battery kit shipping',
+      'Belgium battery storage distributor',
+      'Sweden commercial energy storage',
+      'Denmark rack battery kit',
+      'Portugal solar storage battery kit',
+    ],
+    image: products[0]?.images[0] || '/images/jkess-logo.png',
+    indexableLocales: coreLocalizedSeoLocales,
+  })
 }
 
 function productsCollectionJsonLd(lang: string) {
   const schemaLang = defaultLocale
   const url = absoluteUrl(
-    canonicalSeoPath(lang, '/products', defaultIndexableSeoLocales)
+    canonicalSeoPath(lang, '/products', coreLocalizedSeoLocales)
   )
   const collectionId = `${url}#collection`
   const itemListId = `${url}#product-list`

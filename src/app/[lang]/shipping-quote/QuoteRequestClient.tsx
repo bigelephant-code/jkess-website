@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle2, Copy, Mail, PackageCheck, Ship } from 'lucide-react'
 import { products } from '@/lib/products'
@@ -41,20 +42,23 @@ export default function QuoteRequestClient({
   initialProductSlug?: string
   initialVariant?: string
 }) {
+  const searchParams = useSearchParams()
+  const resolvedProductSlug = initialProductSlug ?? searchParams.get('product') ?? undefined
+  const resolvedVariant = initialVariant ?? searchParams.get('variant') ?? undefined
   const ui = getLocalizedUiCopy(lang)
   const guide = getLocalizedGuide(lang)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>('idle')
   const [selections, setSelections] = useState<Record<string, Selection>>(() => {
-    if (!initialProductSlug || !initialSelections[initialProductSlug]) return initialSelections
+    if (!resolvedProductSlug || !initialSelections[resolvedProductSlug]) return initialSelections
     return {
       ...initialSelections,
-      [initialProductSlug]: {
-        ...initialSelections[initialProductSlug],
+      [resolvedProductSlug]: {
+        ...initialSelections[resolvedProductSlug],
         selected: true,
-        option: products.find((product) => product.slug === initialProductSlug)
-          ?.variants?.find((variant) => variant.label === initialVariant)?.label || '',
+        option: products.find((product) => product.slug === resolvedProductSlug)
+          ?.variants?.find((variant) => variant.label === resolvedVariant)?.label || '',
       },
     }
   })

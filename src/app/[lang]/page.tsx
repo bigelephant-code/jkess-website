@@ -5,7 +5,8 @@ import Timeline from '@/components/Timeline'
 import SolutionsShowcase from '@/components/SolutionsShowcase'
 import TechLines from '@/components/TechLines'
 import { localizedPath } from '@/lib/lang'
-import { buildPageMetadata } from '@/lib/seo'
+import { getCorePageCopy } from '@/lib/core-page-metadata'
+import { buildPageMetadata, coreLocalizedSeoLocales } from '@/lib/seo'
 import type { LangCode } from '@/i18n/config'
 import { companyProfile, companyStats } from '@/lib/company-profile'
 
@@ -34,25 +35,25 @@ const siteContent = {
   },
 }
 
-export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return params.then(({ lang }) =>
-    buildPageMetadata({
-      lang,
-      path: '/',
-      title: 'JKESS | BMS, Battery Kits and Energy Storage Systems',
-      description:
-        'JKESS is the official energy storage brand of JKBMS, supplying BMS hardware, LiFePO4 battery kits, high-voltage BMS, and commercial energy storage systems.',
-      keywords: [
-        'JKESS',
-        'JKBMS',
-        'LiFePO4 battery enclosure kit',
-        'high voltage BMS',
-        'commercial energy storage system',
-        'battery storage cabinet',
-      ],
-      image: '/images/mountain-bg.webp',
-    })
-  )
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  const copy = await getCorePageCopy(lang, 'home')
+  return buildPageMetadata({
+    lang,
+    path: '/',
+    title: copy.title,
+    description: copy.description,
+    keywords: [
+      'JKESS',
+      'JKBMS',
+      'LiFePO4 battery enclosure kit',
+      'high voltage BMS',
+      'commercial energy storage system',
+      'battery storage cabinet',
+    ],
+    image: '/images/mountain-bg.webp',
+    indexableLocales: coreLocalizedSeoLocales,
+  })
 }
 
 export default async function Home(props: { params: Promise<{ lang: string }> }) {

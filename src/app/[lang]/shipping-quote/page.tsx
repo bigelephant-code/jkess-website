@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import { buildPageMetadata, canonicalSeoPath } from '@/lib/seo'
@@ -72,13 +73,10 @@ function shippingQuoteJsonLd(lang: string) {
 
 export default async function ShippingQuotePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>
-  searchParams?: Promise<{ product?: string; variant?: string }>
 }) {
   const { lang } = await params
-  const query = searchParams ? await searchParams : {}
   const ui = getLocalizedUiCopy(lang)
   const guide = getLocalizedGuide(lang)
 
@@ -88,7 +86,9 @@ export default async function ShippingQuotePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: shippingQuoteJsonLd(lang) }}
       />
-      <QuoteRequestClient lang={lang} initialProductSlug={query.product} initialVariant={query.variant} />
+      <Suspense fallback={null}>
+        <QuoteRequestClient lang={lang} />
+      </Suspense>
       <PageFaqSection
         faqs={pageFaqs.shippingQuote}
         title={guide.quote}

@@ -49,6 +49,7 @@ function feedItem(product: (typeof products)[number], variant: ReturnType<typeof
       <g:brand>JKESS</g:brand>
       <g:mpn>${escapeXml(productMpn(product, variant))}</g:mpn>
       <g:item_group_id>${escapeXml(product.slug)}</g:item_group_id>
+      <g:identifier_exists>no</g:identifier_exists>
       <g:condition>new</g:condition>
       <g:adult>no</g:adult>
       <g:availability>${merchantAvailability(stock)}</g:availability>
@@ -60,36 +61,16 @@ function feedItem(product: (typeof products)[number], variant: ReturnType<typeof
       <g:custom_label_1>${escapeXml(variant.label)}</g:custom_label_1>
       ${weight ? `<g:shipping_weight>${escapeXml(weight)}</g:shipping_weight>` : ''}
       ${productDetails(product)}
+      ${['DE', 'FR', 'ES', 'IT', 'NL', 'PL'].map((country) => `
       <g:shipping>
-        <g:country>DE</g:country>
+        <g:country>${country}</g:country>
         <g:service>EU standard shipping</g:service>
         <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>FR</g:country>
-        <g:service>EU standard shipping</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>ES</g:country>
-        <g:service>EU standard shipping</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>IT</g:country>
-        <g:service>EU standard shipping</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>NL</g:country>
-        <g:service>EU standard shipping</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
-      <g:shipping>
-        <g:country>PL</g:country>
-        <g:service>EU standard shipping</g:service>
-        <g:price>0.00 USD</g:price>
-      </g:shipping>
+        <g:min_handling_time>1</g:min_handling_time>
+        <g:max_handling_time>3</g:max_handling_time>
+        <g:min_transit_time>7</g:min_transit_time>
+        <g:max_transit_time>35</g:max_transit_time>
+      </g:shipping>`).join('')}
     </item>`
 }
 

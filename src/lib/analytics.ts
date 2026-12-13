@@ -27,6 +27,15 @@ declare global {
   }
 }
 
+export function createGtagFunction(): NonNullable<Window['gtag']> {
+  // Google's gtag.js ignores Array entries in window.dataLayer and strictly
+  // processes [object Arguments] pushed by a regular function expression.
+  return (function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments)
+  }) as NonNullable<Window['gtag']>
+}
+
 function priceNumber(price: unknown) {
   if (typeof price === 'number') return Number.isFinite(price) ? price : 0
   if (typeof price !== 'string') return 0

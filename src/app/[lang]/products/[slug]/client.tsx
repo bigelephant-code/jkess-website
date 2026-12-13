@@ -294,8 +294,9 @@ export function ProductDetailClient({
                   alt={fillMediaLabel(mediaCopy.imageView, { name: product.name, index: selectedImage + 1 })}
                   fill
                   className="object-contain p-4 md:p-8"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 640px) calc(100vw - 4rem), (max-width: 1024px) calc(100vw - 6rem), 580px"
                   priority
+                  fetchPriority="high"
                 />
                 <span className={`absolute top-4 left-4 text-black text-xs font-bold px-3 py-1 rounded-full ${soldOut ? 'bg-gray-300' : 'bg-green-500'}`}>
                   {stockLabel}
@@ -323,6 +324,7 @@ export function ProductDetailClient({
                         fill
                         className="object-contain p-1"
                         sizes="80px"
+                        loading="lazy"
                       />
                     </button>
                   ))}
@@ -539,8 +541,9 @@ export function ProductDetailClient({
                       alt={fillMediaLabel(mediaCopy.detailImage, { name: product.name, index: index + 1 })}
                       width={1400}
                       height={900}
+                      sizes="(max-width: 640px) calc(100vw - 5rem), (max-width: 1280px) calc(100vw - 7rem), 1168px"
                       className="w-full h-auto block"
-                      loading={index < 2 ? 'eager' : 'lazy'}
+                      loading="lazy"
                     />
                   </div>
                 ))}
@@ -635,7 +638,7 @@ export function ProductDetailClient({
                   {relatedProducts.map((item) => (
                     <Link key={item.slug} href={`${prefix}/products/${item.slug}`} className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-colors hover:border-green-200 hover:bg-green-50">
                       <div className="relative aspect-[4/3] bg-gray-50">
-                        <Image src={item.images[0] || '/placeholder.svg'} alt={`${item.name} product image`} fill className="object-contain p-4 transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw" />
+                        <Image src={item.images[0] || '/placeholder.svg'} alt={`${item.name} product image`} fill className="object-contain p-4 transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 768px) calc(100vw - 2rem), 33vw" loading="lazy" />
                       </div>
                       <div className="p-4">
                         <p className="text-xs font-semibold uppercase tracking-widest text-green-600">{item.categoryLabel}</p>

@@ -6,10 +6,10 @@ import type { NonBrandLandingPage } from '@/lib/non-brand-pages'
 import { getProductBySlug } from '@/lib/products'
 import {
   canonicalSeoPath,
-  defaultIndexableSeoLocales,
   isSeoLocaleIndexable,
   localizedSeoPath,
   pageLanguageAlternates,
+  specificationPageIndexableSeoLocales,
 } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
@@ -28,8 +28,8 @@ function specificationKeywords(page: NonBrandLandingPage) {
 
 export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: string): Metadata {
   const path = `/${page.path}`
-  const canonical = absoluteUrl(canonicalSeoPath(lang, path, defaultIndexableSeoLocales))
-  const indexable = isSeoLocaleIndexable(lang, defaultIndexableSeoLocales)
+  const canonical = absoluteUrl(canonicalSeoPath(lang, path, specificationPageIndexableSeoLocales))
+  const indexable = isSeoLocaleIndexable(lang, specificationPageIndexableSeoLocales)
 
   return {
     // Honour the short SERP-title override the page type already carries; the
@@ -39,7 +39,7 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
     keywords: specificationKeywords(page),
     alternates: {
       canonical,
-      languages: pageLanguageAlternates(path, defaultIndexableSeoLocales),
+      languages: pageLanguageAlternates(path, specificationPageIndexableSeoLocales),
     },
     robots: {
       index: indexable,

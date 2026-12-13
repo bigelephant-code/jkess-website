@@ -1,33 +1,34 @@
 import { DownloadsPageClient } from './client'
-import { buildPageMetadata, localizedSeoPath } from '@/lib/seo'
+import { getCorePageCopy } from '@/lib/core-page-metadata'
+import { buildPageMetadata, coreLocalizedSeoLocales, localizedSeoPath } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { downloadFiles } from '@/lib/downloads'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 
-export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return params.then(({ lang }) =>
-    buildPageMetadata({
-      lang,
-      path: '/downloads',
-      title: 'JKESS Battery Box Manual and BMS Documents',
-      description:
-        'Download JKESS battery box manuals, 6U battery kit specifications, roller enclosure documents, BMS and BMU resources, and LCD manuals.',
-      keywords: [
-        'JKESS downloads',
-        'JKESS battery box manual',
-        'JKESS battery box',
-        'JK BA424S manual',
-        'battery kit datasheet',
-        '6U battery kit specification',
-        'BMS manual',
-        'BMU module document',
-        'energy storage datasheet',
-        'ESS technical documents',
-      ],
-      image: '/images/downloads-banner-bg.webp',
-    })
-  )
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params
+  const copy = await getCorePageCopy(lang, 'downloads')
+  return buildPageMetadata({
+    lang,
+    path: '/downloads',
+    title: copy.title,
+    description: copy.description,
+    keywords: [
+      'JKESS downloads',
+      'JKESS battery box manual',
+      'JKESS battery box',
+      'JK BA424S manual',
+      'battery kit datasheet',
+      '6U battery kit specification',
+      'BMS manual',
+      'BMU module document',
+      'energy storage datasheet',
+      'ESS technical documents',
+    ],
+    image: '/images/downloads-banner-bg.webp',
+    indexableLocales: coreLocalizedSeoLocales,
+  })
 }
 
 function downloadsJsonLd(lang: string) {

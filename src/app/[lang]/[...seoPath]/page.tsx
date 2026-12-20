@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { productVariantCommerce } from '@/lib/commerce'
 import { getProductBySlug, guideCopy } from '@/lib/products'
 import {
   getNonBrandLandingPage,
@@ -242,6 +243,27 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
   const quoteHref = localizedSeoPath(lang, '/shipping-quote')
   const downloadsHref = localizedSeoPath(lang, '/downloads')
   const ui = nonBrandUiCopy(lang)
+  const manualDirectCheckoutKits = sourcePage.path === 'battery-box-manual'
+    ? (['battery-kit', '6u-battery-kit'] as const).flatMap((slug) => {
+        const kit = getProductBySlug(slug)
+        if (!kit) return []
+        const variants = productVariantCommerce(kit)
+        const prices = variants.map((v) => v.salePrice)
+        if (prices.length === 0) return []
+        const minPrice = Math.min(...prices)
+        const maxPrice = Math.max(...prices)
+        return [{
+          slug: kit.slug,
+          name: slug === 'battery-kit' ? 'Caster Battery Kit (51.2V 15kWh/16kWh)' : '6U Rack Battery Kit (51.2V 15kWh)',
+          priceRange: `$${minPrice}–$${maxPrice}`,
+          summary: slug === 'battery-kit'
+            ? 'Enclosure Only ($300) · +LCD & BMS ($400) · CCS ($599)'
+            : 'Enclosure Only ($280) · +LCD & BMS ($499) · CCS ($599)',
+          image: kit.images[0] || '/images/battery-kit-hero.webp',
+          href: localizedSeoPath(lang, `/products/${kit.slug}`),
+        }]
+      })
+    : []
 
   return (
     <>
@@ -303,6 +325,67 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
               ))}
             </div>
           </section>
+
+          {manualDirectCheckoutKits.length > 0 && (
+            <section
+              aria-label="Direct checkout battery enclosure kits"
+              className="border-b border-gray-200 bg-white"
+            >
+              <div className="mx-auto max-w-7xl px-6 py-8">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
+                      Direct-checkout hardware
+                    </p>
+                    <h2 className="mt-1 text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">
+                      Order the JKESS 51.2V LiFePO4 battery enclosure kits
+                    </h2>
+                  </div>
+                  <p className="text-xs font-semibold text-gray-600">
+                    Battery cells not included · Free EU shipping
+                  </p>
+                </div>
+                <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {manualDirectCheckoutKits.map((kit) => (
+                    <Link
+                      key={kit.slug}
+                      href={kit.href}
+                      className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-gray-50 p-4 transition hover:border-green-500 hover:bg-white hover:shadow-sm"
+                    >
+                      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white">
+                        <Image
+                          src={kit.image}
+                          alt={kit.name}
+                          fill
+                          sizes="96px"
+                          className="object-contain p-2 transition duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-base font-bold text-gray-950 group-hover:text-green-700">
+                            {kit.name}
+                          </h3>
+                          <span className="text-base font-extrabold text-green-700">
+                            {kit.priceRange}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs leading-5 text-gray-600">
+                          {kit.summary}
+                        </p>
+                        <p className="mt-1 text-xs font-medium text-gray-500">
+                          Battery cells not included · Free EU shipping
+                        </p>
+                        <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-gray-950 group-hover:text-green-700">
+                          {ui.viewProductDetails} <ArrowRight size={14} />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">

@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type SyntheticEvent } from 'react'
 import Link from 'next/link'
 import { useI18n } from '@/i18n/client'
-import { createGtagFunction } from '@/lib/analytics'
+import {
+  ANALYTICS_CONSENT_EVENT,
+  ANALYTICS_CONSENT_KEY,
+  createGtagFunction,
+} from '@/lib/analytics'
 import { localizedPath } from '@/lib/lang'
 
-const CONSENT_KEY = 'jkess-cookie-consent'
+const CONSENT_KEY = ANALYTICS_CONSENT_KEY
 type ConsentChoice = 'accepted' | 'declined'
 
 function isConsentChoice(value: string | null): value is ConsentChoice {
@@ -33,7 +37,7 @@ function readStoredConsent(): ConsentChoice | null {
   return isConsentChoice(cookieValue || null) ? cookieValue as ConsentChoice : null
 }
 
-function persistConsent(nextChoice: ConsentChoice) {
+function writeConsentStorage(nextChoice: ConsentChoice) {
   try {
     window.localStorage.setItem(CONSENT_KEY, nextChoice)
   } catch {
@@ -46,17 +50,19 @@ function persistConsent(nextChoice: ConsentChoice) {
   } catch {
     // Cookie persistence is best effort; the UI still dismisses for this session.
   }
+}
 
-  window.dispatchEvent(new Event('jkess-cookie-consent-change'))
+function notifyConsentChange() {
+  window.dispatchEvent(new Event(ANALYTICS_CONSENT_EVENT))
 }
 
 function subscribeToConsentChange(onStoreChange: () => void) {
   window.addEventListener('storage', onStoreChange)
-  window.addEventListener('jkess-cookie-consent-change', onStoreChange)
+  window.addEventListener(ANALYTICS_CONSENT_EVENT, onStoreChange)
 
   return () => {
     window.removeEventListener('storage', onStoreChange)
-    window.removeEventListener('jkess-cookie-consent-change', onStoreChange)
+    window.removeEventListener(ANALYTICS_CONSENT_EVENT, onStoreChange)
   }
 }
 
@@ -133,7 +139,7 @@ export default function CookieConsent({ gaId, adsId }: { gaId: string; adsId: st
     bannerRef.current?.style.setProperty('display', 'none', 'important')
     setDismissed(true)
     setChoice(nextChoice)
-    persistConsent(nextChoice)
+    writeConsentStorage(nextChoice)
     updateGoogleConsent(nextChoice)
     if (nextChoice === 'accepted') {
       try {
@@ -142,6 +148,7 @@ export default function CookieConsent({ gaId, adsId }: { gaId: string; adsId: st
         // Consent dismissal must not depend on analytics script loading.
       }
     }
+    notifyConsentChange()
   }
 
   if (!isClientReady || dismissed || effectiveChoice || (!gaId && !adsId)) return null

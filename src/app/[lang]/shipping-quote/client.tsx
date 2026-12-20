@@ -52,7 +52,9 @@ export default function ShippingQuoteClient({ lang }: { lang: string }) {
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
     trackEvent('generate_lead', {
+      form_type: 'shipping_quote',
       lead_source: 'shipping_quote',
+      page_path: window.location.pathname,
       product_name: form.product,
       destination_country: form.country,
       quantity: Number(form.quantity) || 1,

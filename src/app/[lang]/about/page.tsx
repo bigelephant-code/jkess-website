@@ -1,7 +1,7 @@
 import { getCorePageCopy } from '@/lib/core-page-metadata'
 import { buildPageMetadata, coreLocalizedSeoLocales, localizedSeoPath } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
-import { jkessOrganization, jsonLd, organizationId } from '@/lib/structured-data'
+import { jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import AboutPageClient from './client'
 
@@ -50,7 +50,6 @@ function aboutJsonLd(lang: string) {
   return jsonLd({
     '@context': 'https://schema.org',
     '@graph': [
-      jkessOrganization,
       {
         '@type': 'AboutPage',
         name: 'About JKESS',

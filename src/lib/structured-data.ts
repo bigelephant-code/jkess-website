@@ -10,6 +10,8 @@ export const organizationId = `${siteUrl}/#organization`
 export const brandId = `${siteUrl}/#brand`
 export const websiteId = `${siteUrl}/#website`
 export const merchantShippingPolicyId = `${siteUrl}/shipping-policy#policy`
+export const merchantShippingEuFreeId = `${merchantShippingPolicyId}-eu-free`
+export const merchantShippingFlat150Id = `${merchantShippingPolicyId}-flat-150`
 export const merchantReturnPolicyId = `${siteUrl}/returns-refunds#policy`
 
 const officialBrandProfiles = [
@@ -46,7 +48,7 @@ const directCheckoutCountryCodes = [...euCountries, ...flatRateCountries]
 export const jkessOfferShippingDetails = [
   {
     '@type': 'OfferShippingDetails',
-    '@id': `${merchantShippingPolicyId}-eu-free`,
+    '@id': merchantShippingEuFreeId,
     name: 'Free EU standard shipping',
     shippingDestination: definedRegion(euCountries),
     shippingRate: {
@@ -62,7 +64,7 @@ export const jkessOfferShippingDetails = [
   },
   {
     '@type': 'OfferShippingDetails',
-    '@id': `${merchantShippingPolicyId}-flat-150`,
+    '@id': merchantShippingFlat150Id,
     name: `Supported non-EU direct checkout shipping — $${FLAT_RATE_SHIPPING_USD} per order`,
     shippingDestination: definedRegion(flatRateCountries),
     shippingRate: {
@@ -77,6 +79,10 @@ export const jkessOfferShippingDetails = [
     },
   },
 ]
+
+export const jkessOfferShippingDetailRefs = jkessOfferShippingDetails.map(({ '@id': id }) => ({
+  '@id': id,
+}))
 
 export const jkessMerchantReturnPolicy = {
   '@id': merchantReturnPolicyId,

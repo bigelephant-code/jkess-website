@@ -8,6 +8,7 @@ import {
 import { defaultLocale } from '@/i18n/config'
 import { absoluteUrl } from '@/lib/site'
 import {
+  jkessOfferShippingDetailRefs,
   jkessOfferShippingDetails,
   merchantReturnPolicyId,
   organizationId,
@@ -252,7 +253,7 @@ export function buildProductSchemaGraph(
           hasMerchantReturnPolicy: {
             '@id': merchantReturnPolicyId,
           },
-          shippingDetails: jkessOfferShippingDetails,
+          shippingDetails: jkessOfferShippingDetailRefs,
         },
       })),
     }
@@ -278,6 +279,7 @@ export function buildProductSchemaGraph(
     '@context': 'https://schema.org',
     '@graph': [
       primaryEntity,
+      ...(p.type === 'shop' ? jkessOfferShippingDetails : []),
       {
         '@type': 'BreadcrumbList',
         inLanguage: schemaLang,

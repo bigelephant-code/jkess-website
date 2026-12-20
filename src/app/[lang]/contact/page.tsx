@@ -1,7 +1,7 @@
 import { getCorePageCopy } from '@/lib/core-page-metadata'
 import { buildPageMetadata, coreLocalizedSeoLocales, localizedSeoPath } from '@/lib/seo'
 import { absoluteUrl, siteUrl } from '@/lib/site'
-import { jkessOrganization, jsonLd, organizationId } from '@/lib/structured-data'
+import { jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import ContactPageClient from './client'
 
@@ -41,7 +41,6 @@ function contactJsonLd(lang: string) {
           '@id': organizationId,
         },
       },
-      jkessOrganization,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [

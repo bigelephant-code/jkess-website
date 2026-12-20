@@ -603,8 +603,9 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
     kind: 'category',
     eyebrow: 'Battery enclosure selection',
     title: 'LiFePO4 Battery Enclosures and Assembly Kits',
+    seoTitle: 'JKESS Battery Box & 51.2V 15kWh/16kWh LiFePO4 Enclosure Kits',
     description:
-      'Compare 51.2V LiFePO4 battery enclosure kits for 280Ah to 320Ah cells, including movable 15kWh and 16kWh configurations with optional BMS and LCD hardware.',
+      'Shop JKESS 51.2V 15kWh/16kWh LiFePO4 battery box enclosure kits (280Ah-320Ah). Caster ($300-$599) & 6U rack ($280-$599), free EU shipping. Cells not included.',
     intro:
       'A battery enclosure kit provides the mechanical structure and selected integration hardware needed to assemble a low-voltage LiFePO4 storage battery. JKESS enclosure options are intended for installers and system integrators who source compatible cells separately and need a defined enclosure, mounting layout, and optional monitoring and protection hardware.',
     image: '/images/battery-kit-hero.webp',
@@ -2864,8 +2865,9 @@ const searchConsoleLandingPages: NonBrandLandingPage[] = [
     kind: 'guide',
     eyebrow: 'JKESS battery box documents',
     title: 'JKESS Battery Box Manual and Battery Kit Downloads',
+    seoTitle: 'JKESS Battery Box Manual, 6U & Caster 51.2V Kit Downloads',
     description:
-      'Find JKESS battery box manual downloads, 6U rack battery kit specifications, roller battery enclosure documents, LCD manuals, and BMS resources.',
+      'Download official JKESS battery box manuals, 51.2V 15kWh/16kWh caster & 6U rack kit specs, and BMS/LCD guides — or order enclosure kits with free EU shipping.',
     intro:
       'Customers searching for a JKESS battery box manual usually need the correct enclosure document before assembly, installation, or quotation review. This page points buyers to the current battery kit downloads and explains which document fits each enclosure route.',
     image: '/images/downloads-banner-bg.webp',

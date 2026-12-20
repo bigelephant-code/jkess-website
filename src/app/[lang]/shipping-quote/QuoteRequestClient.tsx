@@ -184,7 +184,9 @@ export default function QuoteRequestClient({
 
     setSubmitStatus('sent')
     trackEvent('generate_lead', {
+      form_type: 'quote_request',
       lead_source: 'product_quote',
+      page_path: window.location.pathname,
       inquiry_type: form.purpose,
       destination_country: form.country,
       expected_arrival: form.arrivalWindow,

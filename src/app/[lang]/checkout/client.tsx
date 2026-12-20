@@ -8,7 +8,7 @@ import { useCart } from '@/context/CartContext'
 import { Reveal } from '@/components/ScrollReveal'
 import { useI18n } from '@/i18n/client'
 import { localizedPath } from '@/lib/lang'
-import { trackEvent } from '@/lib/analytics'
+import { ga4Items, trackEvent } from '@/lib/analytics'
 import { readAffiliateSource } from '@/lib/affiliate-link-source'
 import { readAffiliateConsent } from '@/lib/affiliate-consent'
 import { rememberAffiliateWithdrawal, withdrawPendingAffiliates, type AffiliateWithdrawal } from '@/lib/affiliate-withdrawal'
@@ -364,14 +364,18 @@ export default function CheckoutPage() {
           // PayPal remains the authoritative payment record if local storage is unavailable.
         }
 
+        const purchaseItems = ga4Items(items).map((gaItem, index) => (
+          activeFxQuote
+            ? { ...gaItem, price: Number((activeFxQuote.unitPricesCents[index] / 100).toFixed(2)) }
+            : gaItem
+        ))
+
         trackEvent('purchase', {
           transaction_id: order.id,
-          order_number: invoiceNumber,
+          currency: currencyCode,
           value: orderTotalNumber,
           shipping: shippingAmountNumber,
-          shipping_country: shippingCountry,
-          currency: currencyCode,
-          items: items.length,
+          items: purchaseItems,
         })
 
         setSubmitted(true)

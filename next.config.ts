@@ -5,6 +5,10 @@ const LOCALE_SEGMENT = ":lang(en|de|fr|es|it|nl|pt|sv|da|fi|pl|cs|sk|hu|ro|bg|el
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  // Cap in-memory ISR/page cache to 16 MiB so the 1,985+ prerendered localized
+  // pages are served from .next on disk instead of inflating Node RSS inside
+  // the 900M systemd cgroup ceiling.
+  cacheMaxMemorySize: 16 * 1024 * 1024,
   experimental: {
     globalNotFound: true,
   },

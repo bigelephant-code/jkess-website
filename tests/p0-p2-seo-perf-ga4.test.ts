@@ -10,6 +10,7 @@ import { createGtagFunction } from '../src/lib/analytics'
 import { resolveNonBrandBreadcrumbItems } from '../src/lib/breadcrumbs'
 import { getCorePageCopy, type CoreLocalizedPageKey } from '../src/lib/core-page-metadata'
 import { localizeNonBrandLandingPage, nonBrandLandingPages } from '../src/lib/non-brand-pages'
+import { localizeSpecificationLandingPage, localizeTechnicalGuide } from '../src/lib/flagship-localizations'
 import { buildPolicyMetadata } from '../src/lib/policy-metadata'
 import { getLocalizedProductPageContent } from '../src/lib/product-localizations'
 import { buildProductSchemaGraph } from '../src/lib/product-structured-data'
@@ -65,11 +66,14 @@ async function resolveExpectedTitle(lang: string, routePath: string): Promise<st
   if (routePath.startsWith('/guides/')) {
     const slug = routePath.slice('/guides/'.length)
     const guide = technicalGuides.find((g) => g.slug === slug)
-    if (guide) return `${guide.seoTitle} | JKESS`
+    if (guide) return `${localizeTechnicalGuide(guide, lang).seoTitle} | JKESS`
   }
   const trimmed = routePath.replace(/^\//, '')
   const spec = specificationLandingPages.find((p) => p.path === trimmed)
-  if (spec) return `${spec.seoTitle ?? spec.title} | JKESS`
+  if (spec) {
+    const localizedSpec = localizeSpecificationLandingPage(spec, lang)
+    return `${localizedSpec.seoTitle ?? localizedSpec.title} | JKESS`
+  }
 
   const nb = nonBrandLandingPages.find((p) => p.path === trimmed)
   if (nb) {
@@ -189,10 +193,11 @@ test('P1-1: sitemap has zero duplicate titles per locale, zero English-fallback 
   for (const excludedUrl of [
     'https://www.jkesstech.com/hr/shipping-policy',
     'https://www.jkesstech.com/de/shipping-policy',
-    'https://www.jkesstech.com/pl/guides/bcu-vs-bmu',
+    'https://www.jkesstech.com/cs/guides/bcu-vs-bmu',
     'https://www.jkesstech.com/cs/products/high-voltage-kit',
     'https://www.jkesstech.com/de/applications/factory-energy-storage-system',
     'https://www.jkesstech.com/de/battery-enclosures/15kwh-lifepo4',
+    'https://www.jkesstech.com/sv/europe/portugal-lifepo4-battery-kit',
   ]) {
     assert.equal(urlSet.has(excludedUrl), false, `Expected sitemap to exclude ${excludedUrl}`)
   }
@@ -248,9 +253,13 @@ test('P1-1: sitemap has zero duplicate titles per locale, zero English-fallback 
   assert.equal((dePolicy.robots as { index: boolean; follow: boolean }).follow, true)
   assert.equal(dePolicy.alternates?.canonical, 'https://www.jkesstech.com/shipping-policy')
 
+  const csGuide = buildTechnicalGuideMetadata(getTechnicalGuide('bcu-vs-bmu')!, 'cs')
+  assert.equal((csGuide.robots as { index: boolean; follow: boolean }).index, false)
+  assert.equal(csGuide.alternates?.canonical, 'https://www.jkesstech.com/guides/bcu-vs-bmu')
+
   const plGuide = buildTechnicalGuideMetadata(getTechnicalGuide('bcu-vs-bmu')!, 'pl')
-  assert.equal((plGuide.robots as { index: boolean; follow: boolean }).index, false)
-  assert.equal(plGuide.alternates?.canonical, 'https://www.jkesstech.com/guides/bcu-vs-bmu')
+  assert.equal((plGuide.robots as { index: boolean; follow: boolean }).index, true)
+  assert.equal(plGuide.alternates?.canonical, 'https://www.jkesstech.com/pl/guides/bcu-vs-bmu')
 
   const deSpec = buildSpecificationMetadata(specificationLandingPages[0], 'de')
   assert.equal((deSpec.robots as { index: boolean; follow: boolean }).index, false)

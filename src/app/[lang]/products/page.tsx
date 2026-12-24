@@ -1,13 +1,16 @@
 import { products } from '@/lib/products'
 import { defaultLocale } from '@/i18n/config'
 import { getCorePageCopy } from '@/lib/core-page-metadata'
+import { getLocalizedProductPageContent } from '@/lib/product-localizations'
 import {
   buildPageMetadata,
   canonicalSeoPath,
   coreLocalizedSeoLocales,
+  isSeoLocaleIndexable,
   localizedSeoPath,
+  productIndexableSeoLocales,
 } from '@/lib/seo'
-import { absoluteUrl, siteUrl } from '@/lib/site'
+import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import { faqJsonLd, pageFaqs } from '@/lib/page-faqs'
 import { ProductsPageClient } from './client'
@@ -41,13 +44,26 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   })
 }
 
-function productsCollectionJsonLd(lang: string) {
-  const schemaLang = defaultLocale
+const BREADCRUMB_LABELS: Readonly<Record<string, { home: string; products: string }>> = {
+  en: { home: 'Home', products: 'Products' },
+  de: { home: 'Startseite', products: 'Produkte' },
+  nl: { home: 'Startpagina', products: 'Producten' },
+  fr: { home: 'Accueil', products: 'Produits' },
+  es: { home: 'Inicio', products: 'Productos' },
+  it: { home: 'Home', products: 'Prodotti' },
+  pl: { home: 'Strona główna', products: 'Produkty' },
+}
+
+async function productsCollectionJsonLd(lang: string) {
+  const schemaLang = isSeoLocaleIndexable(lang, coreLocalizedSeoLocales) ? lang : defaultLocale
+  const copy = await getCorePageCopy(schemaLang, 'products')
   const url = absoluteUrl(
-    canonicalSeoPath(lang, '/products', coreLocalizedSeoLocales)
+    canonicalSeoPath(schemaLang, '/products', coreLocalizedSeoLocales)
   )
+  const homeUrl = absoluteUrl(localizedSeoPath(schemaLang, '/'))
   const collectionId = `${url}#collection`
   const itemListId = `${url}#product-list`
+  const crumb = BREADCRUMB_LABELS[schemaLang] ?? BREADCRUMB_LABELS.en
 
   return jsonLd({
     '@context': 'https://schema.org',
@@ -55,9 +71,8 @@ function productsCollectionJsonLd(lang: string) {
       {
         '@type': 'CollectionPage',
         '@id': collectionId,
-        name: 'JKESS Energy Storage Products',
-        description:
-          'JKESS energy storage product catalog, including battery kits, high voltage BMS kits, and commercial ESS cabinet solutions.',
+        name: copy.title,
+        description: copy.description,
         inLanguage: schemaLang,
         url,
         mainEntityOfPage: url,
@@ -68,21 +83,24 @@ function productsCollectionJsonLd(lang: string) {
           itemListOrder: 'https://schema.org/ItemListOrderAscending',
           numberOfItems: products.length,
           itemListElement: products.map((product, index) => {
+            const localized = getLocalizedProductPageContent(product, schemaLang).product
+            const productLocales = productIndexableSeoLocales(product.slug)
+            const productLang = isSeoLocaleIndexable(schemaLang, productLocales) ? schemaLang : defaultLocale
             const productUrl = absoluteUrl(
-              localizedSeoPath(schemaLang, `/products/${product.slug}`)
+              canonicalSeoPath(schemaLang, `/products/${product.slug}`, productLocales)
             )
 
             return {
               '@type': 'ListItem',
               position: index + 1,
-              name: product.name,
+              name: localized.name,
               url: productUrl,
               item: {
                 '@type': 'WebPage',
                 '@id': productUrl,
-                name: product.name,
-                description: product.description,
-                inLanguage: schemaLang,
+                name: localized.name,
+                description: localized.description,
+                inLanguage: productLang,
                 url: productUrl,
                 isPartOf: { '@id': collectionId },
                 primaryImageOfPage: product.images[0]
@@ -101,14 +119,14 @@ function productsCollectionJsonLd(lang: string) {
         '@id': `${url}#breadcrumb`,
         inLanguage: schemaLang,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: 'Products', item: url },
+          { '@type': 'ListItem', position: 1, name: crumb.home, item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: crumb.products, item: url },
         ],
       },
       {
         ...faqJsonLd(pageFaqs.products),
         '@id': `${url}#faq`,
-        inLanguage: schemaLang,
+        inLanguage: defaultLocale,
         mainEntityOfPage: url,
       },
     ],
@@ -117,12 +135,13 @@ function productsCollectionJsonLd(lang: string) {
 
 export default async function ProductsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
+  const schema = await productsCollectionJsonLd(lang)
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: productsCollectionJsonLd(lang) }}
+        dangerouslySetInnerHTML={{ __html: schema }}
       />
       <ProductsPageClient products={products} />
     </>

@@ -3,17 +3,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import type { NonBrandLandingPage } from '@/lib/non-brand-pages'
+import { localizeSpecificationLandingPage } from '@/lib/flagship-localizations'
 import { getProductBySlug } from '@/lib/products'
 import {
   buildRobotsMetadata,
   canonicalSeoPath,
   isSeoLocaleIndexable,
   localizedSeoPath,
+  nonBrandPageIndexableSeoLocales,
   ogImageForPath,
   pageLanguageAlternates,
-  specificationPageIndexableSeoLocales,
+  productIndexableSeoLocales,
+  specificationPageIndexableSeoLocalesForPath,
 } from '@/lib/seo'
-import { absoluteUrl, siteUrl } from '@/lib/site'
+import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import { getLocalizedUiCopy } from '@/lib/localized-ui'
 
@@ -28,12 +31,14 @@ function specificationKeywords(page: NonBrandLandingPage) {
   ])).slice(0, 14)
 }
 
-export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: string): Metadata {
+export function buildSpecificationMetadata(sourcePage: NonBrandLandingPage, lang: string): Metadata {
+  const page = localizeSpecificationLandingPage(sourcePage, lang)
   const path = `/${page.path}`
-  const canonical = absoluteUrl(canonicalSeoPath(lang, path, specificationPageIndexableSeoLocales))
-  const indexable = isSeoLocaleIndexable(lang, specificationPageIndexableSeoLocales)
+  const indexableLocales = specificationPageIndexableSeoLocalesForPath(sourcePage.path)
+  const canonical = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
+  const indexable = isSeoLocaleIndexable(lang, indexableLocales)
 
-  const ogImageUrl = absoluteUrl(ogImageForPath(page.path, page.kind))
+  const ogImageUrl = absoluteUrl(ogImageForPath(sourcePage.path, sourcePage.kind))
 
   return {
     // Honour the short SERP-title override the page type already carries; the
@@ -43,7 +48,7 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
     keywords: specificationKeywords(page),
     alternates: {
       canonical,
-      languages: pageLanguageAlternates(path, specificationPageIndexableSeoLocales),
+      languages: pageLanguageAlternates(path, indexableLocales),
     },
     robots: buildRobotsMetadata(indexable),
     openGraph: {
@@ -71,11 +76,15 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
 
 function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
   const path = `/${page.path}`
-  const url = absoluteUrl(canonicalSeoPath(lang, path))
+  const indexableLocales = specificationPageIndexableSeoLocalesForPath(page.path)
+  const schemaLang = isSeoLocaleIndexable(lang, indexableLocales) ? lang : 'en'
+  const url = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
   const pathParts = page.path.split('/')
   const parentPath = `/${pathParts.slice(0, -1).join('/')}`
-  const parentUrl = absoluteUrl(canonicalSeoPath(lang, parentPath))
-  const ui = getLocalizedUiCopy(lang)
+  const parentLocales = nonBrandPageIndexableSeoLocales(parentPath)
+  const parentUrl = absoluteUrl(canonicalSeoPath(schemaLang, parentPath, parentLocales))
+  const homeUrl = absoluteUrl(localizedSeoPath(schemaLang, '/'))
+  const ui = getLocalizedUiCopy(schemaLang)
 
   const productItems = page.products
     .map((item, index) => {
@@ -87,13 +96,13 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
         position: index + 1,
         item: {
           '@type': 'WebPage',
-          name: product.name,
+          name: item.label,
           description: item.description,
           image: product.images[0] ? absoluteUrl(product.images[0]) : undefined,
-          url: absoluteUrl(canonicalSeoPath(lang, `/products/${product.slug}`)),
+          url: absoluteUrl(canonicalSeoPath(schemaLang, `/products/${product.slug}`, productIndexableSeoLocales(product.slug))),
           about: {
             '@type': 'Thing',
-            name: product.name,
+            name: item.label,
           },
         },
       }
@@ -106,7 +115,7 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
       '@type': 'WebPage',
       name: link.label,
       description: link.description,
-      url: absoluteUrl(canonicalSeoPath(lang, link.href)),
+      url: absoluteUrl(canonicalSeoPath(schemaLang, link.href, nonBrandPageIndexableSeoLocales(link.href))),
     },
   }))
 
@@ -121,7 +130,7 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
         description: page.description,
         url,
         image: absoluteUrl(page.image),
-        inLanguage: lang,
+        inLanguage: schemaLang,
         publisher: { '@id': organizationId },
         mainEntityOfPage: url,
         datePublished: '2026-06-28',
@@ -129,24 +138,28 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
       },
       {
         '@type': 'BreadcrumbList',
+        inLanguage: schemaLang,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
           { '@type': 'ListItem', position: 2, name: pathParts[0].replaceAll('-', ' '), item: parentUrl },
           { '@type': 'ListItem', position: 3, name: page.title, item: url },
         ],
       },
       {
         '@type': 'ItemList',
+        inLanguage: schemaLang,
         name: `${ui.relevantProducts}: ${page.title}`,
         itemListElement: productItems,
       },
       {
         '@type': 'ItemList',
+        inLanguage: schemaLang,
         name: `${ui.relatedPages}: ${page.title}`,
         itemListElement: relatedPageItems,
       },
       {
         '@type': 'FAQPage',
+        inLanguage: schemaLang,
         mainEntity: page.faqs.map((faq) => ({
           '@type': 'Question',
           name: faq.question,
@@ -161,12 +174,13 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
 }
 
 export default function SpecificationLandingPage({
-  page,
+  page: sourcePage,
   lang,
 }: {
   page: NonBrandLandingPage
   lang: string
 }) {
+  const page = localizeSpecificationLandingPage(sourcePage, lang)
   const products = page.products
     .map((item) => ({ item, product: getProductBySlug(item.slug) }))
     .filter((entry) => entry.product)

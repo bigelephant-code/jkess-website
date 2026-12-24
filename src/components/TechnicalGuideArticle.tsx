@@ -7,9 +7,11 @@ import type { TechnicalGuide } from '@/lib/technical-guides'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import {
+  buildRobotsMetadata,
   canonicalSeoPath,
   isSeoLocaleIndexable,
   localizedSeoPath,
+  ogImageForPath,
   pageLanguageAlternates,
   technicalGuideIndexableSeoLocales,
 } from '@/lib/seo'
@@ -45,6 +47,8 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
   const canonical = absoluteUrl(canonicalSeoPath(lang, path, technicalGuideIndexableSeoLocales))
   const indexable = isSeoLocaleIndexable(lang, technicalGuideIndexableSeoLocales)
 
+  const ogImageUrl = absoluteUrl(ogImageForPath(path, 'guide'))
+
   return {
     title: `${guide.seoTitle} | JKESS`,
     description: guide.description,
@@ -53,16 +57,7 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
       canonical,
       languages: pageLanguageAlternates(path, technicalGuideIndexableSeoLocales),
     },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: {
-        index: indexable,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: buildRobotsMetadata(indexable),
     openGraph: {
       type: 'article',
       title: guide.title,
@@ -70,7 +65,7 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
       url: canonical,
       images: [
         {
-          url: absoluteUrl(guide.image),
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: guide.title,
@@ -81,7 +76,7 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
       card: 'summary_large_image',
       title: guide.title,
       description: guide.description,
-      images: [absoluteUrl(guide.image)],
+      images: [ogImageUrl],
     },
   }
 }

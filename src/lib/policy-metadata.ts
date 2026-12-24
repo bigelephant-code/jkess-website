@@ -14,7 +14,7 @@ export function buildPolicyMetadata(lang: string, slug: PolicySlug) {
       'JKBMS policy',
       'energy storage terms',
     ],
-    image: '/images/jkess-logo.png',
+    image: '/images/og/og-home.jpg',
     indexableLocales: policyIndexableSeoLocales,
   })
 }

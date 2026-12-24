@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       'Denmark rack battery kit',
       'Portugal solar storage battery kit',
     ],
-    image: products[0]?.images[0] || '/images/jkess-logo.png',
+    image: '/images/og/og-home.jpg',
     indexableLocales: coreLocalizedSeoLocales,
   })
 }

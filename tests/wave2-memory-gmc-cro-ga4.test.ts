@@ -133,10 +133,12 @@ test('Wave2-P1-GMC: /merchant-feed.xml emits well-formed XML with 10 enriched SK
     const imageLink = decodeXml(item.match(/<g:image_link>([^<]+)<\/g:image_link>/)?.[1] || '')
 
     assert.ok(id in expectedPrices, `Unexpected SKU ${id}`)
-    assert.equal(price, expectedPrices[id], `Price mismatch for ${id}`)
     assert.equal(salePrice, expectedPrices[id], `Sale price mismatch for ${id}`)
+    const regularNum = Number.parseFloat(price)
+    const saleNum = Number.parseFloat(salePrice)
+    assert.ok(regularNum > saleNum, `Expected strikethrough regular price (${price}) > sale price (${salePrice}) for ${id}`)
     if (groupId === 'battery-kit') {
-      assert.notEqual(price, '499.00 USD', 'Caster Kit must NEVER have $499 price')
+      assert.notEqual(salePrice, '499.00 USD', 'Caster Kit must NEVER have $499 price')
       assert.match(title, /JKESS 51\.2V LiFePO4 Battery Enclosure Kit \(With Caster, 15kWh\/16kWh 280Ah-320Ah\)/)
       assert.match(title, /\(Cells Not Included\)/)
     } else if (groupId === '6u-battery-kit') {

@@ -106,7 +106,23 @@ function productSchemaLabels(lang: string): ProductSchemaLabels {
   }
 }
 
+const VERIFIED_VARIANT_MPNS: Record<string, string> = {
+  'battery-kit-1': 'JKLR010D',
+  'battery-kit-2': 'JKLR015D',
+  'battery-kit-3': 'JKLR020D',
+  '6u-battery-kit-1': 'JKLU010D',
+  '6u-battery-kit-2': 'JKLU015D',
+  '6u-battery-kit-3': 'JKLU020D',
+  'high-voltage-kit-1': 'HV-BC150',
+  'high-voltage-kit-2': 'HV-B6U-100A',
+  'high-voltage-kit-3': 'HV-BC250',
+  'high-voltage-kit-4': 'HV-B6U-200A',
+}
+
 function variantMpn(product: Product, variant: ReturnType<typeof productVariantCommerce>[number]) {
+  if (VERIFIED_VARIANT_MPNS[variant.sku]) {
+    return VERIFIED_VARIANT_MPNS[variant.sku]
+  }
   const model = product.specs.find((spec) => spec.key.toLowerCase().includes('model'))?.value
   return model ? `${model}-${variant.index + 1}` : variant.sku
 }

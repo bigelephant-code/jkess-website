@@ -3,14 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
-import { useTranslate } from '@/i18n/client'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { useI18n, useTranslate } from '@/i18n/client'
+import { localizedPath } from '@/lib/lang'
 
 const scenarios = [
-  { id: 'residential', image: '/images/scenario-2.webp', icon: '1' },
-  { id: 'ci-storage', image: '/images/scenario-3.webp', icon: '5' },
-  { id: 'solar-pv', image: '/images/scenario-1.webp', icon: '3' },
-  { id: 'outdoor-emergency', image: '/images/scenario-4.webp', icon: '4' },
-  { id: 'low-speed-vehicle', image: '/images/scenario-5.webp', icon: '2' },
+  { id: 'residential', image: '/images/scenario-2.webp', icon: '1', href: '/battery-enclosures' },
+  { id: 'ci-storage', image: '/images/scenario-3.webp', icon: '5', href: '/commercial-ess-cabinet-manufacturer' },
+  { id: 'solar-pv', image: '/images/scenario-1.webp', icon: '3', href: '/applications/solar-self-consumption-battery-storage' },
+  { id: 'outdoor-emergency', image: '/images/scenario-4.webp', icon: '4', href: '/applications/commercial-backup-power-battery-storage' },
+  { id: 'low-speed-vehicle', image: '/images/scenario-5.webp', icon: '2', href: '/high-voltage-bms' },
 ]
 
 const CIRCUMFERENCE = 2 * Math.PI * 28
@@ -18,6 +21,7 @@ const CYCLE_SECONDS = 10
 
 export default function SolutionsShowcase() {
   const t = useTranslate()
+  const { lang } = useI18n()
   const shouldReduceMotion = useReducedMotion()
   const [active, setActive] = useState(0)
   const [cycle, setCycle] = useState(0)
@@ -166,6 +170,12 @@ export default function SolutionsShowcase() {
                 >
                   <h3 className="text-lg font-bold text-gray-900 md:text-2xl">{title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-gray-700">{description}</p>
+                  <Link
+                    href={localizedPath(lang, scenario.href)}
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-green-700 transition-colors hover:text-green-800"
+                  >
+                    {t('common.learnMore', 'Explore solution')} <ArrowRight size={15} />
+                  </Link>
                 </motion.div>
               </AnimatePresence>
             </div>

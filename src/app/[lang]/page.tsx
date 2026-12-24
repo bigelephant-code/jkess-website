@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       'commercial energy storage system',
       'battery storage cabinet',
     ],
-    image: '/images/mountain-bg.webp',
+    image: '/images/og/og-home.jpg',
     indexableLocales: coreLocalizedSeoLocales,
   })
 }

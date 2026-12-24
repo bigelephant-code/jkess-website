@@ -12,6 +12,8 @@ const PUBLIC_PATHS = [
   '/robots.txt',
   '/sitemap.xml',
   '/indexnow-key.txt',
+  '/llms.txt',
+  '/llms-full.txt',
   '/merchant-feed.xml',
   '/manifest.webmanifest',
   '/apple-touch-icon.png',

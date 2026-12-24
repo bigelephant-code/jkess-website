@@ -133,13 +133,94 @@ export function canonicalSeoPath(
   return localizedSeoPath(isSeoLocaleIndexable(lang, indexableLocales) ? lang : defaultLocale, path)
 }
 
+export function buildRobotsMetadata(indexable: boolean): NonNullable<Metadata['robots']> {
+  if (!indexable) {
+    return {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    }
+  }
+
+  return {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  }
+}
+
+export function ogImageForProduct(slug: string): string {
+  switch (slug) {
+    case 'battery-kit':
+      return '/images/og/og-battery-kit.jpg'
+    case '6u-battery-kit':
+      return '/images/og/og-6u-battery-kit.jpg'
+    case 'high-voltage-kit':
+      return '/images/og/og-high-voltage-kit.jpg'
+    case 'tness-ci-ess-cabinet':
+      return '/images/og/og-tness-ci-ess.jpg'
+    default:
+      return '/images/og/og-home.jpg'
+  }
+}
+
+export function ogImageForPath(pagePath: string, kind?: 'category' | 'solution' | 'guide'): string {
+  const normalized = pagePath.replace(/^\/+/, '')
+  if (normalized === '' || normalized === 'about' || normalized === 'contact') {
+    return '/images/og/og-home.jpg'
+  }
+  if (
+    normalized.includes('battery-box-manual') ||
+    normalized.includes('battery-enclosure') ||
+    normalized.includes('rack-battery') ||
+    normalized.includes('energy-storage-enclosures') ||
+    normalized.includes('lifepo4-battery-kit') ||
+    normalized === 'downloads' ||
+    normalized === 'europe'
+  ) {
+    return '/images/og/og-battery-enclosures.jpg'
+  }
+  if (
+    normalized.includes('high-voltage') ||
+    normalized.includes('bmu-battery-module') ||
+    normalized.includes('bcu-vs-bmu')
+  ) {
+    return '/images/og/og-high-voltage-kit.jpg'
+  }
+  if (
+    normalized.includes('commercial-') ||
+    normalized.includes('peak-shaving') ||
+    normalized.includes('ess-cooling') ||
+    normalized.includes('applications/') ||
+    normalized.includes('quote-preparation/')
+  ) {
+    return '/images/og/og-tness-ci-ess.jpg'
+  }
+  if (kind === 'guide' || normalized.startsWith('guides/') || normalized.startsWith('compare') || normalized === 'news') {
+    return '/images/og/og-guides.jpg'
+  }
+  return '/images/og/og-home.jpg'
+}
+
 export function buildPageMetadata({
   lang,
   path,
   title,
   description,
   keywords = [],
-  image = '/images/news-featured-energy-storage.jpg',
+  image = '/images/og/og-home.jpg',
   indexableLocales = englishOnlySeoLocales,
   alternateLocales,
   openGraphLocale,
@@ -157,17 +238,7 @@ export function buildPageMetadata({
     applicationName: 'JKESS',
     creator: 'JKBMS Electronic Technology Co.,Ltd',
     publisher: 'JKBMS Electronic Technology Co.,Ltd',
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: {
-        index: indexable,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-        'max-video-preview': -1,
-      },
-    },
+    robots: buildRobotsMetadata(indexable),
     alternates: {
       canonical: absoluteUrl(canonicalPath),
       languages: pageLanguageAlternates(path, resolvedAlternateLocales),

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { productVariantCommerce } from '@/lib/commerce'
-import { getProductBySlug, guideCopy } from '@/lib/products'
+import { getProductBySlug } from '@/lib/products'
 import {
   getNonBrandLandingPage,
   localizeNonBrandLandingPage,
@@ -12,12 +12,15 @@ import {
   type NonBrandLandingPage,
 } from '@/lib/non-brand-pages'
 import {
+  buildRobotsMetadata,
   canonicalSeoPath,
   isSeoLocaleIndexable,
   localizedSeoPath,
   nonBrandPageIndexableSeoLocales,
+  ogImageForPath,
   pageLanguageAlternates,
 } from '@/lib/seo'
+import { getLocalizedUiCopy } from '@/lib/localized-ui'
 import { resolveNonBrandBreadcrumbItems } from '@/lib/breadcrumbs'
 import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
@@ -50,38 +53,20 @@ function pageKeywords(page: NonBrandLandingPage) {
 }
 
 function nonBrandUiCopy(lang: string) {
-  const guide = guideCopy[lang as keyof typeof guideCopy] || guideCopy.en
-  if (lang === 'en') {
-    return {
-      requestSupport: 'Request configuration support',
-      viewDownloads: 'View technical downloads',
-      beforeQuote: 'Before requesting a quote',
-      prepareInputs: 'Prepare the project inputs',
-      prepareInputsBody:
-        'Include the target voltage, capacity, power, quantity, application, compatible equipment, destination country, site conditions, and required delivery scope.',
-      startInquiry: 'Start a technical inquiry',
-      relevantProducts: 'Relevant products',
-      continueSpec: 'Continue from the requirement to the product specification',
-      viewProductDetails: 'View product details',
-      faqEyebrow: 'Frequently asked questions',
-      faqTitle: 'Selection questions',
-      relatedPages: 'Related technical pages',
-    }
-  }
-
+  const ui = getLocalizedUiCopy(lang)
   return {
-    requestSupport: guide.quote,
-    viewDownloads: guide.europe,
-    beforeQuote: guide.quote,
-    prepareInputs: guide.enclosureEu,
-    prepareInputsBody: guide.desc,
-    startInquiry: guide.quote,
-    relevantProducts: guide.lifepo4Europe,
-    continueSpec: guide.desc,
-    viewProductDetails: guide.quote,
-    faqEyebrow: guide.europe,
-    faqTitle: guide.quote,
-    relatedPages: guide.europe,
+    requestSupport: ui.requestSupport,
+    viewDownloads: ui.viewDownloads,
+    beforeQuote: ui.beforeQuote,
+    prepareInputs: ui.prepareInputs,
+    prepareInputsBody: ui.prepareInputsBody,
+    startInquiry: ui.startInquiry,
+    relevantProducts: ui.relevantProducts,
+    continueSpec: ui.continueSpec,
+    viewProductDetails: ui.viewProductDetails,
+    faqEyebrow: ui.faqEyebrow,
+    faqTitle: ui.faqTitle,
+    relatedPages: ui.relatedPages,
   }
 }
 
@@ -96,6 +81,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonical = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
   const indexable = isSeoLocaleIndexable(lang, indexableLocales)
 
+  const ogImageUrl = absoluteUrl(ogImageForPath(sourcePage.path, sourcePage.kind))
+
   return {
     title: `${page.seoTitle ?? page.title} | JKESS`,
     description: page.description,
@@ -104,16 +91,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical,
       languages: pageLanguageAlternates(path, indexableLocales),
     },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: {
-        index: indexable,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: buildRobotsMetadata(indexable),
     openGraph: {
       type: page.kind === 'guide' ? 'article' : 'website',
       title: page.title,
@@ -121,7 +99,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: canonical,
       images: [
         {
-          url: absoluteUrl(page.image),
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: page.title,
@@ -132,7 +110,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: page.title,
       description: page.description,
-      images: [absoluteUrl(page.image)],
+      images: [ogImageUrl],
     },
   }
 }
@@ -160,7 +138,7 @@ function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
   if (page.kind === 'guide') {
     primaryEntity.author = { '@id': organizationId }
     primaryEntity.datePublished = '2026-06-28'
-    primaryEntity.dateModified = '2026-06-30'
+    primaryEntity.dateModified = page.path === 'battery-box-manual' ? '2026-12-25' : '2026-08-10'
   }
 
   const productItems = page.products

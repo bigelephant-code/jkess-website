@@ -3,6 +3,7 @@ import { getProductBySlug } from '@/lib/products'
 import { getLocalizedProductPageContent } from '@/lib/product-localizations'
 import {
   buildPageMetadata,
+  ogImageForProduct,
   productIndexableSeoLocales,
 } from '@/lib/seo'
 
@@ -90,7 +91,7 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
       'LiFePO4',
       ...(localizedKeywords[lang] ?? localizedKeywords.en),
     ],
-    image: product.images[0] ?? '/images/battery-kit-hero.webp',
+    image: ogImageForProduct(PRODUCT_SLUG),
     indexableLocales,
     alternateLocales: indexableLocales,
     openGraphLocale,

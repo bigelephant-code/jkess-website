@@ -37,12 +37,19 @@ const staticPaths = [
 ]
 const siteLastModified = new Date('2026-07-01')
 const staticPageLastModified: Record<string, Date> = {
+  '': new Date('2026-12-25'),
+  '/about': new Date('2026-12-25'),
+  '/products': new Date('2026-12-25'),
+  '/downloads': new Date('2026-12-25'),
+  '/news': new Date('2026-12-25'),
+  '/contact': new Date('2026-12-25'),
   '/authorized-distributors': new Date('2026-07-29'),
 }
 const productPageLastModified: Record<string, Date> = {
-  'battery-kit': new Date('2026-09-21'),
-  '6u-battery-kit': new Date('2026-09-21'),
-  'high-voltage-kit': new Date('2026-09-21'),
+  'battery-kit': new Date('2026-12-25'),
+  '6u-battery-kit': new Date('2026-12-25'),
+  'high-voltage-kit': new Date('2026-12-25'),
+  'tness-ci-ess-cabinet': new Date('2026-12-25'),
 }
 // Landing pages whose title/description were revised after siteLastModified.
 // Without this the sitemap would still advertise the older shared date and give
@@ -56,16 +63,17 @@ const nonBrandPageLastModified: Record<string, string> = {
   'applications/factory-energy-storage-system': '2026-08-10',
   'applications/solar-self-consumption-battery-storage': '2026-08-10',
   'applications/warehouse-supermarket-battery-storage': '2026-08-10',
-  'battery-box-manual': '2026-08-10',
-  'battery-enclosures/15kwh-lifepo4': '2026-08-10',
-  'battery-enclosures/16kwh-lifepo4': '2026-08-10',
+  'battery-box-manual': '2026-12-25',
+  'battery-enclosures': '2026-12-25',
+  'battery-enclosures/15kwh-lifepo4': '2026-12-25',
+  'battery-enclosures/16kwh-lifepo4': '2026-12-25',
   'bmu-battery-module': '2026-08-10',
   'can-rs485-bms-inverter-compatibility': '2026-08-10',
   'commercial-battery-storage-cabinet': '2026-08-10',
-  'commercial-energy-storage': '2026-08-10',
+  'commercial-energy-storage': '2026-12-25',
   'commercial-energy-storage/215kwh': '2026-08-10',
   'commercial-energy-storage/261kwh': '2026-08-10',
-  'commercial-ess-cabinet-manufacturer': '2026-08-10',
+  'commercial-ess-cabinet-manufacturer': '2026-12-25',
   compare: '2026-08-10',
   'compare/100a-vs-200a-high-voltage-bms': '2026-08-10',
   'compare/48v-vs-51-2v-lifepo4-battery': '2026-08-10',
@@ -91,7 +99,9 @@ const nonBrandPageLastModified: Record<string, string> = {
   'europe/spain-lifepo4-battery-kit': '2026-08-10',
   'europe/sweden-lifepo4-battery-kit': '2026-08-10',
   'guides/air-cooled-vs-liquid-cooled-ess': '2026-08-10',
-  'high-voltage-bms': '2026-08-10',
+  'high-voltage-bms': '2026-12-25',
+  'high-voltage-bms/100a': '2026-12-25',
+  'high-voltage-bms/200a': '2026-12-25',
   'high-voltage-bms-for-ess': '2026-08-10',
   'peak-shaving-battery-storage': '2026-08-10',
   'quote-preparation/commercial-ess-project-checklist': '2026-08-10',

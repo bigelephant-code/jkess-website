@@ -35,6 +35,7 @@ type ProductSchemaLabels = {
   installationNotes: string
   home: string
   products: string
+  buyingGuidesFor: (name: string) => string
 }
 
 export function getPurchaseNotice(product: Product): PurchaseNotice | null {
@@ -74,6 +75,23 @@ function productSchemaLabels(lang: string): ProductSchemaLabels {
       installationNotes: 'Installationshinweise',
       home: 'Startseite',
       products: 'Produkte',
+      buyingGuidesFor: (name) => `Einkaufsratgeber für ${name}`,
+    }
+  }
+
+  if (lang === 'nl') {
+    return {
+      batteryIncluded: 'Batterijcellen inbegrepen',
+      currentInventory: 'Actuele voorraad',
+      inventoryValue: (stock) => `${stock} stuks`,
+      applications: 'Toepassingen',
+      compatibleSystems: 'Compatibele systemen',
+      selectionNotes: 'Selectie-opmerkingen',
+      projectFit: 'Projectgeschiktheid',
+      installationNotes: 'Installatie-opmerkingen',
+      home: 'Startpagina',
+      products: 'Producten',
+      buyingGuidesFor: (name) => `Aankoopgidsen voor ${name}`,
     }
   }
 
@@ -89,6 +107,55 @@ function productSchemaLabels(lang: string): ProductSchemaLabels {
       installationNotes: 'Conseils d’installation',
       home: 'Accueil',
       products: 'Produits',
+      buyingGuidesFor: (name) => `Guides d’achat pour ${name}`,
+    }
+  }
+
+  if (lang === 'es') {
+    return {
+      batteryIncluded: 'Celdas de batería incluidas',
+      currentInventory: 'Inventario actual',
+      inventoryValue: (stock) => `${stock} unidades`,
+      applications: 'Aplicaciones',
+      compatibleSystems: 'Sistemas compatibles',
+      selectionNotes: 'Notas de selección',
+      projectFit: 'Idoneidad para el proyecto',
+      installationNotes: 'Notas de instalación',
+      home: 'Inicio',
+      products: 'Productos',
+      buyingGuidesFor: (name) => `Guías de compra para ${name}`,
+    }
+  }
+
+  if (lang === 'it') {
+    return {
+      batteryIncluded: 'Celle batteria incluse',
+      currentInventory: 'Disponibilità attuale',
+      inventoryValue: (stock) => `${stock} unità`,
+      applications: 'Applicazioni',
+      compatibleSystems: 'Sistemi compatibili',
+      selectionNotes: 'Note di selezione',
+      projectFit: 'Idoneità al progetto',
+      installationNotes: 'Note di installazione',
+      home: 'Home',
+      products: 'Prodotti',
+      buyingGuidesFor: (name) => `Guide all’acquisto per ${name}`,
+    }
+  }
+
+  if (lang === 'pl') {
+    return {
+      batteryIncluded: 'Ogniwa baterii w zestawie',
+      currentInventory: 'Aktualny stan magazynowy',
+      inventoryValue: (stock) => `${stock} szt.`,
+      applications: 'Zastosowania',
+      compatibleSystems: 'Kompatybilne systemy',
+      selectionNotes: 'Wskazówki wyboru',
+      projectFit: 'Dopasowanie do projektu',
+      installationNotes: 'Wskazówki montażowe',
+      home: 'Strona główna',
+      products: 'Produkty',
+      buyingGuidesFor: (name) => `Poradniki zakupowe dla ${name}`,
     }
   }
 
@@ -103,6 +170,7 @@ function productSchemaLabels(lang: string): ProductSchemaLabels {
     installationNotes: 'Installation Notes',
     home: 'Home',
     products: 'Products',
+    buyingGuidesFor: (name) => `Buying guides for ${name}`,
   }
 }
 
@@ -330,7 +398,7 @@ export function buildProductSchemaGraph(
       {
         '@type': 'ItemList',
         inLanguage: schemaLang,
-        name: `Buying guides for ${p.name}`,
+        name: labels.buyingGuidesFor(p.name),
         itemListElement: buyingGuideItems,
       },
     ],

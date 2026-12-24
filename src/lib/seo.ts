@@ -5,9 +5,23 @@ import { absoluteUrl } from '@/lib/site'
 
 export const englishOnlySeoLocales: readonly LangCode[] = ['en']
 export const euSeoPilotLocales: readonly LangCode[] = ['de', 'fr', 'es', 'it', 'nl', 'pl']
+export const flagshipEuSeoLocales: readonly LangCode[] = ['en', 'de', 'nl', 'fr', 'es', 'it', 'pl']
 export const allPublishedSeoLocales: readonly LangCode[] = locales.map((locale) => locale.code)
 export const coreLocalizedSeoLocales: readonly LangCode[] = allPublishedSeoLocales
 export const productLocalizedSeoLocales: readonly LangCode[] = ['en', ...euSeoPilotLocales]
+export const europeanCountryIndexableSeoLocalesByPath: Readonly<Record<string, readonly LangCode[]>> = {
+  'europe/germany-lifepo4-battery-kit': ['en', 'de'],
+  'europe/austria-lifepo4-battery-kit': ['en', 'de'],
+  'europe/france-lifepo4-battery-kit': ['en', 'fr'],
+  'europe/italy-lifepo4-battery-kit': ['en', 'it'],
+  'europe/netherlands-lifepo4-battery-kit': ['en', 'nl'],
+  'europe/belgium-lifepo4-battery-kit': ['en', 'nl', 'fr', 'de'],
+  'europe/poland-lifepo4-battery-kit': ['en', 'pl'],
+  'europe/spain-lifepo4-battery-kit': ['en', 'es'],
+  'europe/portugal-lifepo4-battery-kit': ['en', 'pt'],
+  'europe/sweden-lifepo4-battery-kit': ['en', 'sv'],
+  'europe/denmark-lifepo4-battery-kit': ['en', 'da'],
+}
 export const europeanCountryIndexableSeoLocales: readonly LangCode[] = [
   'en',
   'de',
@@ -27,6 +41,20 @@ export const authorizedDistributorIndexableSeoLocales: readonly LangCode[] = ['e
 export const policyIndexableSeoLocales: readonly LangCode[] = englishOnlySeoLocales
 export const technicalGuideIndexableSeoLocales: readonly LangCode[] = englishOnlySeoLocales
 export const specificationPageIndexableSeoLocales: readonly LangCode[] = englishOnlySeoLocales
+
+const flagshipNonBrandPaths = new Set([
+  'battery-box-manual',
+  'battery-enclosures',
+  'commercial-ess-cabinet-manufacturer',
+])
+
+const flagshipSpecificationPaths = new Set([
+  'battery-enclosures/16kwh-lifepo4',
+])
+
+const flagshipTechnicalGuideSlugs = new Set([
+  'bcu-vs-bmu',
+])
 
 const coreLocalizedStaticPaths = new Set([
   '',
@@ -87,9 +115,28 @@ export function isEuropeanCountryLandingPath(pagePath: string): boolean {
 }
 
 export function nonBrandPageIndexableSeoLocales(pagePath: string): readonly LangCode[] {
-  return isEuropeanCountryLandingPath(pagePath)
-    ? europeanCountryIndexableSeoLocales
-    : englishOnlySeoLocales
+  const normalized = pagePath.replace(/^\//, '')
+  if (flagshipNonBrandPaths.has(normalized)) {
+    return flagshipEuSeoLocales
+  }
+  const countryLocales = europeanCountryIndexableSeoLocalesByPath[normalized]
+  if (countryLocales) {
+    return countryLocales
+  }
+  return englishOnlySeoLocales
+}
+
+export function specificationPageIndexableSeoLocalesForPath(pagePath: string): readonly LangCode[] {
+  const normalized = pagePath.replace(/^\//, '')
+  return flagshipSpecificationPaths.has(normalized)
+    ? flagshipEuSeoLocales
+    : specificationPageIndexableSeoLocales
+}
+
+export function technicalGuideIndexableSeoLocalesForSlug(slug: string): readonly LangCode[] {
+  return flagshipTechnicalGuideSlugs.has(slug)
+    ? flagshipEuSeoLocales
+    : technicalGuideIndexableSeoLocales
 }
 
 export function productIndexableSeoLocales(slug: string): readonly LangCode[] {

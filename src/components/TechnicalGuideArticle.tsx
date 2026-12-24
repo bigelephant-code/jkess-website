@@ -3,8 +3,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { getProductBySlug } from '@/lib/products'
+import { getLocalizedProductPageContent } from '@/lib/product-localizations'
+import { localizeTechnicalGuide } from '@/lib/flagship-localizations'
 import type { TechnicalGuide } from '@/lib/technical-guides'
-import { absoluteUrl, siteUrl } from '@/lib/site'
+import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
 import {
   buildRobotsMetadata,
@@ -13,7 +15,8 @@ import {
   localizedSeoPath,
   ogImageForPath,
   pageLanguageAlternates,
-  technicalGuideIndexableSeoLocales,
+  productIndexableSeoLocales,
+  technicalGuideIndexableSeoLocalesForSlug,
 } from '@/lib/seo'
 import { getLocalizedUiCopy } from '@/lib/localized-ui'
 
@@ -42,10 +45,12 @@ function guideKeywords(guide: TechnicalGuide) {
   ])).slice(0, 14)
 }
 
-export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string): Metadata {
-  const path = `/guides/${guide.slug}`
-  const canonical = absoluteUrl(canonicalSeoPath(lang, path, technicalGuideIndexableSeoLocales))
-  const indexable = isSeoLocaleIndexable(lang, technicalGuideIndexableSeoLocales)
+export function buildTechnicalGuideMetadata(sourceGuide: TechnicalGuide, lang: string): Metadata {
+  const guide = localizeTechnicalGuide(sourceGuide, lang)
+  const path = `/guides/${sourceGuide.slug}`
+  const indexableLocales = technicalGuideIndexableSeoLocalesForSlug(sourceGuide.slug)
+  const canonical = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
+  const indexable = isSeoLocaleIndexable(lang, indexableLocales)
 
   const ogImageUrl = absoluteUrl(ogImageForPath(path, 'guide'))
 
@@ -55,7 +60,7 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
     keywords: guideKeywords(guide),
     alternates: {
       canonical,
-      languages: pageLanguageAlternates(path, technicalGuideIndexableSeoLocales),
+      languages: pageLanguageAlternates(path, indexableLocales),
     },
     robots: buildRobotsMetadata(indexable),
     openGraph: {
@@ -81,15 +86,28 @@ export function buildTechnicalGuideMetadata(guide: TechnicalGuide, lang: string)
   }
 }
 
+const HV_KIT_CTA_BY_LOCALE: Readonly<Record<string, string>> = {
+  de: 'Hochvolt-BMS-Kit entdecken',
+  nl: 'Bekijk hoogspannings-BMS-kit',
+  fr: 'Découvrir le kit BMS haute tension',
+  es: 'Ver kit BMS de alta tensión',
+  it: 'Scopri il kit BMS alta tensione',
+  pl: 'Zobacz zestaw BMS wysokiego napięcia',
+}
+
 function guideJsonLd(guide: TechnicalGuide, lang: string) {
   const path = `/guides/${guide.slug}`
-  const url = absoluteUrl(canonicalSeoPath(lang, path))
-  const technicalGuidesUrl = absoluteUrl(canonicalSeoPath(lang, '/news'))
-  const ui = getLocalizedUiCopy(lang)
+  const indexableLocales = technicalGuideIndexableSeoLocalesForSlug(guide.slug)
+  const schemaLang = isSeoLocaleIndexable(lang, indexableLocales) ? lang : 'en'
+  const url = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
+  const homeUrl = absoluteUrl(localizedSeoPath(schemaLang, '/'))
+  const technicalGuidesUrl = absoluteUrl(canonicalSeoPath(schemaLang, '/news'))
+  const ui = getLocalizedUiCopy(schemaLang)
   const productItems = guide.relatedProducts
     .map((slug, index) => {
-      const product = getProductBySlug(slug)
-      if (!product) return null
+      const sourceProduct = getProductBySlug(slug)
+      if (!sourceProduct) return null
+      const product = getLocalizedProductPageContent(sourceProduct, schemaLang).product
 
       return {
         '@type': 'ListItem',
@@ -99,7 +117,7 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
           name: product.name,
           description: product.tagline,
           image: product.images[0] ? absoluteUrl(product.images[0]) : undefined,
-          url: absoluteUrl(canonicalSeoPath(lang, `/products/${product.slug}`)),
+          url: absoluteUrl(canonicalSeoPath(schemaLang, `/products/${product.slug}`, productIndexableSeoLocales(product.slug))),
           about: {
             '@type': 'Thing',
             name: product.name,
@@ -114,7 +132,7 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
     item: {
       '@type': 'WebPage',
       name: item.label,
-      url: absoluteUrl(canonicalSeoPath(lang, item.href)),
+      url: absoluteUrl(localizedSeoPath(schemaLang, item.href)),
     },
   }))
 
@@ -130,7 +148,7 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
         image: absoluteUrl(guide.image),
         url,
         mainEntityOfPage: url,
-        inLanguage: lang,
+        inLanguage: schemaLang,
         datePublished: guide.datePublished,
         dateModified: guide.dateModified,
         author: { '@id': organizationId },
@@ -138,19 +156,22 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
       },
       {
         '@type': 'BreadcrumbList',
+        inLanguage: schemaLang,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
           { '@type': 'ListItem', position: 2, name: ui.technicalGuides, item: technicalGuidesUrl },
           { '@type': 'ListItem', position: 3, name: guide.title, item: url },
         ],
       },
       {
         '@type': 'ItemList',
+        inLanguage: schemaLang,
         name: `${ui.relevantProducts}: ${guide.title}`,
         itemListElement: productItems,
       },
       {
         '@type': 'ItemList',
+        inLanguage: schemaLang,
         name: `${ui.readMore}: ${guide.title}`,
         itemListElement: relatedPageItems,
       },
@@ -159,6 +180,7 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
             {
               '@type': 'FAQPage',
               '@id': `${url}#faq`,
+              inLanguage: schemaLang,
               mainEntity: guide.faqs.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
@@ -175,16 +197,21 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
 }
 
 export default function TechnicalGuideArticle({
-  guide,
+  guide: sourceGuide,
   lang,
 }: {
   guide: TechnicalGuide
   lang: string
 }) {
+  const guide = localizeTechnicalGuide(sourceGuide, lang)
   const products = guide.relatedProducts
-    .map((slug) => getProductBySlug(slug))
+    .map((slug) => {
+      const product = getProductBySlug(slug)
+      return product ? getLocalizedProductPageContent(product, lang).product : null
+    })
     .filter(Boolean)
   const ui = getLocalizedUiCopy(lang)
+  const hvKitCtaLabel = HV_KIT_CTA_BY_LOCALE[lang] ?? 'Explore High Voltage BMS Kit'
 
   return (
     <>
@@ -249,7 +276,7 @@ export default function TechnicalGuideArticle({
                 </div>
                 {guide.relatedProducts.includes('high-voltage-kit') && (
                   <Link href={localizedSeoPath(lang, '/products/high-voltage-kit')} className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-5 py-3 text-sm font-bold text-black transition hover:bg-green-400">
-                    Explore High Voltage BMS Kit <ArrowRight size={16} />
+                    {hvKitCtaLabel} <ArrowRight size={16} />
                   </Link>
                 )}
                 <Link href={localizedSeoPath(lang, '/shipping-quote')} className={`${guide.relatedProducts.includes('high-voltage-kit') ? 'mt-3' : 'mt-7'} inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100`}>

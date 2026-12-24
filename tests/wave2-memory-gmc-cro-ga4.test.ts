@@ -207,9 +207,13 @@ test('Wave2-P1-CRO: /battery-enclosures and /battery-box-manual sharpen EN metad
   assert.ok(manual.description.includes('51.2V') && manual.description.includes('free EU shipping'))
   assert.ok(manual.description.length <= 165)
 
-  // Localized variants must drop English seoTitle
-  assert.equal(localizeNonBrandLandingPage(enclosures, 'de').seoTitle, undefined)
-  assert.equal(localizeNonBrandLandingPage(manual, 'de').seoTitle, undefined)
+  // Flagship EU locales get native seoTitle (never leaking EN); non-flagship locales drop EN seoTitle
+  const deEnclosures = localizeNonBrandLandingPage(enclosures, 'de')
+  const deManual = localizeNonBrandLandingPage(manual, 'de')
+  assert.ok(deEnclosures.seoTitle && deEnclosures.seoTitle !== enclosures.seoTitle)
+  assert.ok(deManual.seoTitle && deManual.seoTitle !== manual.seoTitle)
+  assert.equal(localizeNonBrandLandingPage(enclosures, 'cs').seoTitle, undefined)
+  assert.equal(localizeNonBrandLandingPage(manual, 'cs').seoTitle, undefined)
 })
 
 test('Wave2-P1-GA4: strict pre-consent no-op (zero gtag/dataLayer calls when consent is unset or declined)', () => {

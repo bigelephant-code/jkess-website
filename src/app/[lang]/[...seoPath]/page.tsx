@@ -21,6 +21,7 @@ import {
   pageLanguageAlternates,
 } from '@/lib/seo'
 import { getLocalizedUiCopy } from '@/lib/localized-ui'
+import { getLocalizedManualCheckoutCopy } from '@/lib/flagship-localizations'
 import { resolveNonBrandBreadcrumbItems } from '@/lib/breadcrumbs'
 import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
@@ -118,9 +119,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
   const path = `/${page.path}`
   const indexableLocales = nonBrandPageIndexableSeoLocales(page.path)
+  const schemaLang = isSeoLocaleIndexable(lang, indexableLocales) ? lang : 'en'
   const url = absoluteUrl(canonicalSeoPath(lang, path, indexableLocales))
   const primaryType = page.kind === 'category' ? 'CollectionPage' : page.kind === 'guide' ? 'TechArticle' : 'WebPage'
-  const ui = nonBrandUiCopy(lang)
+  const ui = nonBrandUiCopy(schemaLang)
 
   const primaryEntity: Record<string, unknown> = {
     '@type': primaryType,
@@ -130,7 +132,7 @@ function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
     description: page.description,
     url,
     image: absoluteUrl(page.image),
-    inLanguage: lang,
+    inLanguage: schemaLang,
     publisher: { '@id': organizationId },
     mainEntityOfPage: url,
   }
@@ -221,6 +223,7 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
   const quoteHref = localizedSeoPath(lang, '/shipping-quote')
   const downloadsHref = localizedSeoPath(lang, '/downloads')
   const ui = nonBrandUiCopy(lang)
+  const manualCopy = getLocalizedManualCheckoutCopy(lang)
   const manualDirectCheckoutKits = sourcePage.path === 'battery-box-manual'
     ? (['battery-kit', '6u-battery-kit'] as const).flatMap((slug) => {
         const kit = getProductBySlug(slug)
@@ -232,11 +235,9 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
         const maxPrice = Math.max(...prices)
         return [{
           slug: kit.slug,
-          name: slug === 'battery-kit' ? 'Caster Battery Kit (51.2V 15kWh/16kWh)' : '6U Rack Battery Kit (51.2V 15kWh)',
+          name: slug === 'battery-kit' ? manualCopy.casterName : manualCopy.rackName,
           priceRange: `$${minPrice}–$${maxPrice}`,
-          summary: slug === 'battery-kit'
-            ? 'Enclosure Only ($300) · +LCD & BMS ($400) · CCS ($599)'
-            : 'Enclosure Only ($280) · +LCD & BMS ($499) · CCS ($599)',
+          summary: slug === 'battery-kit' ? manualCopy.casterSummary : manualCopy.rackSummary,
           image: kit.images[0] || '/images/battery-kit-hero.webp',
           href: localizedSeoPath(lang, `/products/${kit.slug}`),
         }]
@@ -306,21 +307,21 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
 
           {manualDirectCheckoutKits.length > 0 && (
             <section
-              aria-label="Direct checkout battery enclosure kits"
+              aria-label={manualCopy.eyebrow}
               className="border-b border-gray-200 bg-white"
             >
               <div className="mx-auto max-w-7xl px-6 py-8">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
-                      Direct-checkout hardware
+                      {manualCopy.eyebrow}
                     </p>
                     <h2 className="mt-1 text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">
-                      Order the JKESS 51.2V LiFePO4 battery enclosure kits
+                      {manualCopy.heading}
                     </h2>
                   </div>
                   <p className="text-xs font-semibold text-gray-600">
-                    Battery cells not included · Free EU shipping
+                    {manualCopy.metaNote}
                   </p>
                 </div>
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -352,7 +353,7 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
                           {kit.summary}
                         </p>
                         <p className="mt-1 text-xs font-medium text-gray-500">
-                          Battery cells not included · Free EU shipping
+                          {manualCopy.cardFooter}
                         </p>
                         <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-gray-950 group-hover:text-green-700">
                           {ui.viewProductDetails} <ArrowRight size={14} />

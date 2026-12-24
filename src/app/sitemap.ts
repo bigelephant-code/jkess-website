@@ -9,9 +9,9 @@ import {
   nonBrandPageIndexableSeoLocales,
   pageLanguageAlternates,
   productIndexableSeoLocales,
-  specificationPageIndexableSeoLocales,
+  specificationPageIndexableSeoLocalesForPath,
   staticPathIndexableSeoLocales,
-  technicalGuideIndexableSeoLocales,
+  technicalGuideIndexableSeoLocalesForSlug,
 } from '@/lib/seo'
 
 const policyPaths = [
@@ -84,20 +84,20 @@ const nonBrandPageLastModified: Record<string, string> = {
   'ess-rack-mount-battery-modules': '2026-08-10',
   europe: '2026-08-10',
   'europe/48v-battery-enclosure-eu-shipping': '2026-08-10',
-  'europe/austria-lifepo4-battery-kit': '2026-08-10',
-  'europe/belgium-lifepo4-battery-kit': '2026-08-10',
+  'europe/austria-lifepo4-battery-kit': '2026-12-25',
+  'europe/belgium-lifepo4-battery-kit': '2026-12-25',
   'europe/commercial-energy-storage-cabinet-europe': '2026-08-10',
-  'europe/denmark-lifepo4-battery-kit': '2026-08-10',
+  'europe/denmark-lifepo4-battery-kit': '2026-12-25',
   'europe/eu-warehouse-battery-kit': '2026-08-10',
-  'europe/france-lifepo4-battery-kit': '2026-08-10',
-  'europe/germany-lifepo4-battery-kit': '2026-08-10',
-  'europe/italy-lifepo4-battery-kit': '2026-08-10',
+  'europe/france-lifepo4-battery-kit': '2026-12-25',
+  'europe/germany-lifepo4-battery-kit': '2026-12-25',
+  'europe/italy-lifepo4-battery-kit': '2026-12-25',
   'europe/lifepo4-battery-kit-europe': '2026-08-10',
-  'europe/netherlands-lifepo4-battery-kit': '2026-08-10',
-  'europe/poland-lifepo4-battery-kit': '2026-08-10',
-  'europe/portugal-lifepo4-battery-kit': '2026-08-10',
-  'europe/spain-lifepo4-battery-kit': '2026-08-10',
-  'europe/sweden-lifepo4-battery-kit': '2026-08-10',
+  'europe/netherlands-lifepo4-battery-kit': '2026-12-25',
+  'europe/poland-lifepo4-battery-kit': '2026-12-25',
+  'europe/portugal-lifepo4-battery-kit': '2026-12-25',
+  'europe/spain-lifepo4-battery-kit': '2026-12-25',
+  'europe/sweden-lifepo4-battery-kit': '2026-12-25',
   'guides/air-cooled-vs-liquid-cooled-ess': '2026-08-10',
   'high-voltage-bms': '2026-12-25',
   'high-voltage-bms/100a': '2026-12-25',
@@ -209,13 +209,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const page of specificationLandingPages) {
     const path = `/${page.path}`
-    const languageAlternates = pageLanguageAlternates(path, specificationPageIndexableSeoLocales)
+    const indexableLocales = specificationPageIndexableSeoLocalesForPath(page.path)
+    const languageAlternates = pageLanguageAlternates(path, indexableLocales)
     const revisedOn = nonBrandPageLastModified[page.path]
     const pageLastModified = revisedOn
       ? new Date(`${revisedOn}T00:00:00.000Z`)
       : siteLastModified
 
-    for (const locale of specificationPageIndexableSeoLocales) {
+    for (const locale of indexableLocales) {
       entries.push({
         url: absoluteUrl(localizedSeoPath(locale, path)),
         lastModified: pageLastModified,
@@ -231,12 +232,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const guide of technicalGuides) {
     const path = `/guides/${guide.slug}`
-    const languageAlternates = pageLanguageAlternates(path, technicalGuideIndexableSeoLocales)
+    const indexableLocales = technicalGuideIndexableSeoLocalesForSlug(guide.slug)
+    const languageAlternates = pageLanguageAlternates(path, indexableLocales)
     // Guides carry their own revision date. Reporting the shared site date here
     // would tell crawlers the page is unchanged on the day it was edited.
     const guideLastModified = new Date(`${guide.dateModified}T00:00:00.000Z`)
 
-    for (const locale of technicalGuideIndexableSeoLocales) {
+    for (const locale of indexableLocales) {
       entries.push({
         url: absoluteUrl(localizedSeoPath(locale, path)),
         lastModified: guideLastModified,

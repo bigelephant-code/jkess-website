@@ -1,4 +1,5 @@
 import { guideCopy } from '@/lib/products'
+import { localizeFlagshipNonBrandPage } from '@/lib/flagship-localizations'
 
 export interface NonBrandPageHighlight {
   label: string
@@ -247,24 +248,24 @@ function buildEuropeanCountryPage(config: EuropeanCountryPageConfig): NonBrandLa
     ],
     related: [
       {
-        href: '/europe',
-        label: 'Europe battery storage hub',
-        description: 'Navigate EU battery kit, country page, 48V enclosure, and C&I ESS quotation paths.',
+        href: '/products/battery-kit',
+        label: `JKLR Wheeled Battery Kit for ${config.country}`,
+        description: `Direct-checkout 51.2V 15kWh/16kWh caster kit ($300/$400/$599 CCS, cells not included) with free EU shipping to ${config.country}.`,
       },
       {
-        href: '/europe/eu-warehouse-battery-kit',
-        label: 'EU warehouse battery kit checklist',
-        description: 'Prepare delivery country, postal code, quantity, kit option, and freight review details.',
+        href: '/products/6u-battery-kit',
+        label: `JKLU 6U Rack Battery Kit for ${config.country}`,
+        description: `19-inch 6U rack enclosure kit ($280/$499/$599 CCS, cells not included) with EUR live FX lock at checkout.`,
       },
       {
-        href: '/europe/commercial-energy-storage-cabinet-europe',
-        label: 'Commercial energy storage cabinet Europe',
-        description: 'Prepare C&I cabinet capacity, PCS power, cooling, documentation, and delivery scope.',
+        href: '/battery-box-manual',
+        label: 'JKESS battery box manual & downloads',
+        description: 'Open official JKLR/JKLU manuals, 280Ah–320Ah fitment specs, and JK-PB V19 BMS guides.',
       },
       {
-        href: '/can-rs485-bms-inverter-compatibility',
-        label: 'CAN and RS485 compatibility checklist',
-        description: 'Review protocol, pinout, firmware, and commissioning checks before ordering.',
+        href: '/battery-enclosures/16kwh-lifepo4',
+        label: '16kWh LiFePO4 battery enclosure guide',
+        description: 'Plan 51.2V 16S 314Ah/320Ah builds with wheeled JKLR or 6U rack JKLU enclosures.',
       },
     ],
   }
@@ -532,10 +533,252 @@ function localizeGenericNonBrandLandingPage(page: NonBrandLandingPage, lang: str
   }
 }
 
+const countryEnrichmentByLocale: Readonly<
+  Record<
+    string,
+    {
+      shippingHighlight: string
+      fxAndFitmentTitle: string
+      fxAndFitmentBody: (country: string) => string
+      fitmentBullets: string[]
+      productLabels: {
+        wheeled: string
+        rack: string
+        hv: string
+        cabinet: string
+      }
+      relatedLabels: {
+        wheeled: string
+        rack: string
+        manual: string
+        enclosure16: string
+      }
+    }
+  >
+> = {
+  de: {
+    shippingHighlight: 'Gratis EU-Versand (8–38 Werktage)',
+    fxAndFitmentTitle: 'EU-Gratisversand, EUR-Checkout & JKLR/JKLU Zellkompatibilität',
+    fxAndFitmentBody: (country) =>
+      `Bestellungen nach ${country} erhalten kostenlosen EU-Standardversand (ca. 8–38 Werktage inkl. Bearbeitung) mit transparenter EUR-Wechselkursfixierung beim Checkout. Sowohl das Rollengehäuse JKLR010D/015D/020D ($300/$400/$599 CCS) als auch das 6U-Rackgehäuse JKLU010D/015D/020D ($280/$499/$599 CCS) bestehen aus verzinktem Stahlblech für 16S 280Ah–320Ah LiFePO4-Zellen (ohne Zellen).`,
+    fitmentBullets: [
+      'Rollengehäuse JKLR (835 × 400 × 280 mm, IP54): $300 Nur Gehäuse · $400 +LCD & JK-PB V19 BMS · $599 CCS-Version.',
+      '6U-Rackgehäuse JKLU (735 × 420 × 270 mm, IP20): $280 Nur Gehäuse · $499 +LCD & JK-PB V19 BMS · $599 CCS-Version.',
+      'Kompatibel mit 16S 280Ah / 304Ah / 314Ah / 320Ah prismatischen LiFePO4-Zellen (Zellen nicht enthalten).',
+      'EU-Standardversand kostenlos (8–38 Werktage), tagesaktueller EUR-Kurs beim Checkout fixiert.',
+    ],
+    productLabels: {
+      wheeled: 'JKESS Batteriegehäuse mit Rollen (JKLR)',
+      rack: 'JKESS 6U Rack-Batteriegehäuse (JKLU)',
+      hv: 'JKESS Hochvolt-BMS-Kit (HV-BC150/250)',
+      cabinet: 'C&I Hochvolt-ESS-Schrank (Angebot)',
+    },
+    relatedLabels: {
+      wheeled: 'Rollen-Batteriegehäuse JKLR ansehen',
+      rack: '6U Rack-Batteriegehäuse JKLU ansehen',
+      manual: 'JKESS Batteriebox Handbuch & Downloads',
+      enclosure16: '16kWh LiFePO4 Batteriegehäuse Leitfaden',
+    },
+  },
+  nl: {
+    shippingHighlight: 'Gratis EU-verzending (8–38 werkdagen)',
+    fxAndFitmentTitle: 'Gratis EU-verzending, EUR-checkout & JKLR/JKLU celcompatibiliteit',
+    fxAndFitmentBody: (country) =>
+      `Bestellingen naar ${country} profiteren van gratis EU-standaardverzending (ca. 8–38 werkdagen incl. verwerking) en een actuele EUR-wisselkoersvergrendeling bij afrekenen. Zowel de verrijdbare JKLR010D/015D/020D ($300/$400/$599 CCS) als de 6U rack JKLU010D/015D/020D ($280/$499/$599 CCS) is vervaardigd uit gegalvaniseerd plaatstaal voor 16S 280Ah–320Ah LiFePO4-cellen (zonder cellen).`,
+    fitmentBullets: [
+      'Verrijdbare JKLR (835 × 400 × 280 mm, IP54): $300 alleen behuizing · $400 +LCD & JK-PB V19 BMS · $599 CCS.',
+      '6U rack JKLU (735 × 420 × 270 mm, IP20): $280 alleen behuizing · $499 +LCD & JK-PB V19 BMS · $599 CCS.',
+      'Geschikt voor 16S 280Ah / 304Ah / 314Ah / 320Ah prismatische LiFePO4-cellen (batterijcellen niet inbegrepen).',
+      'Gratis EU-standaardverzending (8–38 werkdagen) met live EUR-koersvergrendeling bij betaling.',
+    ],
+    productLabels: {
+      wheeled: 'JKESS batterijbehuizing met wielen (JKLR)',
+      rack: 'JKESS 6U rack-batterijbehuizing (JKLU)',
+      hv: 'JKESS hoogspannings-BMS-kit (HV-BC150/250)',
+      cabinet: 'C&I hoogspannings-ESS-kast (Op offerte)',
+    },
+    relatedLabels: {
+      wheeled: 'Bekijk verrijdbare JKLR batterijkit',
+      rack: 'Bekijk 6U rack JKLU batterijkit',
+      manual: 'JKESS batterijbox handleiding & downloads',
+      enclosure16: '16kWh LiFePO4 batterijbehuizing gids',
+    },
+  },
+  fr: {
+    shippingHighlight: 'Livraison UE gratuite (8–38 jours ouvrés)',
+    fxAndFitmentTitle: 'Livraison UE gratuite, paiement EUR & compatibilité JKLR/JKLU',
+    fxAndFitmentBody: (country) =>
+      `Les commandes vers ${country} bénéficient de la livraison standard UE gratuite (env. 8–38 jours ouvrés traitement inclus) avec taux EUR verrouillé au paiement. Les gammes sur roulettes JKLR010D/015D/020D ($300/$400/$599 CCS) et rack 6U JKLU010D/015D/020D ($280/$499/$599 CCS) en tôle d’acier galvanisé accueillent 16 cellules LiFePO4 280Ah–320Ah (sans cellules).`,
+    fitmentBullets: [
+      'Série sur roulettes JKLR (835 × 400 × 280 mm, IP54) : $300 boîtier seul · $400 +LCD & JK-PB V19 BMS · $599 CCS.',
+      'Série rack 6U JKLU (735 × 420 × 270 mm, IP20) : $280 boîtier seul · $499 +LCD & JK-PB V19 BMS · $599 CCS.',
+      'Compatible cellules prismatiques 16S 280Ah / 304Ah / 314Ah / 320Ah LiFePO4 (cellules non incluses).',
+      'Livraison standard UE gratuite (8–38 jours ouvrés) et taux de change EUR garanti lors du règlement.',
+    ],
+    productLabels: {
+      wheeled: 'Kit boîtier batterie sur roulettes (JKLR)',
+      rack: 'Kit boîtier batterie rack 6U (JKLU)',
+      hv: 'Kit BMS haute tension (HV-BC150/250)',
+      cabinet: 'Armoire ESS C&I haute tension (Sur devis)',
+    },
+    relatedLabels: {
+      wheeled: 'Voir le kit sur roulettes JKLR',
+      rack: 'Voir le kit rack 6U JKLU',
+      manual: 'Manuel boîtier batterie JKESS & téléchargements',
+      enclosure16: 'Guide boîtier LiFePO4 16kWh',
+    },
+  },
+  es: {
+    shippingHighlight: 'Envío UE gratis (8–38 días laborables)',
+    fxAndFitmentTitle: 'Envío UE gratuito, cambio EUR en checkout y compatibilidad JKLR/JKLU',
+    fxAndFitmentBody: (country) =>
+      `Los pedidos a ${country} incluyen envío estándar UE gratuito (aprox. 8–38 días laborables) y tipo de cambio EUR fijado al finalizar la compra. Tanto la serie con ruedas JKLR010D/015D/020D ($300/$400/$599 CCS) como la rack 6U JKLU010D/015D/020D ($280/$499/$599 CCS) en chapa de acero galvanizado admiten celdas 16S LiFePO4 de 280Ah–320Ah (sin celdas).`,
+    fitmentBullets: [
+      'Serie con ruedas JKLR (835 × 400 × 280 mm, IP54): $300 solo caja · $400 +LCD y BMS JK-PB V19 · $599 CCS.',
+      'Serie rack 6U JKLU (735 × 420 × 270 mm, IP20): $280 solo caja · $499 +LCD y BMS JK-PB V19 · $599 CCS.',
+      'Compatible con celdas prismáticas 16S 280Ah / 304Ah / 314Ah / 320Ah LiFePO4 (celdas no incluidas).',
+      'Envío estándar gratuito en la UE (8–38 días laborables) con cambio EUR bloqueado al pagar.',
+    ],
+    productLabels: {
+      wheeled: 'Kit de batería JKESS con ruedas (JKLR)',
+      rack: 'Kit de batería rack 6U JKESS (JKLU)',
+      hv: 'Kit BMS de alta tensión (HV-BC150/250)',
+      cabinet: 'Armario ESS C&I alta tensión (Cotización)',
+    },
+    relatedLabels: {
+      wheeled: 'Ver kit con ruedas JKLR',
+      rack: 'Ver kit rack 6U JKLU',
+      manual: 'Manual caja de batería JKESS y descargas',
+      enclosure16: 'Guía caja LiFePO4 16kWh',
+    },
+  },
+  it: {
+    shippingHighlight: 'Spedizione UE gratuita (8–38 giorni lavorativi)',
+    fxAndFitmentTitle: 'Spedizione UE gratuita, cambio EUR al checkout e compatibilità JKLR/JKLU',
+    fxAndFitmentBody: (country) =>
+      `Gli ordini verso ${country} includono spedizione standard UE gratuita (circa 8–38 giorni lavorativi) e tasso EUR bloccato al checkout. Sia la serie con ruote JKLR010D/015D/020D ($300/$400/$599 CCS) sia la rack 6U JKLU010D/015D/020D ($280/$499/$599 CCS) in lamiera d’acciaio zincato supportano celle 16S LiFePO4 da 280Ah–320Ah (senza celle).`,
+    fitmentBullets: [
+      'Serie con ruote JKLR (835 × 400 × 280 mm, IP54): $300 solo box · $400 +LCD e BMS JK-PB V19 · $599 CCS.',
+      'Serie rack 6U JKLU (735 × 420 × 270 mm, IP20): $280 solo box · $499 +LCD e BMS JK-PB V19 · $599 CCS.',
+      'Compatibile con celle prismatiche 16S 280Ah / 304Ah / 314Ah / 320Ah LiFePO4 (celle non incluse).',
+      'Spedizione standard UE gratuita (8–38 giorni lavorativi) e cambio EUR garantito al pagamento.',
+    ],
+    productLabels: {
+      wheeled: 'Kit batteria JKESS con ruote (JKLR)',
+      rack: 'Kit batteria rack 6U JKESS (JKLU)',
+      hv: 'Kit BMS alta tensione (HV-BC150/250)',
+      cabinet: 'Armadio ESS C&I alta tensione (Preventivo)',
+    },
+    relatedLabels: {
+      wheeled: 'Vedi kit con ruote JKLR',
+      rack: 'Vedi kit rack 6U JKLU',
+      manual: 'Manuale box batteria JKESS e download',
+      enclosure16: 'Guida contenitore LiFePO4 16kWh',
+    },
+  },
+  pl: {
+    shippingHighlight: 'Darmowa wysyłka UE (8–38 dni roboczych)',
+    fxAndFitmentTitle: 'Bezpłatna wysyłka UE, kurs EUR w checkout i dopasowanie JKLR/JKLU',
+    fxAndFitmentBody: (country) =>
+      `Zamówienia do ${country} objęte są bezpłatną wysyłką standardową w UE (ok. 8–38 dni roboczych) oraz blokadą dziennego kursu EUR przy płatności. Zarówno obudowa na kółkach JKLR010D/015D/020D ($300/$400/$599 CCS), jak i rack 6U JKLU010D/015D/020D ($280/$499/$599 CCS) z ocynkowanej blachy stalowej obsługują ogniwa 16S LiFePO4 280Ah–320Ah (bez ogniw).`,
+    fitmentBullets: [
+      'Seria na kółkach JKLR (835 × 400 × 280 mm, IP54): $300 sama obudowa · $400 +LCD i BMS JK-PB V19 · $599 CCS.',
+      'Seria rack 6U JKLU (735 × 420 × 270 mm, IP20): $280 sama obudowa · $499 +LCD i BMS JK-PB V19 · $599 CCS.',
+      'Zgodność z pryzmatycznymi ogniwami 16S 280Ah / 304Ah / 314Ah / 320Ah LiFePO4 (ogniwa nie są zawarte).',
+      'Bezpłatna wysyłka standardowa UE (8–38 dni roboczych) z dziennym kursem EUR przy płatności.',
+    ],
+    productLabels: {
+      wheeled: 'Zestaw obudowy baterii z kółkami (JKLR)',
+      rack: 'Zestaw obudowy rack 6U (JKLU)',
+      hv: 'Zestaw BMS wysokiego napięcia (HV-BC150/250)',
+      cabinet: 'Szafa ESS C&I wysokiego napięcia (Oferta)',
+    },
+    relatedLabels: {
+      wheeled: 'Zobacz zestaw na kółkach JKLR',
+      rack: 'Zobacz zestaw rack 6U JKLU',
+      manual: 'Instrukcja obudowy baterii JKESS i pliki',
+      enclosure16: 'Poradnik obudowy LiFePO4 16kWh',
+    },
+  },
+  pt: {
+    shippingHighlight: 'Envio UE grátis (8–38 dias úteis)',
+    fxAndFitmentTitle: 'Envio UE gratuito, câmbio EUR no checkout e compatibilidade JKLR/JKLU',
+    fxAndFitmentBody: (country) =>
+      `As encomendas para ${country} beneficiam de envio padrão gratuito na UE (8–38 dias úteis) com taxa EUR bloqueada no pagamento. As séries com rodas JKLR010D/015D/020D ($300/$400/$599 CCS) e rack 6U JKLU010D/015D/020D ($280/$499/$599 CCS) em chapa de aço galvanizado suportam células 16S LiFePO4 de 280Ah–320Ah (células não incluídas).`,
+    fitmentBullets: [
+      'Série com rodas JKLR (835 × 400 × 280 mm, IP54): $300 só caixa · $400 +LCD e BMS JK-PB V19 · $599 CCS.',
+      'Série rack 6U JKLU (735 × 420 × 270 mm, IP20): $280 só caixa · $499 +LCD e BMS JK-PB V19 · $599 CCS.',
+      'Compatível com células prismáticas 16S 280Ah–320Ah LiFePO4 (células não incluídas).',
+      'Envio padrão UE gratuito (8–38 dias úteis) e bloqueio de câmbio EUR no checkout.',
+    ],
+    productLabels: {
+      wheeled: 'Kit caixa de bateria com rodas (JKLR)',
+      rack: 'Kit caixa de bateria rack 6U (JKLU)',
+      hv: 'Kit BMS de alta tensão (HV-BC150/250)',
+      cabinet: 'Armário ESS C&I alta tensão (Cotação)',
+    },
+    relatedLabels: {
+      wheeled: 'Ver kit com rodas JKLR',
+      rack: 'Ver kit rack 6U JKLU',
+      manual: 'Manual da caixa de bateria JKESS',
+      enclosure16: 'Guia caixa LiFePO4 16kWh',
+    },
+  },
+  sv: {
+    shippingHighlight: 'Fri EU-frakt (8–38 arbetsdagar)',
+    fxAndFitmentTitle: 'Fri EU-frakt, EUR-kurs vid utcheckning & JKLR/JKLU-passform',
+    fxAndFitmentBody: (country) =>
+      `Beställningar till ${country} har fri EU-standardfrakt (8–38 arbetsdagar) och aktuell EUR-växelkurs låst i kassan. Både rullhöljet JKLR010D/015D/020D ($300/$400/$599 CCS) och 6U rackhöljet JKLU010D/015D/020D ($280/$499/$599 CCS) i galvaniserad stålplåt stöder 16S 280Ah–320Ah LiFePO4-celler (celler ingår inte).`,
+    fitmentBullets: [
+      'Rullserie JKLR (835 × 400 × 280 mm, IP54): $300 enbart hölje · $400 +LCD & JK-PB V19 BMS · $599 CCS.',
+      '6U rackserie JKLU (735 × 420 × 270 mm, IP20): $280 enbart hölje · $499 +LCD & JK-PB V19 BMS · $599 CCS.',
+      'Kompatibel med prismatiska 16S 280Ah–320Ah LiFePO4-celler (battericeller ingår inte).',
+      'Fri EU-standardfrakt (8–38 arbetsdagar) med daglig EUR-växelkurs i kassan.',
+    ],
+    productLabels: {
+      wheeled: 'JKESS batterihölje med hjul (JKLR)',
+      rack: 'JKESS 6U rackbatterihölje (JKLU)',
+      hv: 'JKESS högspännings-BMS-kit (HV-BC150/250)',
+      cabinet: 'Kommersiellt C&I ESS-skåp (Offert)',
+    },
+    relatedLabels: {
+      wheeled: 'Visa JKLR batterikit med hjul',
+      rack: 'Visa JKLU 6U rackbatterikit',
+      manual: 'JKESS batterilåda manual & nedladdningar',
+      enclosure16: '16kWh LiFePO4 batterihölje guide',
+    },
+  },
+  da: {
+    shippingHighlight: 'Gratis EU-fragt (8–38 hverdage)',
+    fxAndFitmentTitle: 'Gratis EU-fragt, EUR-kurs ved betaling & JKLR/JKLU-pasform',
+    fxAndFitmentBody: (country) =>
+      `Ordrer til ${country} inkluderer gratis EU-standardfragt (8–38 hverdage) og fastlåst EUR-dagskurs ved checkout. Både JKLR010D/015D/020D med hjul ($300/$400/$599 CCS) og 6U rack JKLU010D/015D/020D ($280/$499/$599 CCS) i galvaniseret stålplade understøtter 16S 280Ah–320Ah LiFePO4-celler (celler medfølger ikke).`,
+    fitmentBullets: [
+      'Serie med hjul JKLR (835 × 400 × 280 mm, IP54): $300 kun kabinet · $400 +LCD & JK-PB V19 BMS · $599 CCS.',
+      '6U rackserie JKLU (735 × 420 × 270 mm, IP20): $280 kun kabinet · $499 +LCD & JK-PB V19 BMS · $599 CCS.',
+      'Kompatibel med prismatiske 16S 280Ah–320Ah LiFePO4-celler (battericeller medfølger ikke).',
+      'Gratis EU-standardfragt (8–38 hverdage) og gennemsigtig EUR-kurslås i checkout.',
+    ],
+    productLabels: {
+      wheeled: 'JKESS batterikabinet med hjul (JKLR)',
+      rack: 'JKESS 6U rackbatterikabinet (JKLU)',
+      hv: 'JKESS højspændings-BMS-sæt (HV-BC150/250)',
+      cabinet: 'Kommercielt C&I ESS-kabinet (Tilbud)',
+    },
+    relatedLabels: {
+      wheeled: 'Se JKLR batterisæt med hjul',
+      rack: 'Se JKLU 6U rackbatterisæt',
+      manual: 'JKESS batteriboks manual & downloads',
+      enclosure16: '16kWh LiFePO4 batterikabinet guide',
+    },
+  },
+}
+
 function buildLocalizedEuropeanCountryPage(config: EuropeanCountryPageConfig, lang: string): NonBrandLandingPage {
   const copy = countryCopy(lang)
   const country = localizedCountryName(lang, config)
   const guide = localizedGuide(lang)
+  const enrichment = countryEnrichmentByLocale[lang]
 
   return {
     path: `europe/${config.slug}`,
@@ -546,8 +789,8 @@ function buildLocalizedEuropeanCountryPage(config: EuropeanCountryPageConfig, la
     intro: copy.intro(country),
     image: config.image,
     highlights: [
-      { label: copy.targetMarket, value: `${country} ${copy.euDelivery}` },
-      { label: copy.coreSearch, value: guide.lifepo4Europe },
+      { label: copy.targetMarket, value: enrichment ? `${country} · ${enrichment.shippingHighlight}` : `${country} ${copy.euDelivery}` },
+      { label: copy.coreSearch, value: 'JKLR (51.2V) & JKLU 6U · 280Ah–320Ah' },
       { label: copy.productRoute, value: `${guide.enclosureEu} / ${guide.hvEss}` },
       { label: copy.nextStep, value: copy.directOrQuote },
     ],
@@ -556,6 +799,15 @@ function buildLocalizedEuropeanCountryPage(config: EuropeanCountryPageConfig, la
         title: copy.planningTitle(country),
         paragraphs: [copy.planningBody, copy.scopeBody],
       },
+      ...(enrichment
+        ? [
+            {
+              title: enrichment.fxAndFitmentTitle,
+              paragraphs: [enrichment.fxAndFitmentBody(country)],
+              bullets: enrichment.fitmentBullets,
+            },
+          ]
+        : []),
       {
         title: copy.inputsTitle,
         paragraphs: [copy.inputsBody],
@@ -572,10 +824,10 @@ function buildLocalizedEuropeanCountryPage(config: EuropeanCountryPageConfig, la
       },
     ],
     products: [
-      { slug: 'battery-kit', label: 'Battery Kit With Caster', description: copy.planningBody },
-      { slug: '6u-battery-kit', label: '6U Battery Kit', description: copy.inputsBody },
-      { slug: 'high-voltage-kit', label: 'High Voltage Kit', description: copy.quoteBody },
-      { slug: 'tness-ci-ess-cabinet', label: 'C&I High Voltage ESS Cabinet', description: copy.faqCabinetAnswer },
+      { slug: 'battery-kit', label: enrichment?.productLabels.wheeled ?? 'Battery Kit With Caster', description: copy.planningBody },
+      { slug: '6u-battery-kit', label: enrichment?.productLabels.rack ?? '6U Battery Kit', description: copy.inputsBody },
+      { slug: 'high-voltage-kit', label: enrichment?.productLabels.hv ?? 'High Voltage Kit', description: copy.quoteBody },
+      { slug: 'tness-ci-ess-cabinet', label: enrichment?.productLabels.cabinet ?? 'C&I High Voltage ESS Cabinet', description: copy.faqCabinetAnswer },
     ],
     faqs: [
       { question: copy.faqShip(country), answer: copy.faqShipAnswer(country) },
@@ -583,16 +835,18 @@ function buildLocalizedEuropeanCountryPage(config: EuropeanCountryPageConfig, la
       { question: copy.faqCabinet, answer: copy.faqCabinetAnswer },
     ],
     related: [
-      { href: '/europe', label: copy.title('Europe'), description: copy.intro('Europe') },
-      { href: '/europe/eu-warehouse-battery-kit', label: copy.inputsTitle, description: copy.inputsBody },
-      { href: '/europe/commercial-energy-storage-cabinet-europe', label: copy.faqCabinet, description: copy.faqCabinetAnswer },
-      { href: '/can-rs485-bms-inverter-compatibility', label: copy.productRoute, description: copy.scopeBody },
+      { href: '/products/battery-kit', label: enrichment?.relatedLabels.wheeled ?? 'Battery Kit With Caster (JKLR)', description: copy.planningBody },
+      { href: '/products/6u-battery-kit', label: enrichment?.relatedLabels.rack ?? '6U Rack Battery Kit (JKLU)', description: copy.inputsBody },
+      { href: '/battery-box-manual', label: enrichment?.relatedLabels.manual ?? copy.productRoute, description: copy.scopeBody },
+      { href: '/battery-enclosures/16kwh-lifepo4', label: enrichment?.relatedLabels.enclosure16 ?? copy.faqCabinet, description: copy.faqCabinetAnswer },
     ],
   }
 }
 
 export function localizeNonBrandLandingPage(page: NonBrandLandingPage, lang: string): NonBrandLandingPage {
   if (lang === 'en') return page
+  const flagship = localizeFlagshipNonBrandPage(page, lang)
+  if (flagship) return flagship
   const config = allEuropeanCountryConfigs.find((item) => page.path === `europe/${item.slug}`)
   return config ? buildLocalizedEuropeanCountryPage(config, lang) : localizeGenericNonBrandLandingPage(page, lang)
 }

@@ -16,6 +16,7 @@ import {
 import { productVariantCommerce, schemaAvailability } from '@/lib/commerce'
 import { getLocalizedProductPageContent } from '@/lib/product-localizations'
 import { canonicalSeoPath, localizedSeoPath } from '@/lib/seo'
+import { buildVideoObjectSchemas, getVideosForProductSlug } from '@/lib/videos'
 
 export type PurchaseNotice = {
   title: string
@@ -401,6 +402,7 @@ export function buildProductSchemaGraph(
         name: labels.buyingGuidesFor(p.name),
         itemListElement: buyingGuideItems,
       },
+      ...buildVideoObjectSchemas(getVideosForProductSlug(sourceProduct.slug), url),
     ],
   }
 }

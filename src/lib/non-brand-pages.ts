@@ -3226,7 +3226,27 @@ const searchConsoleLandingPages: NonBrandLandingPage[] = [
       {
         href: '/downloads',
         label: 'JKESS downloads',
-        description: 'Open battery kit manuals, specifications, BMS documents, LCD manuals, and high-voltage control files.',
+        description: 'Open 2026 JKLU/JKLR datasheets, selection guides, 1000V HV manual, and display documents.',
+      },
+      {
+        href: '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide',
+        label: 'JKLU & JKLR Cell Fitment, Epoxy & CCS Busbar Guide',
+        description: 'Compare 6U ($280–$599) and Wheeled ($300–$599) galvanized steel kits, 280Ah–320Ah fitment, and CCS busbars.',
+      },
+      {
+        href: '/guides/jkess-battery-kit-inverter-can-rs485-setup',
+        label: 'JK-PB V19 Inverter CAN (Pin 4/5) & RS485 Setup',
+        description: 'Verified RJ45 CAN pinout, Victron/Deye/Growatt/Solis/Luxpower/GoodWe protocol codes, and 16-pack DIP switch table.',
+      },
+      {
+        href: '/guides/1000v-high-voltage-stackable-ess-architecture',
+        label: '1000V Stackable High-Voltage ESS Architecture',
+        description: 'Scale 5S–16S clusters (256V–819.2V, 75–265kWh) with HV-BC150/HV-BC250 master and HV-B6U slave boxes.',
+      },
+      {
+        href: '/guides/eu-us-battery-kit-shipping-customs-compliance-faq',
+        label: 'EU & US Shipping, Non-DG Customs & CE-EMC Compliance FAQ',
+        description: 'EU-26 free shipping, US $150 flat rate, Non-UN3480 customs clearance, and verified JKESS CE-EMC test reports.',
       },
       {
         href: '/battery-enclosures',

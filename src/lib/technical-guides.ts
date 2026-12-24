@@ -1,7 +1,21 @@
+export type TechnicalGuideTable = {
+  caption: string
+  headers: string[]
+  rows: string[][]
+}
+
 export type TechnicalGuideSection = {
   title: string
   paragraphs: string[]
   bullets?: string[]
+  table?: TechnicalGuideTable
+}
+
+export type TechnicalGuideHowTo = {
+  name: string
+  description: string
+  totalTime?: string
+  steps: Array<{ name: string; text: string }>
 }
 
 export type TechnicalGuideFaq = {
@@ -28,6 +42,8 @@ export type TechnicalGuide = {
   takeaways: string[]
   /** Answers the question-form queries these guides already rank for. */
   faqs: TechnicalGuideFaq[]
+  howTo?: TechnicalGuideHowTo
+  videoIds?: string[]
   relatedProducts: string[]
   relatedLinks: Array<{ href: string; label: string }>
 }
@@ -344,8 +360,527 @@ export const technicalGuides: TechnicalGuide[] = [
     relatedProducts: ['battery-kit', '6u-battery-kit', 'high-voltage-kit'],
     relatedLinks: [
       { href: '/guides/can-vs-rs485-battery-communication', label: 'CAN vs RS485 communication' },
+      { href: '/guides/jkess-battery-kit-inverter-can-rs485-setup', label: 'JKESS Inverter CAN & RS485 Setup' },
       { href: '/guides/bcu-vs-bmu', label: 'BCU vs BMU architecture' },
       { href: '/shipping-quote', label: 'Request compatibility review' },
+    ],
+  },
+  {
+    slug: 'jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide',
+    eyebrow: 'JKESS 51.2V Enclosure Engineering',
+    title: 'JKLU & JKLR 51.2V LiFePO4 Battery Kit Cell Fitment, Epoxy Insulation & CCS Busbar Guide',
+    seoTitle: 'JKLU & JKLR 51.2V LiFePO4 Kit Fitment & CCS Guide',
+    description:
+      'Compare JKLU010D/015D/020D 6U rack ($280–$599) and JKLR010D/015D/020D wheeled ($300–$599) galvanized steel sheet kits, 280Ah–320Ah cell fitment, epoxy boards, and CCS busbars.',
+    image: '/images/battery-kit-hero.webp',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    summary:
+      'JKESS low-voltage 51.2V 16S battery enclosure kits are engineered from Galvanized Steel Sheet for standard 173.7 × 71.7 × 207.2 mm prismatic LiFePO4 cells (280Ah, 304Ah, 314Ah, and 320Ah). This engineering reference compares all six JKLU (6U 19-inch rack) and JKLR (wheeled floor-standing) configurations, exact internal FR4 epoxy insulation dimensions, compression guidelines, and flexible copper busbars vs CCS integrated laminated busbar versions. Cells Not Included.',
+    sections: [
+      {
+        title: 'JKLU (6U Rack) vs JKLR (Wheeled) 51.2V 16S Kit Comparison',
+        paragraphs: [
+          'Every JKLU and JKLR kit is supplied as a Galvanized Steel Sheet enclosure and integration hardware package (Cells Not Included). Buyers choose between two form factors — 19-inch 6U rack-mount (JKLU series) or floor-standing heavy-duty wheeled chassis (JKLR series) — and three electronics tiers: Enclosure Only (015D), Enclosure + 4.3-inch LCD + 200A/2A JK-PB V19 BMS (010D), or the factory-integrated CCS Laminated Busbar edition (020D).',
+          'Note the exact pricing distinction between the two chassis families: 6U Rack kits are priced at $280 (JKLU015D Enclosure Only), $499 (JKLU010D Enclosure + LCD + BMS), and $599 (JKLU020D CCS Version), while Wheeled Caster kits are priced at $300 (JKLR015D Enclosure Only), $400 (JKLR010D Enclosure + LCD + BMS), and $599 (JKLR020D CCS Version).',
+        ],
+        table: {
+          caption: 'Official 2026 Mechanical & Electrical Matrix — JKLU (6U Rack) & JKLR (Wheeled) 51.2V 16S Kits (Cells Not Included)',
+          headers: ['Model', 'Form Factor & Chassis', 'Included Hardware Tier', 'Direct Price (USD)', 'Compatible Cells (16S)', 'Key Dimensions & Empty Weight'],
+          rows: [
+            ['JKLU015D', '6U 19" Rack · Galvanized Steel Sheet (1.2/1.5 mm)', 'Enclosure Only + 200A DC Breaker + Epoxy Kit', '$280.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '715 × 472 × 270 mm (~22.3–25 kg)'],
+            ['JKLU010D', '6U 19" Rack · Galvanized Steel Sheet (1.2/1.5 mm)', 'Enclosure + 4.3" LCD + 200A/2A JK-PB V19 BMS', '$499.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '715 × 472 × 270 mm (~23.8–25 kg)'],
+            ['JKLU020D', '6U 19" Rack · Galvanized Steel Sheet (1.2/1.5 mm)', 'Enclosure + 4.3" LCD + JK-PB V19 BMS + CCS Busbar', '$599.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '735 × 472 × 270 mm (~25.0 kg)'],
+            ['JKLR015D', 'Wheeled Floor · Galvanized Steel Sheet (1.2/1.5/2.0 mm)', 'Enclosure Only + 4 GF-60 Casters + 200A Breaker', '$300.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '835 × 400 × 280 mm (~25–28 kg)'],
+            ['JKLR010D', 'Wheeled Floor · Galvanized Steel Sheet (1.2/1.5/2.0 mm)', 'Enclosure + 4.3" LCD + 200A/2A JK-PB V19 BMS', '$400.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '835 × 400 × 280 mm (~27–28 kg)'],
+            ['JKLR020D', 'Wheeled Floor · Galvanized Steel Sheet (1.2/1.5/2.0 mm)', 'Enclosure + 4.3" LCD + JK-PB V19 BMS + CCS Busbar', '$599.00', '280Ah / 304Ah / 314Ah / 320Ah (Cells Not Included)', '845 × 400 × 280 mm (~27.7–29 kg)'],
+          ],
+        },
+      },
+      {
+        title: '173.7 × 71.7 × 207.2 mm Prismatic Cell Fitment & Compression Guidance',
+        paragraphs: [
+          'All six JKLU and JKLR enclosures are dimensioned around the industry-standard 173.7 × 71.7 × 207.2 mm prismatic LiFePO4 cell envelope shared by EVE LF280K, MB30 (304Ah), MB31 (314Ah), and REPT / Hithium / Cornex 280Ah–320Ah cells. In a 16S1P string, 16 cells yield a nominal 51.2V pack with 14.34 kWh (280Ah), 15.56 kWh (304Ah), 16.08 kWh (314Ah), or 16.38 kWh (320Ah) nominal DC energy.',
+          'Before ordering or assembling, confirm your cell stud type (M6 laser-welded dual-hole or single-hole studs), terminal pitch, and cell thickness tolerance. Prismatic LiFePO4 cells expand slightly over cycle life; JKESS kits include galvanized steel clamping bars (1.5 mm) and compartment partitions (1.5 mm) that keep cells uniformly restrained without crushing the blue PET cell wrap or straining busbar studs.',
+        ],
+        bullets: [
+          'Always place an inter-cell FR4 epoxy insulation sheet between every adjacent aluminum cell case to maintain galvanic isolation if a PET sleeve scuffs.',
+          'Tighten the M5 clamping-bar fasteners evenly from center outward so cell faces sit flush without bowing the 1.5 mm partition plates.',
+          'Use calibrated torque wrenches on M6 terminal nuts (typically 4–6 N·m depending on cell manufacturer spec) and never lever against the aluminum terminal posts.',
+          'Galvanized Steel Sheet panels (1.2 mm housing, 1.5 mm structural partitions/clamping bars, 2.0 mm wheeled base plate) provide higher puncture resistance and fire-containment rigidity than aluminum alloy housings.',
+        ],
+      },
+      {
+        title: 'Internal FR4 Epoxy Insulation Board Dimensions (JKLU / JKLR)',
+        paragraphs: [
+          'Proper electrical insulation between prismatic aluminum cell cases and the grounded Galvanized Steel Sheet enclosure is mandatory for safe 51.2V operation. The table below documents the standard factory FR4 epoxy insulation board dimensions used inside JKESS low-voltage 16S kits for field verification or replacement cutting.',
+        ],
+        table: {
+          caption: 'Standard Internal FR4 / Epoxy Insulation Board Dimensions for JKESS 51.2V 16S Kits',
+          headers: ['Insulation Board Position', 'Standard Dimensions (L × W × Thickness)', 'Typical Qty / Kit', 'Engineering Purpose'],
+          rows: [
+            ['Inter-Cell Epoxy Board (电芯环氧板)', '172 × 204 × 0.5 mm', '14 pcs', 'Galvanic isolation between adjacent 173.7 × 207.2 mm prismatic cell faces'],
+            ['Back / Bottom Plate Epoxy Board (背板/底板环氧板)', '360 × 590 × 1.0 mm (JKLR) / 400 × 700 × 1.0 mm (6U)', '1 pc', 'Primary 1.0 mm floor barrier between cell bases and galvanized steel bottom plate'],
+            ['Side Panel Epoxy Board (侧板环氧板)', '205 × 582 × 0.5 mm (205 × 580 × 0.5 mm spec)', '3 pcs', 'Continuous dielectric liner along left, right, and center cell-bay walls'],
+            ['Upper / Lower Partition Epoxy Board (隔板环氧板)', '352 × 205 × 1.0 mm (205 × 350 × 1.0 mm spec)', '2 pcs', 'Rigid 1.0 mm insulation separating cell bays from BMS & breaker compartment'],
+            ['Clamping Bar Epoxy Board (压条环氧板)', '615 × 50 × 1.0 mm (49 × 615 × 1.0 mm spec)', '2 pcs', 'Insulates the 1.5 mm steel compression bars from cell edges and tops'],
+          ],
+        },
+      },
+      {
+        title: 'Flexible Copper Busbar (010D) vs CCS Integrated Laminated Busbar (020D)',
+        paragraphs: [
+          'Installers assembling a single residential pack often start with JKLR010D ($400) or JKLU010D ($499), which ship with discrete flexible busbars and a 16-wire balance/voltage-sensing harness plus separate NTC probes. For installers building multiple packs, commercial racks, or seeking factory-grade neatness, JKLU020D ($599) and JKLR020D ($599) replace loose balance wires with a rigid CCS (Cell Contacting System) integrated laminated busbar assembly.',
+          'Per the 2026 JKLU020D and JKLR020D specifications, the CCS module integrates voltage acquisition traces, overcurrent fusing isolation, pre-positioned NTC temperature sensors, insulation carrier, and busbar interconnects into a single snap-in plate. This cuts pack wiring time dramatically, removes ring-terminal crimping errors, prevents loose NTC tape drift, and lowers top-of-cell height clearance.',
+        ],
+        table: {
+          caption: 'Engineering Comparison: Standard Flexible Busbar (010D) vs CCS Integrated Laminated Busbar (020D)',
+          headers: ['Criterion', 'Standard Kit (JKLR010D $400 / JKLU010D $499)', 'CCS Kit (JKLR020D $599 / JKLU020D $599)'],
+          rows: [
+            ['Voltage Sense Wiring', '17 discrete balance leads routed and crimped/bolted manually', 'Integrated FPC/PCB traces built directly into the CCS carrier'],
+            ['NTC Thermal Sensing', 'Loose NTC beads taped to cell tops or sides during assembly', 'Pre-integrated NTC thermistors positioned precisely at cell tabs/surfaces'],
+            ['Short-Circuit / Fusing Safety', 'Relies on external harness routing and careful zip-tie dressing', 'Integrated trace fusing isolates single-string sense faults'],
+            ['Assembly Time & Error Risk', '~60–90 min wiring & continuity verification per 16S pack', '~20–30 min bolt-down/snap-fit with near-zero pin-order mistakes'],
+            ['Best Fit Use Case', 'Custom cell stud layouts or budget-first single-unit builds', 'Repeat installer builds, clean commercial racks & high-reliability ESS'],
+          ],
+        },
+      },
+    ],
+    takeaways: [
+      'All JKLU and JKLR enclosures use Galvanized Steel Sheet (never aluminum alloy) and ship without battery cells (Cells Not Included).',
+      '6U Rack pricing is $280 / $499 / $599 (JKLU015D / 010D / 020D); Wheeled pricing is $300 / $400 / $599 (JKLR015D / 010D / 020D).',
+      'Designed around standard 173.7 × 71.7 × 207.2 mm 280Ah–320Ah LiFePO4 cells with full 0.5 mm and 1.0 mm FR4 epoxy board isolation.',
+      'CCS versions (JKLU020D / JKLR020D) eliminate discrete balance-lead crimping and lock NTC sensors to fixed measurement points.',
+    ],
+    faqs: [
+      {
+        question: 'Are LiFePO4 battery cells included in JKLU010D, JKLU020D, JKLR010D, or JKLR020D?',
+        answer:
+          'No. All JKLU and JKLR listings are sheet-metal enclosure and BMS/CCS hardware kits only (Cells Not Included). You source 16 matched 3.2V 280Ah, 304Ah, 314Ah, or 320Ah prismatic LiFePO4 cells separately.',
+      },
+      {
+        question: 'Why does JKLU010D cost $499 while JKLR010D costs $400?',
+        answer:
+          'JKLU010D is the 19-inch 6U rack-mount sheet-metal assembly with rack mounting lugs, dual recessed/folding handles, 4.3-inch LCD, and 200A JK-PB V19 BMS ($499), whereas JKLR010D is the floor-standing caster enclosure with LCD and BMS ($400). Both CCS laminated busbar editions (JKLU020D and JKLR020D) are $599.',
+      },
+      {
+        question: 'What enclosure material do JKLU and JKLR kits use?',
+        answer:
+          'All JKLU and JKLR cabinets are fabricated from powder-coated Galvanized Steel Sheet (1.2 mm outer panels, 1.5 mm internal partitions and clamping bars, and 2.0 mm bottom plate on the wheeled chassis) for structural rigidity and safety.',
+      },
+      {
+        question: 'Do 314Ah EVE MB31 cells fit both JKLU and JKLR kits?',
+        answer:
+          'Yes. Standard 314Ah prismatic LFP cells matching the 173.7 × 71.7 × 207.2 mm envelope fit both the 6U (JKLU) and wheeled (JKLR) enclosures. For CCS (020D) kits, confirm your exact cell terminal pitch and dual-hole M6 stud orientation before ordering.',
+      },
+    ],
+    relatedProducts: ['battery-kit', '6u-battery-kit'],
+    relatedLinks: [
+      { href: '/products/battery-kit', label: 'Order Wheeled Kit (JKLR015D / 010D / 020D)' },
+      { href: '/products/6u-battery-kit', label: 'Order 6U Rack Kit (JKLU015D / 010D / 020D)' },
+      { href: '/guides/jkess-battery-kit-inverter-can-rs485-setup', label: 'Inverter CAN (Pin 4/5) & RS485 Setup' },
+      { href: '/battery-box-manual', label: 'JKESS Battery Box Manual Hub' },
+      { href: '/downloads', label: 'Download 2026 JKLU / JKLR PDF Datasheets' },
+    ],
+  },
+  {
+    slug: 'jkess-battery-kit-inverter-can-rs485-setup',
+    eyebrow: 'JK-PB V19 Inverter Commissioning',
+    title: 'JKESS 51.2V Battery Kit Inverter CAN & RS485 Setup Guide (Victron, Deye, Growatt, Solis, Luxpower, GoodWe)',
+    seoTitle: 'JKESS JK-PB V19 Inverter CAN Pinout & DIP Switch Setup',
+    description:
+      'Step-by-step CAN/RS485 setup for JKESS 51.2V kits with JK-PB V19 BMS: verified RJ45 Pin 4 CANH / Pin 5 CANL pinout, inverter protocol codes, 16-pack DIP addressing & FAQ.',
+    image: '/images/battery-kit-display.webp',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    videoIds: ['bms-app-log-export-guide'],
+    summary:
+      'JKESS JKLR010D, JKLR020D, JKLU010D, and JKLU020D kits integrate the JK-PB V19 Inverter BMS and front RJ45 communication panel. Closed-loop communication with Victron Energy (VE.Can 500 kbps), Deye, Growatt, Solis, Luxpower, and GoodWe requires three verified settings: exact RJ45 CAN pinout (Pin 4 = CANH, Pin 5 = CANL), matching CAN protocol code in the JK BMS app or 4.3-inch LCD, and proper Master/Slave DIP addressing across parallel packs.',
+    sections: [
+      {
+        title: 'Verified JK-PB V19 Front Panel RJ45 Pinout (CAN, RS485-1, RS485-2)',
+        paragraphs: [
+          'Per the verified JK-PB V19.0.3 hardware specification, the JKESS front communication interface board separates inverter CAN, inverter RS485-1, and battery-to-battery parallel RS485-2 onto dedicated RJ45 ports. Always verify pin numbering with the RJ45 clip facing down (Pin 1 on the left, Pin 8 on the right) before plugging in any inverter patch cord.',
+          'CRITICAL PINOUT RULE: On the JK-PB V19 CAN port, Pin 4 is CANH, Pin 5 is CANL, and Pin 7 is GND (Pins 1, 2, 3, 6, and 8 are NC). A standard straight-through Ethernet cable works directly with Deye, Growatt, Solis, Luxpower, and GoodWe BMS CAN ports that also use Pin 4 CANH / Pin 5 CANL. For Victron Energy GX / Cerbo GX VE.Can ports (which place CANH on Pin 7 and CANL on Pin 8), use a Victron VE.Can to CAN-bus BMS Type A cable (or a custom RJ45 crossover mapping BMS Pin 4 → GX Pin 7, BMS Pin 5 → GX Pin 8, and GND → Pin 3/6) plus a VE.Can terminator in the open GX port.',
+        ],
+        table: {
+          caption: 'Verified JK-PB V19.0.3 RJ45 Communication Port Pinout & Inverter Cable Mapping',
+          headers: ['RJ45 Pin', 'CAN Port (To Inverter)', 'RS485-1 Port (To Inverter / PC)', 'RS485-2 Ports (Pack-to-Pack Parallel)', 'Inverter Cable Note'],
+          rows: [
+            ['Pin 1', 'NC', 'RS485-B1', 'RS485-B2', 'Do not connect to CAN inverters'],
+            ['Pin 2', 'NC', 'RS485-A1', 'RS485-A2', 'Paired with Pin 1 on RS485 bus'],
+            ['Pin 3', 'NC', 'GND', 'GND', 'Signal ground for RS485'],
+            ['Pin 4', 'CANH (Primary)', 'NC', 'NC', 'Matches Deye / Growatt / Solis / Luxpower / GoodWe CANH; maps to Victron VE.Can Pin 7'],
+            ['Pin 5', 'CANL (Primary)', 'NC', 'NC', 'Matches Deye / Growatt / Solis / Luxpower / GoodWe CANL; maps to Victron VE.Can Pin 8'],
+            ['Pin 6', 'NC', 'GND', 'GND', 'Signal ground for RS485'],
+            ['Pin 7', 'GND', 'RS485-A1', 'RS485-A2', 'CAN ground reference (also maps to Victron VE.Can GND via Type A cable)'],
+            ['Pin 8', 'NC', 'RS485-B1', 'RS485-B2', 'Paired with Pin 7 on RS485 bus'],
+          ],
+        },
+      },
+      {
+        title: 'JK-PB V19 Inverter CAN Protocol Selection Codes',
+        paragraphs: [
+          'Connect to Pack 0 (Master) using the JK BMS mobile app (Bluetooth) or the 4.3-inch front LCD, navigate to Settings → Control / Communication Protocol → CAN Protocol, and select the matching inverter profile from the factory V19 protocol table below. Save settings and reboot the BMS or re-enable CAN communication so the inverter receives the initial heartbeat frames.',
+        ],
+        table: {
+          caption: 'Official JK-PB V19 CAN Protocol Codes for Hybrid Inverters (500 kbps unless noted)',
+          headers: ['Inverter Brand', 'JK BMS CAN Protocol Code', 'Recommended Inverter BMS Setting', 'Cable Type to JK-PB V19 CAN (Pin 4 CANH / Pin 5 CANL)'],
+          rows: [
+            ['Victron Energy (Cerbo GX / Ekrano)', '004 — Victron CAN (I_20170717, 500 kbps)', 'VE.Can port set to "CAN-bus BMS (500 kbit/s)" + DVCC ON', 'Victron VE.Can BMS Type A cable (Pin 4→7, Pin 5→8) + GX terminator'],
+            ['Deye / Sunsynk Hybrid', '001 — Deye LV ESS CAN V1.0 (or 002 Pylontech)', 'Battery Setting → Lithium → Mode 00 (CAN)', 'Standard straight-through T568B Cat5e/Cat6 patch cable (Pin 4/5)'],
+            ['Growatt (SPF / SPH / MIN)', '003 — Growatt LV CAN REV05', 'Battery Type → Lithium → Protocol L51 / L52 (model dependent)', 'Straight-through Pin 4 CANH / Pin 5 CANL (verify SPF vs SPH pinout)'],
+            ['Solis Hybrid (S5 / S6 / RHI)', '002 — Pylontech LV CAN V1.2', 'Battery Select → PYLON LV / User-Defined CAN', 'Standard straight-through Pin 4 CANH / Pin 5 CANL patch cable'],
+            ['Luxpower (LXP / SNA / EG4)', '002 — Pylontech LV CAN V1.2 (or 001 Deye)', 'Lithium Brand → 2 (Pylontech) or 6 (Luxpower/Standard CAN)', 'Standard straight-through Pin 4 CANH / Pin 5 CANL patch cable'],
+            ['GoodWe (ET / EH / ES / SBP)', '008 — GoodWe LV BMS CAN (or 002 Pylontech)', 'SolarGo App → Battery → GoodWe / Pylontech Default CAN', 'Standard straight-through Pin 4 CANH / Pin 5 CANL patch cable'],
+          ],
+        },
+      },
+      {
+        title: 'DIP Switch Addressing for Up to 16 Parallel Battery Kits (Packs 0–15)',
+        paragraphs: [
+          'The JK-PB V19 front panel supports up to 16 parallel 51.2V battery kits communicating over a single aggregated CAN link to the inverter. Set the Master pack (the unit plugged into the inverter CAN port) to Address 0 (all DIP switches OFF). Set each parallel Slave pack to a unique sequential binary address from 1 to 15 and daisy-chain them using standard Ethernet cables between the dual RS485-2 ports.',
+          'On 4-pin DIP boards, switches 1–4 encode bits 1, 2, 4, and 8 (LSB to MSB). On 6-pin DIP variants, use switches 1–4 for addresses 0–15 and leave switches 5 and 6 OFF unless explicitly specified by a custom firmware note. When Address 0 is active, LED L6 blinks continuously; slave packs blink L6 once RS485-2 polling with the Master succeeds.',
+        ],
+        table: {
+          caption: 'JK-PB V19 Parallel Battery Pack DIP Switch Binary Table (Switches 1–4; 6-Pin Variants Keep 5–6 OFF)',
+          headers: ['Pack Address', 'Role', 'SW 1 (Bit 1)', 'SW 2 (Bit 2)', 'SW 3 (Bit 4)', 'SW 4 (Bit 8)', 'Bus Connection'],
+          rows: [
+            ['0', 'Master (Host)', 'OFF', 'OFF', 'OFF', 'OFF', 'CAN → Inverter; RS485-2 → Pack 1'],
+            ['1', 'Slave #1', 'ON', 'OFF', 'OFF', 'OFF', 'RS485-2 daisy-chain from Pack 0 → Pack 2'],
+            ['2', 'Slave #2', 'OFF', 'ON', 'OFF', 'OFF', 'RS485-2 daisy-chain'],
+            ['3', 'Slave #3', 'ON', 'ON', 'OFF', 'OFF', 'RS485-2 daisy-chain'],
+            ['4', 'Slave #4', 'OFF', 'OFF', 'ON', 'OFF', 'RS485-2 daisy-chain'],
+            ['5', 'Slave #5', 'ON', 'OFF', 'ON', 'OFF', 'RS485-2 daisy-chain'],
+            ['6', 'Slave #6', 'OFF', 'ON', 'ON', 'OFF', 'RS485-2 daisy-chain'],
+            ['7', 'Slave #7', 'ON', 'ON', 'ON', 'OFF', 'RS485-2 daisy-chain'],
+            ['8–15', 'Slaves #8–#15', 'LSB', 'Bit 2', 'Bit 4', 'ON', 'Binary 8 (OFF,OFF,OFF,ON) through 15 (ON,ON,ON,ON)'],
+          ],
+        },
+      },
+      {
+        title: 'Closed-Loop Commissioning & Fault Log Export',
+        paragraphs: [
+          'After cabling CAN and RS485-2, verify three live telemetry checks on the inverter before closing the main load breaker: (1) aggregated battery bank Ah / SOC equals the sum of all parallel packs, (2) Charge Voltage Limit (CVL ~55.2V–56.0V for 16S LFP), Charge Current Limit (CCL), and Discharge Current Limit (DCL) update dynamically from Pack 0, and (3) no BMS communication timeout alarm appears after 60 seconds.',
+          'If a protection trip or inverter handshake failure occurs, open the JK BMS app System Log screen and export the event log (see the 20-second video walkthrough below) before contacting JKESS engineering support.',
+        ],
+      },
+    ],
+    howTo: {
+      name: 'How to Commission JKESS 51.2V Battery Kits with a Hybrid Inverter via CAN',
+      description: 'Six-step commissioning sequence for JK-PB V19 CAN communication and multi-pack RS485-2 parallel aggregation.',
+      totalTime: 'PT20M',
+      steps: [
+        {
+          name: 'Verify Pack Voltages Before Paralleling',
+          text: 'Confirm all 16S packs are balanced within 0.2V total voltage of each other before closing DC breakers onto a shared busbar.',
+        },
+        {
+          name: 'Set Master and Slave DIP Addresses',
+          text: 'Set Pack 0 (Master) DIP switches 1–4 to OFF-OFF-OFF-OFF. Set Slave packs sequentially from Address 1 through 15 (keep switches 5–6 OFF on 6-pin DIP boards).',
+        },
+        {
+          name: 'Daisy-Chain Parallel Packs on RS485-2',
+          text: 'Connect standard Ethernet patch cables between the RS485-2 ports from Pack 0 through the final Slave pack and verify L6 communication LEDs blink on every Slave.',
+        },
+        {
+          name: 'Wire the Inverter CAN Cable (Pin 4 CANH / Pin 5 CANL)',
+          text: 'Connect Pack 0 CAN port (Pin 4 = CANH, Pin 5 = CANL, Pin 7 = GND) to the inverter BMS CAN port using a straight-through cable for Deye/Growatt/Solis/Luxpower/GoodWe or a Victron Type A cable + terminator for Cerbo GX.',
+        },
+        {
+          name: 'Select CAN Protocol Code on Master BMS',
+          text: 'In the JK BMS app or 4.3-inch LCD on Pack 0, choose the matching CAN protocol (004 Victron, 001 Deye, 002 Pylontech/Solis/Luxpower, 003 Growatt, or 008 GoodWe) and reboot if prompted.',
+        },
+        {
+          name: 'Confirm Closed-Loop Limits & Export Log if Needed',
+          text: 'Verify SOC, pack voltage, CVL, CCL, and DCL appear on the inverter display. Export the JK BMS app system log if any warning persists.',
+        },
+      ],
+    },
+    takeaways: [
+      'JK-PB V19 CAN RJ45 pinout is strictly Pin 4 = CANH, Pin 5 = CANL, and Pin 7 = GND (never swap Pin 4/5).',
+      'Victron VE.Can requires a Type A crossover cable (BMS Pin 4→7, Pin 5→8) and a VE.Can bus terminator.',
+      'Parallel banks support up to 16 kits: Pack 0 (all OFF) is Master on Inverter CAN; Packs 1–15 daisy-chain on RS485-2.',
+      'Always verify aggregated Ah, CVL/CCL/DCL telemetry, and export the JK BMS app system log for fast diagnostics.',
+    ],
+    faqs: [
+      {
+        question: 'What is the exact RJ45 CAN pinout on the JKESS JK-PB V19 battery kit?',
+        answer:
+          'On the JK-PB V19 front panel CAN port, Pin 4 is CANH, Pin 5 is CANL, and Pin 7 is GND. Pins 1, 2, 3, 6, and 8 are Not Connected (NC).',
+      },
+      {
+        question: 'Can I use a normal Ethernet cable between a JKESS battery kit and a Victron Cerbo GX?',
+        answer:
+          'No. A straight-through Ethernet cable maps Pins 4/5 directly, whereas Victron VE.Can expects CANH on Pin 7 and CANL on Pin 8. Use a Victron VE.Can to CAN-bus BMS Type A cable plus a VE.Can terminator on the open GX port.',
+      },
+      {
+        question: 'Which DIP switch address should be connected to the inverter?',
+        answer:
+          'Always connect Address 0 (Master, DIP switches 1–4 all OFF) to the inverter CAN port. Slave packs use Addresses 1 through 15 and connect to Pack 0 via the RS485-2 ports.',
+      },
+      {
+        question: 'Why does my inverter show only 1 battery capacity when 3 JKESS kits are connected?',
+        answer:
+          'Verify that Slave packs are plugged into the RS485-2 ports (not RS485-1), each Slave has a unique non-zero DIP address (1, 2, etc.), and the L6 LED on each Slave is blinking to confirm Master-Slave polling.',
+      },
+    ],
+    relatedProducts: ['battery-kit', '6u-battery-kit'],
+    relatedLinks: [
+      { href: '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide', label: 'JKLU & JKLR Cell Fitment & CCS Guide' },
+      { href: '/guides/can-vs-rs485-battery-communication', label: 'CAN vs RS485 Protocol Fundamentals' },
+      { href: '/battery-box-manual', label: 'JKESS Battery Box Manual Hub' },
+      { href: '/downloads', label: 'Download 2026 Datasheets & Display Manuals' },
+    ],
+  },
+  {
+    slug: '1000v-high-voltage-stackable-ess-architecture',
+    eyebrow: '1000V High-Voltage ESS Engineering',
+    title: '1000V High-Voltage Stackable ESS Architecture: HV-BC150 / HV-BC250 Master & HV-B6U Slave Scaling Guide',
+    seoTitle: '1000V Stackable High-Voltage ESS Architecture Guide',
+    description:
+      'Design 5S–16S 1000V DC stackable HV ESS racks (75kWh–265kWh) using JKESS HV-BC150 ($1,020), HV-BC250 ($1,180), BCU-B3, HV-B6U ($390/$420), and BMU-H5-16.',
+    image: '/images/hv-kit/1.jpg',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    videoIds: [
+      'stackable-1000v-hv-ess-installation',
+      'hv-battery-pack-installation',
+      'hv-bmu-slave-box-installation',
+    ],
+    summary:
+      'Grounded in the 63-page JKESS 1000V High-Voltage Energy Storage System User Manual and High-Voltage Kit Selection Guide, this architecture reference details how 1 Master High-Voltage Control Box (HV-BC150 100A $1,020 or HV-BC250 200A $1,180 with BCU-B3) coordinates 5 to 16 series-connected HV-B6U Slave Enclosures ($390 / $420 with BMU-H5-16) to build modular 256V–819.2V nominal (~75kWh–265kWh) high-voltage battery clusters for three-phase HV hybrid inverters and C&I PCS/EMS deployments.',
+    sections: [
+      {
+        title: '3-Tier High-Voltage Cluster Architecture (BCU-B3 Master + BMU-H5-16 Slaves)',
+        paragraphs: [
+          'Unlike 51.2V low-voltage parallel banks that multiply DC current at high kW loads, a 1000V DC high-voltage cluster wires 5 to 16 modular 51.2V (1P16S) HV-B6U slave enclosures in electrical series underneath a single Master High-Voltage Control Box (HV-BC150 for 100A racks or HV-BC250 for 200A racks). Raising DC bus voltage to 256V–819.2V cuts conductor copper losses, enables 30kW–125kW+ three-phase PCS conversion efficiency, and centralizes high-voltage switching inside the master control box.',
+          'Each HV-B6U slave enclosure houses a BMU-H5-16 active-balancing slave unit (±5.0 mV cell voltage accuracy, 8-channel NTC sensing, 2A bidirectional active balancing, 3000V AC withstand isolation) linked upstream to the BCU-B3 master controller via an isolated isoSPI daisy-chain bus. Battery cells, racks, PCS, and EMS are not included in direct-checkout control box kits; turnkey commercial systems from 64.3kWh to 261kWh are supplied strictly via written project quotation.',
+        ],
+        table: {
+          caption: 'JKESS Direct-Checkout High-Voltage Control Box Hardware Matrix (Cells & PCS Not Included)',
+          headers: ['Model', 'Role & Controller', 'Rated Current & Breaker', 'Main Contactors & HV Fuse', 'Direct Price (USD)'],
+          rows: [
+            ['HV-BC150', '100A Master Control Box (BCU-B3 + 4.3" LCD)', '100A cont. · 125A DC breaker · 100A ±0.2% shunt', 'Dual 150A anode/cathode contactors + 40A pre-charge (50 Ω) + 160A HV fuse', '$1,020.00'],
+            ['HV-BC250', '200A Master Control Box (BCU-B3 + 4.3" LCD)', '200A cont. · 250A DC breaker · 200A ±0.2% shunt', 'Dual 250A anode/cathode contactors + 40A pre-charge (50 Ω) + 250A HV fuse', '$1,180.00'],
+            ['HV-B6U (100A)', '100A Slave Control Box (BMU-H5-16, 16S)', '100A series module · 2A bidirectional active balance', '16S cell voltage (±5 mV), 8 NTC, isoSPI daisy-chain, forced air fan', '$390.00'],
+            ['HV-B6U (200A)', '200A Slave Control Box (BMU-H5-16, 16S)', '200A series module · 2A bidirectional active balance', '16S cell voltage (±5 mV), 8 NTC, isoSPI daisy-chain, forced air fan', '$420.00'],
+            ['C&I HV ESS Cabinet', 'Configured Outdoor IP55 System (BAU-A3 / EMS-E2)', '64.3kWh – 261kWh (30kW – 125kW AC)', 'Air-cooled or liquid-cooled integrated cabinet with fire protection', 'Quote Only'],
+          ],
+        },
+      },
+      {
+        title: '5S to 16S Series Voltage & Capacity Scaling Table (1000V DC Class)',
+        paragraphs: [
+          'Every HV-B6U slave module accommodates 16S prismatic 280Ah or 314Ah LiFePO4 cells (51.2V nominal, 44.8V discharge cutoff, 57.6V charge cutoff). Stacking 5 to 16 HV-B6U modules in series scales cluster voltage from 256.0V up to 819.2V nominal (921.6V max charge, strictly within the 1000V DC insulation class) and nominal energy from ~71.7–80.4 kWh (5S) up to ~229.4–257.2 kWh (16S, or up to ~265 kWh with 320Ah cells).',
+        ],
+        table: {
+          caption: 'Modular 1000V Stackable HV ESS Scaling Matrix (1 Master HV-BC + 5–16 Series HV-B6U Slave Enclosures)',
+          headers: ['Series Modules', 'Total Cells (16S/box)', 'Nominal Voltage (V)', 'Operating Window (V)', 'Energy @ 280Ah (kWh)', 'Energy @ 314Ah (kWh)', 'Typical PCS / Application'],
+          rows: [
+            ['5S (Min)', '80S', '256.0 V', '224.0 – 288.0 V', '71.7 kWh', '80.4 kWh', '30kW–50kW 3-phase HV hybrid inverter (HV-BC150)'],
+            ['7S', '112S', '358.4 V', '313.6 – 403.2 V', '100.4 kWh', '112.5 kWh', '50kW commercial self-consumption & backup'],
+            ['8S', '128S', '409.6 V', '358.4 – 460.8 V', '114.7 kWh', '128.6 kWh', '50kW–60kW C&I peak shaving cluster'],
+            ['10S', '160S', '512.0 V', '448.0 – 576.0 V', '143.4 kWh', '160.8 kWh', '60kW–80kW HV hybrid / PCS rack'],
+            ['12S', '192S', '614.4 V', '537.6 – 691.2 V', '172.0 kWh', '192.9 kWh', '80kW–100kW C&I cluster (HV-BC250 recommended)'],
+            ['15S', '240S', '768.0 V', '672.0 – 864.0 V', '215.0 kWh', '241.2 kWh', '100kW–125kW standard 215/241kWh C&I rack'],
+            ['16S (Max)', '256S', '819.2 V', '716.8 – 921.6 V', '229.4 kWh', '257.2 kWh (up to ~265 kWh @ 320Ah)', '125kW 1000V DC C&I ESS cabinet (HV-BC250)'],
+          ],
+        },
+      },
+      {
+        title: 'Pre-Charge Contactor Sequencing, Dual Main Contactors & >1000 Ω/V Insulation Safety',
+        paragraphs: [
+          'Connecting a 500V–820V battery stack directly into discharged PCS DC-link capacitors would weld contactors and trip fuses. Inside both HV-BC150 and HV-BC250, the BCU-B3 master executes an automated pre-charge sequence: first it verifies zero Level-3 faults and healthy insulation resistance, closes the main negative contactor, engages the 40A pre-charge contactor through a 50 Ω current-limiting resistor until PCS bus voltage matches battery stack voltage, closes the main positive contactor (150A on HV-BC150 or 250A on HV-BC250), and then opens the pre-charge path.',
+          'Both positive (anode) and negative (cathode) high-voltage poles are protected by independent DC contactors, a manual DC circuit breaker (125A / 250A), and a fast-acting HV fuse (160A / 250A). Per Section 3.5.2 of the 1000V User Manual, pre-commissioning insulation testing between both DC+ and DC- terminals and protective earth must achieve a resistance-to-nominal-voltage ratio of at least 1,000 Ω/V (≥1000 Ω/V) under 1-minute DC megger testing, supplemented by continuous BCU-B3 real-time insulation monitoring during live operation.',
+        ],
+        bullets: [
+          'Verify 24V auxiliary power polarity and isoSPI daisy-chain continuity across every HV-B6U before closing the manual DC breaker.',
+          'Set the HV-BC master DIP switch #4 ON to engage the 120 Ω termination resistor on PCS CAN-2 (RJ45 Pin 4 = CAN_2H, Pin 5 = CAN_2L).',
+          'For multi-rack commercial systems, add a BAU-A3 master rack aggregator and EMS-E2 energy management unit for peak shaving, demand control, and cloud monitoring.',
+        ],
+      },
+    ],
+    howTo: {
+      name: 'How to Wire and Pre-Commission a JKESS 1000V Stackable High-Voltage ESS Cluster',
+      description: 'Core assembly, insulation test, and power-on sequence from the 2026 JKESS 1000V HV ESS User Manual.',
+      totalTime: 'PT90M',
+      steps: [
+        {
+          name: 'Assemble & Verify Each HV-B6U Slave Module',
+          text: 'Install 16S cells with PET and FR4 epoxy insulation boards inside each HV-B6U enclosure, mount BMU-H5-16, attach CCS/busbars, and verify every sense lead with the harness lamp board.',
+        },
+        {
+          name: 'Stack Slave Enclosures & Mount HV-BC Master Box',
+          text: 'Level and torque-bolt 5 to 16 HV-B6U enclosures vertically, then seat the HV-BC150 or HV-BC250 master box on top with its insulating base pad.',
+        },
+        {
+          name: 'Route isoSPI Daisy-Chain & 24V Auxiliary Fan Harnesses',
+          text: 'Connect the master BMU RJ45 port to Slave #1 and daisy-chain sequentially through the final module; connect the 24V auxiliary power and fan harness in sequence.',
+        },
+        {
+          name: 'Perform ≥1,000 Ω/V Insulation Resistance Test',
+          text: 'With the DC breaker open and PPE worn, run a 1-minute DC insulation test between DC+/PE and DC-/PE confirming ≥1,000 Ω/V before energizing.',
+        },
+        {
+          name: 'Connect PCS CAN-2 & Verify Pre-Charge Sequencing',
+          text: 'Connect the master PCS RJ45 port (CAN_2H Pin 4 / CAN_2L Pin 5, DIP #4 ON for 120 Ω), power on the 24V auxiliary switch, confirm all BMU cell voltages on the 4.3-inch touchscreen, then enable PCS closed-loop pre-charge.',
+        },
+      ],
+    },
+    takeaways: [
+      '1 Master Control Box (HV-BC150 $1,020 or HV-BC250 $1,180) scales from 5S (256V, ~75kWh) up to 16S (819.2V, ~245–265kWh) using HV-B6U slaves ($390 / $420).',
+      'Automated 40A + 50 Ω pre-charge, dual main contactors, HV fuse, and ≥1,000 Ω/V insulation monitoring protect both battery cluster and PCS.',
+      'Direct-checkout HV kits supply BMS control boxes only (cells/PCS excluded); turnkey 64.3kWh–261kWh C&I cabinets are quote-only.',
+      'Watch the 3 embedded factory installation videos below for step-by-step stacking and BMU-H5-16 wiring.',
+    ],
+    faqs: [
+      {
+        question: 'How many HV-B6U slave boxes can connect to one HV-BC150 or HV-BC250 master box?',
+        answer:
+          'Each HV-BC150 or HV-BC250 master control box supports 5 to 16 series-connected HV-B6U (16S) slave enclosures, spanning 256.0V nominal (5S) to 819.2V nominal (16S) within the 1000V DC insulation rating.',
+      },
+      {
+        question: 'When should I choose HV-BC250 ($1,180) instead of HV-BC150 ($1,020)?',
+        answer:
+          'Choose HV-BC150 (100A continuous, 125A breaker, 160A fuse) for up to ~50–60kW stacks or 0.3C–0.5C moderate-current racks. Choose HV-BC250 (200A continuous, 250A breaker, 250A fuse) for 0.5C+ 280Ah/314Ah strings and 80kW–125kW three-phase C&I PCS deployments.',
+      },
+      {
+        question: 'Does the $1,020 / $1,180 / $390 / $420 High Voltage Kit price include LiFePO4 cells or PCS?',
+        answer:
+          'No. Each direct-checkout option covers one selected HV-BC master control box or HV-B6U slave control box only. Cells, PCS, and EMS are purchased separately, or configured inside a quote-only C&I High Voltage ESS Cabinet.',
+      },
+      {
+        question: 'What insulation resistance threshold is required before energizing a 1000V stack?',
+        answer:
+          'Per the JKESS 1000V High-Voltage ESS User Manual, insulation resistance between DC+ or DC- and protective earth must be at least 1,000 Ω/V under 1-minute DC testing, and BCU-B3 continuously monitors insulation during live operation.',
+      },
+    ],
+    relatedProducts: ['high-voltage-kit', 'tness-ci-ess-cabinet'],
+    relatedLinks: [
+      { href: '/products/high-voltage-kit', label: 'Order HV-BC150 / HV-BC250 / HV-B6U Control Boxes' },
+      { href: '/products/tness-ci-ess-cabinet', label: 'Explore Quote-Only C&I ESS Cabinets (64.3–261kWh)' },
+      { href: '/guides/bcu-vs-bmu', label: 'BCU vs BMU Roles Explained' },
+      { href: '/downloads', label: 'Download 63-Page 1000V HV User Manual (PDF)' },
+      { href: '/contact', label: 'Request HV System Engineering Review' },
+    ],
+  },
+  {
+    slug: 'eu-us-battery-kit-shipping-customs-compliance-faq',
+    eyebrow: 'Logistics, Customs & Compliance',
+    title: 'EU & US Battery Kit Shipping, Non-DG Customs Clearance, Warranty & CE-EMC Compliance FAQ',
+    seoTitle: 'EU & US Battery Kit Shipping, Customs & CE-EMC FAQ',
+    description:
+      'EU-26 free shipping (8–38 business days, EUR FX lock), US $150 flat rate, Non-DG/Non-UN3480 customs advantages for empty kits, 7-day returns & verified JKESS CE-EMC reports.',
+    image: '/images/company-building.webp',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    summary:
+      'Shipping empty Galvanized Steel Sheet battery enclosure and BMS kits (Cells Not Included) removes Class 9 hazardous-goods restrictions (Non-UN3480), allowing faster customs clearance and predictable landed costs across Europe and the United States. This commercial reference summarizes JKESS direct-checkout freight rules, checkout EUR FX lock, 7-day return and 1-year warranty procedures, and verified JKESS/JKBMS CE-EMC test reports.',
+    sections: [
+      {
+        title: 'EU-26 Free Shipping vs US $150 Flat Rate & EUR FX Lock',
+        paragraphs: [
+          'Direct-checkout orders on www.jkesstech.com include Free Standard Shipping ($0.00) to 26 European Union destinations with a total delivery window of 8–38 business days (1–3 business days factory handling plus 7–35 business days standard transit). For EU buyers paying in euros, checkout displays a daily EUR FX rate lock calculated at checkout so you know the exact EUR settlement amount before payment.',
+          'Orders shipped to the United States and other supported non-EU direct-checkout regions (including Japan, South Korea, and selected Southeast Asia / Middle East destinations) carry a simple $150.00 USD flat shipping fee per order. Multi-pallet distributor orders, remote island deliveries, and all C&I High Voltage ESS Cabinets are handled via written quotation so incoterms, freight, and unloading conditions are confirmed up front.',
+        ],
+        table: {
+          caption: 'JKESS Direct-Checkout Shipping, Lead Time & Return Terms Summary',
+          headers: ['Destination / Order Type', 'Shipping Charge', 'Estimated Total Window', 'Currency & Terms'],
+          rows: [
+            ['EU-26 Direct Checkout (Single/Small Kit Orders)', 'Free ($0.00)', '8–38 business days (1–3d handling + 7–35d transit)', 'USD base with daily EUR FX rate lock at checkout'],
+            ['United States Direct Checkout', '$150.00 USD flat / order', '8–38 business days (1–3d handling + 7–35d transit)', 'USD checkout; duties/import taxes per destination rules'],
+            ['Japan, South Korea & Supported SEA / ME', '$150.00 USD flat / order', '8–38 business days (destination dependent)', 'USD direct checkout; bulk orders eligible for quote'],
+            ['Bulk / Pallet / C&I ESS Cabinets (64.3–261kWh)', 'Written Quotation', 'Confirmed per project schedule', 'Formal PI / Sales Contract; C&I strictly quote-only'],
+          ],
+        },
+      },
+      {
+        title: 'Why Non-DG / Non-UN3480 Enclosure + BMS Kits Clear Customs Faster',
+        paragraphs: [
+          'Completed lithium-ion battery packs containing cells are classified as Class 9 Dangerous Goods (UN3480), triggering strict hazmat packaging, UN38.3 test summaries, higher ocean/air surcharges, and extended port inspections. Because every JKESS JKLR, JKLU, and HV-BC/HV-B6U direct-checkout kit ships strictly with Cells Not Included, the shipment consists of Galvanized Steel Sheet enclosures, copper/CCS busbars, LCDs, and BMS electronics — completely Non-DG and Non-UN3480.',
+          'Installers and DIY integrators across Germany, the Netherlands, France, Spain, Italy, Poland, and the United States pair JKESS factory-engineered enclosures with locally stocked EU/US warehouse Grade-A 280Ah–320Ah LiFePO4 cells. This split-sourcing model avoids hazmat parcel fees, eliminates cell-damage risk during long-haul shipping, and lets buyers inspect cell QR codes and internal resistance locally before assembly.',
+        ],
+        bullets: [
+          'Non-hazmat classification avoids Class 9 Dangerous Goods carrier surcharges and UN3480 battery air/road restrictions.',
+          'Commercial invoices clearly list sheet-metal battery enclosure kits and electronic BMS control hardware (0 Wh, no lithium cells inside).',
+          'Import VAT, customs duties, and local brokerage fees remain the buyer’s responsibility unless explicitly stated otherwise on a signed DDP quotation.',
+        ],
+      },
+      {
+        title: 'Verified JKESS & JKBMS CE-EMC Compliance Test Report Lookup',
+        paragraphs: [
+          'Commercial installers, electrical wholesalers, and customs brokers frequently request electromagnetic compatibility (EMC) compliance documentation for EU Directive 2014/30/EU. The table below lists verified JKBMS / JKESS factory CE-EMC certificates and accredited laboratory test reports held directly by JKBMS Electronic Technology Co., Ltd. and Chengdu Jikong Technology Co., Ltd. Third-party inverter/PCS certificates are excluded because JKESS only cites compliance reports issued directly for JKESS/JKBMS hardware.',
+        ],
+        table: {
+          caption: 'Verified JKESS / JKBMS CE-EMC Certificates & Accredited Test Reports',
+          headers: ['Report / Certificate No.', 'Testing Laboratory', 'Covered JKESS / JKBMS Hardware Scope', 'Applied EU EMC Standards'],
+          rows: [
+            [
+              'CKEYS250430022',
+              'Guangdong KEYS Testing Technology Co., Ltd.',
+              '41 JKBMS Intelligent BMS models including JK-PB1A16S-10P/15P, JK-PB2A16S-15P/20P/30P, JK-B & JK-BD series',
+              'EMC Directive 2014/30/EU · EN IEC 61000-6-3:2021, EN IEC 61000-6-1:2019, EN IEC 61000-3-2, EN 61000-3-3',
+            ],
+            [
+              'HTT202504215ER',
+              'Shenzhen HTT Technology Co., Ltd.',
+              'JKESS Distribution Box & Low-/High-Voltage Control Box series (JKHU050A–300A, JKLU005–015D, JKLR005–015D)',
+              'EN IEC 61000-6-1:2019, EN IEC 61000-6-3:2021, EN IEC 61000-3-2:2019+A2:2024, EN 61000-3-3',
+            ],
+            [
+              'SZEM260200159901',
+              'SGS-CSTC Standards Technical Services Co., Ltd. (Shenzhen)',
+              'JKESS Sheet Metal Kits & High-Voltage ESS Enclosures/Boxes (JKLU010D/015D/020D, HV-BC150/250, HV-B6U, HV-B4U)',
+              'EN IEC 61000-6-3:2021 (CISPR 16-2-3 Radiated Emissions) & EN IEC 61000-6-1:2019 (ESD EN 61000-4-2 & Immunity EN IEC 61000-4-3)',
+            ],
+          ],
+        },
+      },
+      {
+        title: '7-Day Return Window & 1-Year Manufacturer Hardware Warranty Workflow',
+        paragraphs: [
+          'Every direct-checkout JKESS enclosure and BMS hardware kit carries a 7-day mail return window (subject to prior written return authorization and unused condition per our Returns & Refunds Policy, alongside any mandatory statutory consumer rights under local EU law) and a 1-year hardware warranty covering supplied JKESS mechanical and electronic components.',
+          'To request warranty review or compliance PDFs for customs clearance, email chinaenergymall@163.com or submit a ticket through our Contact page with your order number, hardware serial label, and (for BMS troubleshooting) an exported JK BMS app system log.',
+        ],
+      },
+    ],
+    takeaways: [
+      'EU-26 direct checkout includes Free Shipping (8–38 business days) with daily EUR FX rate lock; US direct checkout is a flat $150 per order.',
+      'All kits ship with Cells Not Included (Non-DG / Non-UN3480), avoiding hazmat surcharges and simplifying EU/US customs clearance.',
+      'Verified JKESS/JKBMS CE-EMC reports: CKEYS250430022 (41 JKBMS models), HTT202504215ER (Distribution/HV Control Box EMC), and SGS SZEM260200159901 (Sheet-Metal & HV ESS CE-EMC).',
+      'Backed by a 7-day authorized return window and 1-year manufacturer hardware warranty.',
+    ],
+    faqs: [
+      {
+        question: 'How long does free EU shipping take for JKLU and JKLR battery kits?',
+        answer:
+          'EU-26 free standard shipping takes 8–38 business days total (1–3 business days handling plus 7–35 business days transit). Bulk or urgent project deliveries can be quoted separately.',
+      },
+      {
+        question: 'Do JKESS battery enclosure kits require UN38.3 or Dangerous Goods customs declarations?',
+        answer:
+          'No. Because JKLR, JKLU, and HV-BC/HV-B6U direct-checkout kits ship without lithium battery cells (Cells Not Included), they are Non-DG / Non-UN3480 sheet-metal and electronic hardware shipments.',
+      },
+      {
+        question: 'Which CE-EMC test reports cover JKLU/JKLR kits and HV-BC150/HV-BC250/HV-B6U hardware?',
+        answer:
+          'JKESS holds verified CE-EMC compliance documentation under CKEYS250430022 (41 JKBMS BMS models including JK-PB series), HTT202504215ER (JKESS distribution/control boxes), and SGS report SZEM260200159901 (JKLU010D/015D/020D and HV-BC150/HV-BC250/HV-B6U series).',
+      },
+      {
+        question: 'How do I initiate a warranty claim or request compliance documents for customs?',
+        answer:
+          'Contact JKESS support via /contact or chinaenergymall@163.com with your order ID and product model. For BMS electronics issues, exporting the JK BMS app system log speeds up engineering diagnosis.',
+      },
+    ],
+    relatedProducts: ['battery-kit', '6u-battery-kit', 'high-voltage-kit'],
+    relatedLinks: [
+      { href: '/shipping-policy', label: 'Official Shipping Policy' },
+      { href: '/eu-compliance', label: 'EU Compliance & Documentation' },
+      { href: '/returns-refunds', label: 'Returns & Refunds Policy' },
+      { href: '/warranty', label: '1-Year Hardware Warranty' },
+      { href: '/downloads', label: 'Download 2026 Official Datasheets' },
+      { href: '/contact', label: 'Contact JKESS Logistics & Support' },
     ],
   },
 ]

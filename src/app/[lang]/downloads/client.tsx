@@ -1,6 +1,6 @@
 'use client'
 
-import { BatteryCharging, Boxes, Cpu, Download, FileText, Search, Wrench, Zap } from 'lucide-react'
+import { ArrowRight, BatteryCharging, BookOpen, Boxes, CheckCircle2, Cpu, Download, FileText, Search, Wrench, Zap } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -8,7 +8,12 @@ import { useState } from 'react'
 import type { ComponentType } from 'react'
 import { useI18n, useTranslate } from '@/i18n/client'
 import { localizedPath } from '@/lib/lang'
-import { downloadCategories, getDownloadFileType, getDownloadFileVersion } from '@/lib/downloads'
+import {
+  downloadCategories,
+  featured2026Downloads,
+  getDownloadFileType,
+  getDownloadFileVersion,
+} from '@/lib/downloads'
 import PageFaqSection from '@/components/PageFaqSection'
 import { pageFaqs } from '@/lib/page-faqs'
 import { trackEvent } from '@/lib/analytics'
@@ -21,6 +26,25 @@ const categoryMeta: Record<string, { accent: string; icon: ComponentType<{ size?
   'Accessory Manuals': { accent: '#a66cd9', icon: Wrench },
   'High Voltage': { accent: '#f97316', icon: BatteryCharging },
 }
+
+const engineeringGuideLinks = [
+  {
+    href: '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide',
+    label: 'JKLU / JKLR 51.2V Cell Fitment & CCS Guide',
+  },
+  {
+    href: '/guides/jkess-battery-kit-inverter-can-rs485-setup',
+    label: 'Inverter CAN (Pin 4/5) & RS485 Setup Guide',
+  },
+  {
+    href: '/guides/1000v-high-voltage-stackable-ess-architecture',
+    label: '1000V Stackable High-Voltage ESS Architecture',
+  },
+  {
+    href: '/guides/eu-us-battery-kit-shipping-customs-compliance-faq',
+    label: 'EU/US Shipping, Customs & CE-EMC Compliance FAQ',
+  },
+] as const
 
 export function DownloadsPageClient() {
   const t = useTranslate()
@@ -35,7 +59,18 @@ export function DownloadsPageClient() {
     .filter((cat) => activeCategory === 'All' || cat.label === activeCategory)
     .map((cat) => ({
       ...cat,
-      files: cat.files.filter((file) => file.name.toLowerCase().includes(normalizedQuery)),
+      files: cat.files.filter((file) => {
+        if (!normalizedQuery) return true
+        const haystack = [
+          file.name,
+          file.description || '',
+          ...(file.models || []),
+          ...(file.highlights || []),
+        ]
+          .join(' ')
+          .toLowerCase()
+        return haystack.includes(normalizedQuery)
+      }),
     }))
     .filter((cat) => cat.files.length > 0)
 
@@ -61,11 +96,125 @@ export function DownloadsPageClient() {
                 <p className="mt-1 text-xs uppercase tracking-widest text-gray-400">{ui.categories}</p>
               </div>
               <div className="bg-black/45 px-4 py-4">
-                <p className="text-2xl font-bold text-white">PDF</p>
+                <p className="text-2xl font-bold text-white">2026 EN</p>
                 <p className="mt-1 text-xs uppercase tracking-widest text-gray-400">{ui.manuals}</p>
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section aria-label="2026 Official Datasheets and Selection Guides" className="border-b border-gray-200 bg-white py-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">
+                2026 Official Technical Documentation
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950 md:text-3xl">
+                JKLU / JKLR 51.2V Kit Datasheets, Selection Guides &amp; 1000V HV ESS Manual
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-gray-600">
+                Verified 2026 English engineering specifications for 6U rack (JKLU010D / JKLU015D / JKLU020D),
+                wheeled caster (JKLR010D / JKLR015D / JKLR020D), and 1000V high-voltage control hardware
+                (HV-BC150 / HV-BC250 / HV-B6U / BCU-B3 / BMU-H5-16). Battery cells are not included with enclosure or control kits.
+              </p>
+            </div>
+            <Link
+              href={localizedPath(lang, '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide')}
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-green-700 hover:text-green-800"
+            >
+              Read Engineering Guides <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featured2026Downloads.map((file) => (
+              <article
+                key={file.url}
+                className="flex flex-col justify-between rounded-2xl border border-gray-200 bg-gray-50/70 p-5 transition-colors hover:border-green-300 hover:bg-white"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-green-800">
+                      {file.category}
+                    </span>
+                    <span className="text-xs font-medium text-gray-500">
+                      {file.pages ? `${file.pages} pages` : getDownloadFileType(file.url)}
+                      {file.sizeLabel ? ` · ${file.sizeLabel}` : ''}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-base font-bold leading-6 text-gray-950">{file.name}</h3>
+
+                  {file.models && file.models.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {file.models.map((model) => (
+                        <span
+                          key={model}
+                          className="rounded-md border border-gray-200 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-gray-700"
+                        >
+                          {model}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {file.description && (
+                    <p className="mt-3 text-xs leading-5 text-gray-600">{file.description}</p>
+                  )}
+
+                  {file.highlights && file.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-1.5">
+                      {file.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2 text-xs leading-5 text-gray-700">
+                          <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-green-600" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="mt-5 space-y-2.5 border-t border-gray-200 pt-4">
+                  <a
+                    href={file.url}
+                    download
+                    onClick={() =>
+                      trackEvent('download_document', {
+                        file_name: file.name,
+                        file_category: file.category,
+                        file_type: getDownloadFileType(file.url),
+                        file_version: getDownloadFileVersion(file.name),
+                      })
+                    }
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-950 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-green-700"
+                  >
+                    <Download size={14} />
+                    Download PDF ({file.sizeLabel || getDownloadFileType(file.url)})
+                  </a>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    {file.relatedProduct && (
+                      <Link
+                        href={localizedPath(lang, file.relatedProduct.href)}
+                        className="font-semibold text-green-700 hover:underline"
+                      >
+                        {file.relatedProduct.label} →
+                      </Link>
+                    )}
+                    {file.relatedGuide && (
+                      <Link
+                        href={localizedPath(lang, file.relatedGuide.href)}
+                        className="font-semibold text-gray-700 hover:text-green-700 hover:underline"
+                      >
+                        {file.relatedGuide.label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -118,6 +267,25 @@ export function DownloadsPageClient() {
                   })}
                 </div>
               </div>
+
+              <div className="mt-4 border border-gray-200 bg-white p-4 shadow-sm">
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500">
+                  <BookOpen size={14} className="text-green-600" />
+                  Engineering Guides
+                </p>
+                <div className="mt-3 grid gap-2">
+                  {engineeringGuideLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={localizedPath(lang, item.href)}
+                      className="rounded-lg border border-gray-100 bg-gray-50 px-3 py-2.5 text-xs font-semibold leading-5 text-gray-800 transition-colors hover:border-green-200 hover:bg-green-50 hover:text-green-800"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
               <div className="mt-4 border border-gray-200 bg-white p-4 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400">{ui.nextStep}</p>
                 <div className="mt-3 grid gap-2">
@@ -190,7 +358,7 @@ export function DownloadsPageClient() {
                           <div className="divide-y divide-gray-100">
                             {cat.files.map((file, idx) => (
                               <motion.a
-                                key={file.name}
+                                key={file.url}
                                 href={file.url}
                                 download
                                 aria-label={`${ui.download}: ${file.name}`}
@@ -205,9 +373,18 @@ export function DownloadsPageClient() {
                                   <FileText size={18} />
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="truncate text-sm font-semibold text-gray-800 transition-colors group-hover:text-green-700">{file.name}</p>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <p className="truncate text-sm font-semibold text-gray-800 transition-colors group-hover:text-green-700">{file.name}</p>
+                                    {file.featured2026 && (
+                                      <span className="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-green-800">
+                                        2026 Official
+                                      </span>
+                                    )}
+                                  </div>
                                   <p className="mt-1 text-xs text-gray-400">
                                     {getDownloadFileType(file.url)} {ui.document} / {getDownloadFileVersion(file.name)}
+                                    {file.pages ? ` / ${file.pages}p` : ''}
+                                    {file.sizeLabel ? ` / ${file.sizeLabel}` : ''}
                                     {file.updated ? ` / ${ui.updated} ${file.updated}` : ''}
                                   </p>
                                   {file.description && <p className="mt-2 line-clamp-2 text-xs leading-5 text-gray-500">{file.description}</p>}

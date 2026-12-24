@@ -28,6 +28,8 @@ import { jsonLd, organizationId } from '@/lib/structured-data'
 import DiyCompatibilityCallout, {
   shouldShowDiyCompatibilityCallout,
 } from '@/components/DiyCompatibilityCallout'
+import VideoGallerySection from '@/components/VideoGallerySection'
+import { buildVideoObjectSchemas, getVideosByIds } from '@/lib/videos'
 
 interface PageProps {
   params: Promise<{ lang: string; seoPath: string[] }>
@@ -180,6 +182,8 @@ function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
     },
   }))
 
+  const manualVideos = page.path === 'battery-box-manual' ? getVideosByIds(['bms-app-log-export-guide']) : []
+
   return jsonLd({
     '@context': 'https://schema.org',
     '@graph': [
@@ -209,6 +213,7 @@ function landingPageJsonLd(page: NonBrandLandingPage, lang: string) {
           },
         })),
       },
+      ...buildVideoObjectSchemas(manualVideos, url),
     ],
   })
 }
@@ -247,6 +252,7 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
       })
     : []
   const showDiyCompatibilityCallout = shouldShowDiyCompatibilityCallout(sourcePage.path)
+  const manualVideos = sourcePage.path === 'battery-box-manual' ? getVideosByIds(['bms-app-log-export-guide']) : []
 
   return (
     <>
@@ -482,6 +488,18 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
               </div>
             </div>
           </section>
+
+          {manualVideos.length > 0 && (
+            <div className="border-t border-gray-100">
+              <VideoGallerySection
+                videos={manualVideos}
+                eyebrow="JK-PB V19 Diagnostics Video"
+                title="How to Export JK BMS App System Logs"
+                description="Quick factory walkthrough for exporting BMS event and fault logs during JKLR / JKLU battery box commissioning."
+                theme="light"
+              />
+            </div>
+          )}
 
           {showDiyCompatibilityCallout && <DiyCompatibilityCallout />}
 

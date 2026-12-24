@@ -8,6 +8,8 @@ import { localizeTechnicalGuide } from '@/lib/flagship-localizations'
 import type { TechnicalGuide } from '@/lib/technical-guides'
 import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
+import { buildVideoObjectSchemas, getVideosByIds } from '@/lib/videos'
+import VideoGallerySection from '@/components/VideoGallerySection'
 import {
   buildRobotsMetadata,
   canonicalSeoPath,
@@ -20,9 +22,6 @@ import {
 } from '@/lib/seo'
 import { getLocalizedUiCopy } from '@/lib/localized-ui'
 
-// The published date was previously hardcoded in English on every locale.
-// Intl renders it in the reader's language and degrades to the ISO date if the
-// runtime does not recognise the locale tag.
 function formatGuideDate(isoDate: string, lang: string) {
   try {
     return new Intl.DateTimeFormat(lang, {
@@ -95,7 +94,7 @@ const HV_KIT_CTA_BY_LOCALE: Readonly<Record<string, string>> = {
   pl: 'Zobacz zestaw BMS wysokiego napięcia',
 }
 
-function guideJsonLd(guide: TechnicalGuide, lang: string) {
+export function buildGuideSchemaGraph(guide: TechnicalGuide, lang: string) {
   const path = `/guides/${guide.slug}`
   const indexableLocales = technicalGuideIndexableSeoLocalesForSlug(guide.slug)
   const schemaLang = isSeoLocaleIndexable(lang, indexableLocales) ? lang : 'en'
@@ -103,6 +102,8 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
   const homeUrl = absoluteUrl(localizedSeoPath(schemaLang, '/'))
   const technicalGuidesUrl = absoluteUrl(canonicalSeoPath(schemaLang, '/news'))
   const ui = getLocalizedUiCopy(schemaLang)
+  const embeddedVideos = guide.videoIds ? getVideosByIds(guide.videoIds) : []
+
   const productItems = guide.relatedProducts
     .map((slug, index) => {
       const sourceProduct = getProductBySlug(slug)
@@ -136,7 +137,7 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
     },
   }))
 
-  return jsonLd({
+  return {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -175,6 +176,24 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
         name: `${ui.readMore}: ${guide.title}`,
         itemListElement: relatedPageItems,
       },
+      ...(guide.howTo
+        ? [
+            {
+              '@type': 'HowTo',
+              '@id': `${url}#howto`,
+              name: guide.howTo.name,
+              description: guide.howTo.description,
+              ...(guide.howTo.totalTime ? { totalTime: guide.howTo.totalTime } : {}),
+              inLanguage: schemaLang,
+              step: guide.howTo.steps.map((step, index) => ({
+                '@type': 'HowToStep',
+                position: index + 1,
+                name: step.name,
+                text: step.text,
+              })),
+            },
+          ]
+        : []),
       ...(guide.faqs.length > 0
         ? [
             {
@@ -192,8 +211,13 @@ function guideJsonLd(guide: TechnicalGuide, lang: string) {
             },
           ]
         : []),
+      ...buildVideoObjectSchemas(embeddedVideos, url),
     ],
-  })
+  }
+}
+
+function guideJsonLd(guide: TechnicalGuide, lang: string) {
+  return jsonLd(buildGuideSchemaGraph(guide, lang))
 }
 
 export default function TechnicalGuideArticle({
@@ -210,6 +234,7 @@ export default function TechnicalGuideArticle({
       return product ? getLocalizedProductPageContent(product, lang).product : null
     })
     .filter(Boolean)
+  const embeddedVideos = guide.videoIds ? getVideosByIds(guide.videoIds) : []
   const ui = getLocalizedUiCopy(lang)
   const hvKitCtaLabel = HV_KIT_CTA_BY_LOCALE[lang] ?? 'Explore High Voltage BMS Kit'
 
@@ -243,13 +268,48 @@ export default function TechnicalGuideArticle({
         <main>
           <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
-              <article className="space-y-16">
+              <article className="min-w-0 space-y-16">
                 {guide.sections.map((section) => (
                   <section key={section.title}>
                     <h2 className="text-3xl font-bold tracking-tight">{section.title}</h2>
                     <div className="mt-5 space-y-4 text-base leading-8 text-gray-600">
                       {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
+                    {section.table && (
+                      <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+                          <caption className="border-b border-gray-200 bg-gray-50 px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-gray-700">
+                            {section.table.caption}
+                          </caption>
+                          <thead>
+                            <tr className="border-b border-gray-200 bg-gray-950 text-white">
+                              {section.table.headers.map((header) => (
+                                <th key={header} scope="col" className="px-4 py-3 font-semibold">
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-200">
+                            {section.table.rows.map((row, rowIndex) => (
+                              <tr key={`${section.title}-row-${rowIndex}`} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50/70'}>
+                                {row.map((cell, cellIndex) =>
+                                  cellIndex === 0 ? (
+                                    <th key={`${rowIndex}-${cellIndex}`} scope="row" className="px-4 py-3 font-semibold text-gray-950 align-top">
+                                      {cell}
+                                    </th>
+                                  ) : (
+                                    <td key={`${rowIndex}-${cellIndex}`} className="px-4 py-3 text-gray-700 align-top">
+                                      {cell}
+                                    </td>
+                                  )
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
                     {section.bullets && (
                       <ul className="mt-6 grid gap-3">
                         {section.bullets.map((bullet) => (
@@ -262,6 +322,27 @@ export default function TechnicalGuideArticle({
                     )}
                   </section>
                 ))}
+
+                {guide.howTo && (
+                  <section aria-label={guide.howTo.name} className="rounded-2xl border border-green-200 bg-green-50/40 p-6 md:p-8">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-700">Step-by-step commissioning checklist</p>
+                    <h2 className="mt-2 text-2xl font-bold tracking-tight text-gray-950">{guide.howTo.name}</h2>
+                    <p className="mt-2 text-sm leading-6 text-gray-600">{guide.howTo.description}</p>
+                    <ol className="mt-6 space-y-4">
+                      {guide.howTo.steps.map((step, index) => (
+                        <li key={step.name} className="flex items-start gap-4 rounded-xl border border-green-100 bg-white p-4">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-600 text-xs font-bold text-white">
+                            {index + 1}
+                          </span>
+                          <div>
+                            <h3 className="text-sm font-bold text-gray-950">{step.name}</h3>
+                            <p className="mt-1 text-sm leading-6 text-gray-600">{step.text}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
               </article>
 
               <aside className="h-fit rounded-2xl border border-gray-200 bg-gray-950 p-6 text-white lg:sticky lg:top-28">
@@ -282,9 +363,24 @@ export default function TechnicalGuideArticle({
                 <Link href={localizedSeoPath(lang, '/shipping-quote')} className={`${guide.relatedProducts.includes('high-voltage-kit') ? 'mt-3' : 'mt-7'} inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-gray-950 transition hover:bg-gray-100`}>
                   {ui.requestProjectQuote} <ArrowRight size={16} />
                 </Link>
+                <Link href={localizedSeoPath(lang, '/downloads')} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-gray-200 transition hover:bg-white/10">
+                  {ui.viewDownloads} <ArrowRight size={16} />
+                </Link>
               </aside>
             </div>
           </section>
+
+          {embeddedVideos.length > 0 && (
+            <div className="border-t border-gray-100">
+              <VideoGallerySection
+                videos={embeddedVideos}
+                eyebrow="Official JKESS Video Reference"
+                title="Watch Step-by-Step Factory Installation & Diagnostics Videos"
+                description="Click any video card to load the official MP4 stream on demand with zero layout shift."
+                theme="light"
+              />
+            </div>
+          )}
 
           <section className="bg-gray-950 py-20 text-white">
             <div className="mx-auto max-w-7xl px-6">

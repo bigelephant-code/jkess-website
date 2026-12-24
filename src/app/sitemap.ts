@@ -120,6 +120,33 @@ const staticImages: Record<string, string[]> = {
   '/eu-compliance': ['/images/company-building.webp'],
 }
 
+const productSitemapExtraImages: Record<string, string[]> = {
+  'battery-kit': [
+    '/images/battery-kit-detail/1.webp',
+    '/images/caster-ccs-detail/1.webp',
+  ],
+  '6u-battery-kit': [
+    '/images/6u-kit-detail/1.webp',
+    '/images/6u-ccs-detail/1.webp',
+  ],
+  'high-voltage-kit': [
+    '/images/hv-kit-pdf-detail/page-01.webp',
+    '/images/hv-kit-pdf-detail/page-02.webp',
+  ],
+  'tness-ci-ess-cabinet': [
+    '/images/tness-ci-ess-detail/page-01.webp',
+    '/images/tness-ci-ess-detail/page-02.webp',
+    '/images/tness-ci-ess-detail/page-03.webp',
+  ],
+}
+
+function productSitemapImages(product: (typeof products)[number]) {
+  const combined = Array.from(
+    new Set([...product.images, ...(productSitemapExtraImages[product.slug] || [])])
+  )
+  return combined.slice(0, 8).map((image) => absoluteUrl(image))
+}
+
 function sitemapPath(path: string) {
   return path || '/'
 }
@@ -176,7 +203,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: productPageLastModified[product.slug] || siteLastModified,
         changeFrequency: 'weekly',
         priority: product.type === 'shop' ? 0.9 : 0.85,
-        images: product.images.slice(0, 3).map((image) => absoluteUrl(image)),
+        images: productSitemapImages(product),
         alternates: {
           languages: languageAlternates,
         },

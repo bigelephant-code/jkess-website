@@ -22,10 +22,11 @@ const footerGroups = [
     title: 'Solutions & Guides',
     links: [
       ['Battery Box Manual', '/battery-box-manual'],
-      ['Commercial Peak Shaving', '/solutions/commercial-peak-shaving'],
-      ['Air vs Liquid Cooling', '/guides/air-cooled-vs-liquid-cooled-ess'],
+      ['JKLU / JKLR Cell & CCS Guide', '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide'],
+      ['Inverter CAN & RS485 Setup', '/guides/jkess-battery-kit-inverter-can-rs485-setup'],
+      ['1000V Stackable HV ESS', '/guides/1000v-high-voltage-stackable-ess-architecture'],
+      ['EU/US Shipping & CE-EMC FAQ', '/guides/eu-us-battery-kit-shipping-customs-compliance-faq'],
       ['BCU vs BMU', '/guides/bcu-vs-bmu'],
-      ['CAN vs RS485', '/guides/can-vs-rs485-battery-communication'],
     ],
   },
   {

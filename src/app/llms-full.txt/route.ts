@@ -3,6 +3,8 @@ import { products } from '@/lib/products'
 import { productVariantCommerce } from '@/lib/commerce'
 import { companyProfile } from '@/lib/company-profile'
 import { technicalGuides } from '@/lib/technical-guides'
+import { featured2026Downloads } from '@/lib/downloads'
+import { officialVideos } from '@/lib/videos'
 import { specificationLandingPages } from '@/lib/specification-pages'
 import { FLAT_RATE_SHIPPING_USD, euCountries } from '@/lib/shipping-zones'
 import { absoluteUrl, siteUrl } from '@/lib/site'
@@ -62,6 +64,14 @@ Key Takeaways:
 ${guide.takeaways.map((t) => `- ${t}`).join('\n')}`
   )
 
+  const doc2026Blocks = featured2026Downloads.map(
+    (doc) => `- **${doc.name}** (${doc.pages ?? ''}p / ${doc.sizeLabel ?? 'PDF'}) — Models: ${(doc.models || []).join(', ')} | File: ${absoluteUrl(doc.url)}\n  ${doc.description}`
+  )
+
+  const videoBlocks = officialVideos.map(
+    (video) => `- **${video.title}** (${video.duration} / ${video.durationLabel}) — Models: ${video.models.join(', ')} | MP4: ${absoluteUrl(video.contentUrl)} | Poster: ${absoluteUrl(video.thumbnailUrl)}\n  ${video.description}`
+  )
+
   return `# ${companyProfile.brandName} — Complete Technical & Product Reference (${siteUrl})
 
 ## Manufacturer & Brand Overview
@@ -95,6 +105,39 @@ ${specLandingLines.join('\n')}
 ## Technical Engineering Guides
 
 ${guideBlocks.join('\n\n')}
+
+---
+
+## Tier-1 EU Localization & Multi-Locale GMC Feeds
+
+- Tier-1 EU Localized Storefronts: English (default), German (/de), Dutch (/nl), French (/fr), Spanish (/es), Italian (/it), and Polish (/pl) covering all 4 product pages, top flagship hubs, and 24 native+EN Europe country pages.
+- Official GMC Product Feeds (10 direct-checkout SKUs, Galvanized Steel Sheet material, Cells Not Included, C&I cabinet excluded):
+  - EN: ${absoluteUrl('/merchant-feed.xml')}
+  - DE: ${absoluteUrl('/merchant-feed-de.xml')}
+  - NL: ${absoluteUrl('/merchant-feed-nl.xml')}
+  - FR: ${absoluteUrl('/merchant-feed-fr.xml')}
+  - ES: ${absoluteUrl('/merchant-feed-es.xml')}
+  - IT: ${absoluteUrl('/merchant-feed-it.xml')}
+  - PL: ${absoluteUrl('/merchant-feed-pl.xml')}
+
+---
+
+## 2026 Official Datasheets, Selection Guides & 1000V HV ESS Manual
+
+${doc2026Blocks.join('\n')}
+
+---
+
+## Official Factory Installation, Unboxing & Diagnostics Videos
+
+${videoBlocks.join('\n')}
+
+---
+
+## Verified CE-EMC Compliance & Technical Pinout Quick Reference
+
+- **JK-PB V19 CAN RJ45 Pinout**: Pin 4 = CANH, Pin 5 = CANL, Pin 7 = GND (Pins 1, 2, 3, 6, 8 = NC). Parallel packs use RS485-2 daisy-chain (Pack 0 Master to Inverter CAN, Packs 1–15 Slaves).
+- **CE-EMC Certificates & Reports**: CKEYS250430022 (41 JKBMS models), HTT202504215ER (JKESS distribution/HV control boxes), and SGS SZEM260200159901 (JKLU010D/015D/020D, HV-BC150/250, HV-B6U CE-EMC).
 `
 }
 

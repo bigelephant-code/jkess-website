@@ -29,6 +29,8 @@ import {
   formatUsd,
   productVariantCommerce,
 } from '@/lib/commerce'
+import VideoGallerySection from '@/components/VideoGallerySection'
+import { getVideosForProductSlug } from '@/lib/videos'
 
 type ProductWithLocalizedFaqs = Product & {
   localizedFaqs?: ProductFaq[]
@@ -198,6 +200,7 @@ export function ProductDetailClient({
     buyingGuidesText: getProductBuyingGuideSectionCopy(lang).description,
   }
   const buyingGuides = getProductBuyingGuideLinks(product, lang)
+  const productVideos = getVideosForProductSlug(product.slug)
 
   const handleAddToCart = () => {
     if (pricePending || !currentCommerce || soldOut || noMoreAvailable) return
@@ -535,6 +538,16 @@ export function ProductDetailClient({
           </div>
         </div>
       </section>
+
+      {productVideos.length > 0 && (
+        <VideoGallerySection
+          videos={productVideos}
+          eyebrow={product.slug === 'high-voltage-kit' ? 'Official High-Voltage Installation Videos' : 'Official C&I & High-Voltage ESS Videos'}
+          title={product.slug === 'high-voltage-kit' ? 'HV-B6U Unboxing, BMU-H5-16 Wiring & 1000V Stack Installation' : 'C&I Cabinet Overview & Stackable 1000V HV ESS Installation'}
+          description="Official JKESS factory videos load on demand when you click play so initial page rendering stays fast with zero layout shift."
+          theme="light"
+        />
+      )}
 
       {detailImages && detailImages.length > 0 && (
         <section className="bg-white py-16">

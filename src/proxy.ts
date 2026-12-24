@@ -5,6 +5,7 @@ import { REQUEST_LOCALE_HEADER } from '@/lib/request-locale'
 const PUBLIC_PATHS = [
   '/_next',
   '/images',
+  '/videos',
   '/favicon',
   '/api',
   '/sanity',

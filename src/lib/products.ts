@@ -643,6 +643,21 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
   if (product.slug === 'battery-kit') {
     return [
       {
+        href: '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide',
+        title: 'JKLU & JKLR 51.2V Cell Fitment & CCS Busbar Guide',
+        description: guideText(lang, 'desc'),
+      },
+      {
+        href: '/guides/jkess-battery-kit-inverter-can-rs485-setup',
+        title: 'JK-PB V19 Inverter CAN (Pin 4/5) & RS485 Setup',
+        description: guideText(lang, 'desc'),
+      },
+      {
+        href: '/guides/eu-us-battery-kit-shipping-customs-compliance-faq',
+        title: 'EU/US Shipping, Non-DG Customs & CE-EMC Compliance FAQ',
+        description: guideText(lang, 'desc'),
+      },
+      {
         href: '/battery-box-manual',
         title: guideText(lang, 'batteryBoxManual'),
         description: guideText(lang, 'desc'),
@@ -669,6 +684,21 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
   if (product.slug === '6u-battery-kit') {
     return [
       {
+        href: '/guides/jklu-jklr-51-2v-lifepo4-kit-cell-fitment-ccs-guide',
+        title: 'JKLU & JKLR 51.2V Cell Fitment & CCS Busbar Guide',
+        description: guideText(lang, 'desc'),
+      },
+      {
+        href: '/guides/jkess-battery-kit-inverter-can-rs485-setup',
+        title: 'JK-PB V19 Inverter CAN (Pin 4/5) & RS485 Setup',
+        description: guideText(lang, 'desc'),
+      },
+      {
+        href: '/guides/eu-us-battery-kit-shipping-customs-compliance-faq',
+        title: 'EU/US Shipping, Non-DG Customs & CE-EMC Compliance FAQ',
+        description: guideText(lang, 'desc'),
+      },
+      {
         href: '/battery-box-manual',
         title: guideText(lang, 'batteryBoxManual'),
         description: guideText(lang, 'desc'),
@@ -694,6 +724,16 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
 
   if (product.slug === 'high-voltage-kit') {
     return [
+      {
+        href: '/guides/1000v-high-voltage-stackable-ess-architecture',
+        title: '1000V Stackable High-Voltage ESS Architecture Guide',
+        description: guideText(lang, 'desc'),
+      },
+      {
+        href: '/guides/eu-us-battery-kit-shipping-customs-compliance-faq',
+        title: 'EU/US Shipping, Non-DG Customs & CE-EMC Compliance FAQ',
+        description: guideText(lang, 'desc'),
+      },
       {
         href: '/high-voltage-bms-for-ess',
         title: guideText(lang, 'hvEss'),
@@ -724,6 +764,11 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
 
   if (product.slug === 'tness-ci-ess-cabinet') {
     return [
+      {
+        href: '/guides/1000v-high-voltage-stackable-ess-architecture',
+        title: '1000V Stackable High-Voltage ESS Architecture Guide',
+        description: guideText(lang, 'desc'),
+      },
       {
         href: '/europe/commercial-energy-storage-cabinet-europe',
         title: guideText(lang, 'commercialEurope'),

@@ -3,6 +3,8 @@ import { products } from '@/lib/products'
 import { productVariantCommerce } from '@/lib/commerce'
 import { companyProfile } from '@/lib/company-profile'
 import { technicalGuides } from '@/lib/technical-guides'
+import { featured2026Downloads } from '@/lib/downloads'
+import { officialVideos } from '@/lib/videos'
 import { FLAT_RATE_SHIPPING_USD } from '@/lib/shipping-zones'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 
@@ -27,6 +29,14 @@ function buildLlmsTxt(): string {
 
   const guideLines = technicalGuides.map(
     (guide) => `- [${guide.title}](${absoluteUrl(`/guides/${guide.slug}`)}): ${guide.description}`
+  )
+
+  const docLines = featured2026Downloads.map(
+    (doc) => `- **${doc.name}** (${doc.pages ?? 'PDF'}p, ${doc.sizeLabel ?? 'PDF'}): ${doc.description}`
+  )
+
+  const videoLines = officialVideos.map(
+    (video) => `- **${video.title}** (${video.durationLabel}): ${video.caption} [MP4](${absoluteUrl(video.contentUrl)})`
   )
 
   return `# ${companyProfile.brandName} (${siteUrl})
@@ -62,6 +72,27 @@ ${inquiryLines.join('\n')}
 ## Technical Engineering Guides
 
 ${guideLines.join('\n')}
+
+## Tier-1 EU Localized Entry Points & Google Merchant Center Feeds
+
+- Localized product & flagship routes (DE, NL, FR, ES, IT, PL): ${absoluteUrl('/de/products')}, ${absoluteUrl('/nl/products')}, ${absoluteUrl('/fr/products')}, ${absoluteUrl('/es/products')}, ${absoluteUrl('/it/products')}, ${absoluteUrl('/pl/products')}
+- 7 Official GMC XML Feeds (10 direct-checkout SKUs each, C&I cabinet strictly excluded): ${absoluteUrl('/merchant-feed.xml')}, ${absoluteUrl('/merchant-feed-de.xml')}, ${absoluteUrl('/merchant-feed-nl.xml')}, ${absoluteUrl('/merchant-feed-fr.xml')}, ${absoluteUrl('/merchant-feed-es.xml')}, ${absoluteUrl('/merchant-feed-it.xml')}, ${absoluteUrl('/merchant-feed-pl.xml')}
+
+## 2026 Official Datasheets, Selection Guides & 1000V Manual
+
+Listed with indexable HTML summaries at [${absoluteUrl('/downloads')}](${absoluteUrl('/downloads')}):
+
+${docLines.join('\n')}
+
+## Official Installation, Unboxing & Diagnostics Videos
+
+${videoLines.join('\n')}
+
+## Verified CE-EMC Compliance Test Reports
+
+- **CKEYS250430022** (Guangdong KEYS): 41 JKBMS models (including JK-PB1A16S / JK-PB2A16S series) — EU EMC Directive 2014/30/EU
+- **HTT202504215ER** (Shenzhen HTT): JKESS Distribution & Low-/High-Voltage Control Boxes (JKHU / JKLU / JKLR series)
+- **SZEM260200159901** (SGS Shenzhen): JKESS Sheet Metal Kits & High-Voltage ESS Enclosures (JKLU010D/015D/020D, HV-BC150/250, HV-B6U)
 
 ## Policies & Compliance
 

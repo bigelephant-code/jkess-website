@@ -21,6 +21,9 @@ import {
 import { resolveNonBrandBreadcrumbItems } from '@/lib/breadcrumbs'
 import { absoluteUrl } from '@/lib/site'
 import { jsonLd, organizationId } from '@/lib/structured-data'
+import DiyCompatibilityCallout, {
+  shouldShowDiyCompatibilityCallout,
+} from '@/components/DiyCompatibilityCallout'
 
 interface PageProps {
   params: Promise<{ lang: string; seoPath: string[] }>
@@ -264,6 +267,7 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
         }]
       })
     : []
+  const showDiyCompatibilityCallout = shouldShowDiyCompatibilityCallout(sourcePage.path)
 
   return (
     <>
@@ -499,6 +503,8 @@ export default async function NonBrandLandingPage({ params }: PageProps) {
               </div>
             </div>
           </section>
+
+          {showDiyCompatibilityCallout && <DiyCompatibilityCallout />}
 
           <section className="border-t border-gray-100 bg-gray-50 py-16">
             <div className="mx-auto max-w-7xl px-6">

@@ -121,6 +121,9 @@ export function DownloadsPageClient() {
               <div className="mt-4 border border-gray-200 bg-white p-4 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400">{ui.nextStep}</p>
                 <div className="mt-3 grid gap-2">
+                  <Link href={localizedPath(lang, '/battery-box-manual')} className="rounded-lg bg-green-50 px-3 py-3 text-sm font-semibold text-green-800 transition-colors hover:bg-green-100">
+                    {guide.batteryBoxManual}
+                  </Link>
                   <Link href={localizedPath(lang, '/products')} className="rounded-lg bg-gray-50 px-3 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-green-50 hover:text-green-700">
                     {ui.browseProducts}
                   </Link>
@@ -171,6 +174,14 @@ export function DownloadsPageClient() {
                                 <h2 className="text-lg font-bold text-gray-900">{localizedCategoryLabel(lang, cat.label)}</h2>
                                 <p className="mt-1 text-xs uppercase tracking-widest text-gray-400">{cat.files.length} {ui.documentsAvailable}</p>
                                 <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-500">{lang === 'en' ? cat.description : guide.desc}</p>
+                                {cat.label === 'Kits' && (
+                                  <Link
+                                    href={localizedPath(lang, '/battery-box-manual')}
+                                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-green-700 underline underline-offset-4 hover:text-green-800"
+                                  >
+                                    {guide.batteryBoxManual} →
+                                  </Link>
+                                )}
                               </div>
                             </div>
                             <div className="h-px flex-1 bg-gradient-to-r from-gray-200 via-gray-100 to-transparent md:max-w-xs" />

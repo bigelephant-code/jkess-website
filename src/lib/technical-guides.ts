@@ -42,7 +42,7 @@ export const technicalGuides: TechnicalGuide[] = [
       'Learn what a BMU battery monitoring unit does vs a BCU master controller in high-voltage BMS racks, plus sizing, CAN/RS485 interfaces, and JKESS HV kits.',
     image: '/images/hv-kit/1.jpg',
     datePublished: '2026-06-29',
-    dateModified: '2026-08-10',
+    dateModified: '2026-12-25',
     summary:
       'A high-voltage BMS normally divides control between a rack-level master and module-level slave boards. The BCU coordinates the battery rack, while BMUs collect individual cell data and perform module-level functions. The exact quantities and interfaces depend on the pack topology.',
     sections: [

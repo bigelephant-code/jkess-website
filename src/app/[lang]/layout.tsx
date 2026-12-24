@@ -15,6 +15,7 @@ import type { LangCode } from '@/i18n/config'
 import { messageOverrides } from '@/i18n/message-overrides'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import { companyProfile } from '@/lib/company-profile'
+import { buildRobotsMetadata } from '@/lib/seo'
 import {
   brandId,
   jkessBrand,
@@ -65,17 +66,7 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
+  robots: buildRobotsMetadata(true),
   openGraph: {
     type: 'website',
     siteName: 'JKESS',
@@ -85,7 +76,7 @@ export const metadata: Metadata = {
       'JKESS supplies battery management hardware, LiFePO4 battery enclosure kits, and configured commercial and industrial energy storage cabinet solutions.',
     images: [
       {
-        url: absoluteUrl('/images/news-featured-energy-storage.jpg'),
+        url: absoluteUrl('/images/og/og-home.jpg'),
         width: 1200,
         height: 630,
         alt: 'JKESS energy storage systems and battery management solutions',
@@ -97,7 +88,7 @@ export const metadata: Metadata = {
     title: 'JKESS | BMS, Battery Kits and Energy Storage Systems',
     description:
       'Battery management hardware, LiFePO4 battery enclosure kits, and configured commercial energy storage solutions.',
-    images: [absoluteUrl('/images/news-featured-energy-storage.jpg')],
+    images: [absoluteUrl('/images/og/og-home.jpg')],
   },
 }
 

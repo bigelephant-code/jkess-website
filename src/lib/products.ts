@@ -60,6 +60,7 @@ export const guideCopy = {
     commercialCabinet: 'Commercial battery storage cabinet planning',
     kitVsCabinet: 'Battery kit vs C&I ESS cabinet',
     cooling: 'Air-cooled vs liquid-cooled ESS',
+    batteryBoxManual: 'JKESS battery box manual (JKLR & JKLU)',
   },
   de: {
     desc: 'Öffnen Sie eine passende Planungsseite für Produktauswahl, EU-Versand, Kompatibilität und Angebotsvorbereitung.',
@@ -77,6 +78,7 @@ export const guideCopy = {
     commercialCabinet: 'Planung gewerblicher Batteriespeicherschränke',
     kitVsCabinet: 'Batterie-Kit gegen C&I-ESS-Schrank',
     cooling: 'Luftgekühltes gegen flüssigkeitsgekühltes ESS',
+    batteryBoxManual: 'JKESS Batteriebox-Handbuch (JKLR & JKLU)',
   },
   fr: {
     desc: 'Ouvrez une page de planification liée à la sélection du produit, à la livraison UE, à la compatibilité et au devis.',
@@ -94,6 +96,7 @@ export const guideCopy = {
     commercialCabinet: 'Planification d’armoire de stockage batterie commerciale',
     kitVsCabinet: 'Kit batterie ou armoire ESS C&I',
     cooling: 'ESS refroidi par air ou par liquide',
+    batteryBoxManual: 'Manuel boîtier batterie JKESS (JKLR & JKLU)',
   },
   es: {
     desc: 'Abra una página relacionada para selección de producto, envío UE, compatibilidad y preparación de cotización.',
@@ -111,6 +114,7 @@ export const guideCopy = {
     commercialCabinet: 'Planificación de armario comercial de baterías',
     kitVsCabinet: 'Kit de batería frente a armario ESS C&I',
     cooling: 'ESS refrigerado por aire frente a líquido',
+    batteryBoxManual: 'Manual caja de batería JKESS (JKLR & JKLU)',
   },
   it: {
     desc: 'Apri una pagina collegata per scelta prodotto, spedizione UE, compatibilità e preparazione del preventivo.',
@@ -128,6 +132,7 @@ export const guideCopy = {
     commercialCabinet: 'Pianificazione armadio commerciale batterie',
     kitVsCabinet: 'Kit batteria o armadio ESS C&I',
     cooling: 'ESS raffreddato ad aria o a liquido',
+    batteryBoxManual: 'Manuale box batteria JKESS (JKLR & JKLU)',
   },
   nl: {
     desc: 'Open een gerelateerde planningspagina voor productkeuze, EU-verzending, compatibiliteit en offertevoorbereiding.',
@@ -145,6 +150,7 @@ export const guideCopy = {
     commercialCabinet: 'Planning commerciële batterijopslagkast',
     kitVsCabinet: 'Batterijkit versus C&I ESS-kast',
     cooling: 'Luchtgekoelde versus vloeistofgekoelde ESS',
+    batteryBoxManual: 'JKESS batterijbehuizing handleiding (JKLR & JKLU)',
   },
   pt: {
     desc: 'Abra uma página relacionada para seleção de produto, envio UE, compatibilidade e preparação de cotação.',
@@ -162,6 +168,7 @@ export const guideCopy = {
     commercialCabinet: 'Planeamento de armário comercial de baterias',
     kitVsCabinet: 'Kit de bateria versus armário ESS C&I',
     cooling: 'ESS arrefecido a ar versus líquido',
+    batteryBoxManual: 'Manual da caixa de bateria JKESS (JKLR & JKLU)',
   },
   sv: {
     desc: 'Öppna en relaterad planeringssida för produktval, EU-frakt, kompatibilitet och offertförberedelse.',
@@ -179,6 +186,7 @@ export const guideCopy = {
     commercialCabinet: 'Planering av kommersiellt batterilagringsskåp',
     kitVsCabinet: 'Batterikit jämfört med C&I ESS-skåp',
     cooling: 'Luftkylt jämfört med vätskekylt ESS',
+    batteryBoxManual: 'JKESS batteribox manual (JKLR & JKLU)',
   },
   da: {
     desc: 'Åbn en relateret planlægningsside for produktvalg, EU-forsendelse, kompatibilitet og tilbudsforberedelse.',
@@ -196,6 +204,7 @@ export const guideCopy = {
     commercialCabinet: 'Planlægning af kommercielt batterilagringskabinet',
     kitVsCabinet: 'Batterisæt kontra C&I ESS-kabinet',
     cooling: 'Luftkølet kontra væskekølet ESS',
+    batteryBoxManual: 'JKESS batteriboks manual (JKLR & JKLU)',
   },
   fi: {
     desc: 'Avaa liittyvä suunnittelusivu tuotteen valintaan, EU-toimitukseen, yhteensopivuuteen ja tarjoukseen.',
@@ -213,6 +222,7 @@ export const guideCopy = {
     commercialCabinet: 'Kaupallisen akkuvarastokaapin suunnittelu',
     kitVsCabinet: 'Akkusarja tai C&I ESS -kaappi',
     cooling: 'Ilmajäähdytteinen tai nestejäähdytteinen ESS',
+    batteryBoxManual: 'JKESS akkukotelon käyttöohje (JKLR & JKLU)',
   },
   pl: {
     desc: 'Otwórz powiązaną stronę planowania wyboru produktu, wysyłki w UE, kompatybilności i oferty.',
@@ -230,6 +240,7 @@ export const guideCopy = {
     commercialCabinet: 'Planowanie komercyjnej szafy bateryjnej',
     kitVsCabinet: 'Zestaw baterii lub szafa ESS C&I',
     cooling: 'ESS chłodzony powietrzem lub cieczą',
+    batteryBoxManual: 'Instrukcja obudowy baterii JKESS (JKLR & JKLU)',
   },
   cs: {
     desc: 'Otevřete související plánovací stránku pro výběr produktu, dopravu v EU, kompatibilitu a nabídku.',
@@ -247,6 +258,7 @@ export const guideCopy = {
     commercialCabinet: 'Plánování komerční bateriové skříně',
     kitVsCabinet: 'Bateriová sada nebo skříň C&I ESS',
     cooling: 'Vzduchem nebo kapalinou chlazený ESS',
+    batteryBoxManual: 'Manuál bateriového boxu JKESS (JKLR & JKLU)',
   },
   sk: {
     desc: 'Otvorte súvisiacu plánovaciu stránku pre výber produktu, dopravu v EÚ, kompatibilitu a ponuku.',
@@ -264,6 +276,7 @@ export const guideCopy = {
     commercialCabinet: 'Plánovanie komerčnej batériovej skrine',
     kitVsCabinet: 'Batériová sada alebo skriňa C&I ESS',
     cooling: 'Vzduchom alebo kvapalinou chladený ESS',
+    batteryBoxManual: 'Manuál batériového boxu JKESS (JKLR & JKLU)',
   },
   hu: {
     desc: 'Nyisson meg egy kapcsolódó tervezési oldalt termékválasztáshoz, EU-s szállításhoz, kompatibilitáshoz és ajánlathoz.',
@@ -281,6 +294,7 @@ export const guideCopy = {
     commercialCabinet: 'Kereskedelmi akkumulátorszekrény tervezése',
     kitVsCabinet: 'Akkumulátor készlet vagy C&I ESS szekrény',
     cooling: 'Léghűtéses vagy folyadékhűtéses ESS',
+    batteryBoxManual: 'JKESS akkumulátorház kézikönyv (JKLR & JKLU)',
   },
   ro: {
     desc: 'Deschideți o pagină de planificare pentru selecția produsului, livrare UE, compatibilitate și ofertă.',
@@ -298,6 +312,7 @@ export const guideCopy = {
     commercialCabinet: 'Planificare dulap comercial de baterii',
     kitVsCabinet: 'Kit baterie sau dulap ESS C&I',
     cooling: 'ESS răcit cu aer sau lichid',
+    batteryBoxManual: 'Manual carcasă baterie JKESS (JKLR & JKLU)',
   },
   bg: {
     desc: 'Отворете свързана страница за избор на продукт, доставка в ЕС, съвместимост и оферта.',
@@ -315,6 +330,7 @@ export const guideCopy = {
     commercialCabinet: 'Планиране на търговски батериен шкаф',
     kitVsCabinet: 'Батериен комплект или C&I ESS шкаф',
     cooling: 'ESS с въздушно или течно охлаждане',
+    batteryBoxManual: 'Ръководство за батерийна кутия JKESS',
   },
   el: {
     desc: 'Ανοίξτε σχετική σελίδα σχεδιασμού για επιλογή προϊόντος, αποστολή ΕΕ, συμβατότητα και προσφορά.',
@@ -332,6 +348,7 @@ export const guideCopy = {
     commercialCabinet: 'Σχεδιασμός εμπορικού ερμαρίου μπαταριών',
     kitVsCabinet: 'Κιτ μπαταρίας ή ερμάριο C&I ESS',
     cooling: 'ESS με αέρα ή υγρή ψύξη',
+    batteryBoxManual: 'Εγχειρίδιο κουτιού μπαταρίας JKESS',
   },
   hr: {
     desc: 'Otvorite povezanu stranicu za odabir proizvoda, EU dostavu, kompatibilnost i pripremu ponude.',
@@ -349,6 +366,7 @@ export const guideCopy = {
     commercialCabinet: 'Planiranje komercijalnog baterijskog ormara',
     kitVsCabinet: 'Baterijski komplet ili C&I ESS ormar',
     cooling: 'ESS hlađen zrakom ili tekućinom',
+    batteryBoxManual: 'Priručnik za JKESS baterijsku kutiju',
   },
   sl: {
     desc: 'Odprite povezano načrtovalno stran za izbiro izdelka, dostavo v EU, združljivost in ponudbo.',
@@ -366,6 +384,7 @@ export const guideCopy = {
     commercialCabinet: 'Načrtovanje komercialne baterijske omare',
     kitVsCabinet: 'Baterijski komplet ali C&I ESS omara',
     cooling: 'ESS z zračnim ali tekočinskim hlajenjem',
+    batteryBoxManual: 'Priročnik za baterijsko ohišje JKESS',
   },
   lt: {
     desc: 'Atidarykite susijusį planavimo puslapį produkto pasirinkimui, ES siuntimui, suderinamumui ir pasiūlymui.',
@@ -383,6 +402,7 @@ export const guideCopy = {
     commercialCabinet: 'Komercinės baterijų spintos planavimas',
     kitVsCabinet: 'Baterijos komplektas arba C&I ESS spinta',
     cooling: 'Oru arba skysčiu aušinama ESS',
+    batteryBoxManual: 'JKESS baterijos korpuso vadovas',
   },
   lv: {
     desc: 'Atveriet saistītu plānošanas lapu produkta izvēlei, ES piegādei, saderībai un piedāvājumam.',
@@ -400,6 +420,7 @@ export const guideCopy = {
     commercialCabinet: 'Komerciāla bateriju skapja plānošana',
     kitVsCabinet: 'Baterijas komplekts vai C&I ESS skapis',
     cooling: 'Ar gaisu vai šķidrumu dzesēta ESS',
+    batteryBoxManual: 'JKESS baterijas korpusa rokasgrāmata',
   },
   et: {
     desc: 'Avage seotud planeerimisleht tootevaliku, EL-i tarne, ühilduvuse ja pakkumise jaoks.',
@@ -417,6 +438,7 @@ export const guideCopy = {
     commercialCabinet: 'Kommertsakukapi planeerimine',
     kitVsCabinet: 'Akukomplekt või C&I ESS kapp',
     cooling: 'Õhk- või vedelikjahutusega ESS',
+    batteryBoxManual: 'JKESS akukorpuse kasutusjuhend',
   },
   ru: {
     desc: 'Откройте связанную страницу для выбора продукта, доставки по ЕС, совместимости и подготовки предложения.',
@@ -434,6 +456,7 @@ export const guideCopy = {
     commercialCabinet: 'Планирование коммерческого батарейного шкафа',
     kitVsCabinet: 'Комплект батареи или шкаф C&I ESS',
     cooling: 'ESS с воздушным или жидкостным охлаждением',
+    batteryBoxManual: 'Руководство по корпусу батареи JKESS',
   },
   uk: {
     desc: 'Відкрийте пов’язану сторінку планування для вибору продукту, доставки в ЄС, сумісності та пропозиції.',
@@ -451,6 +474,7 @@ export const guideCopy = {
     commercialCabinet: 'Планування комерційної батарейної шафи',
     kitVsCabinet: 'Комплект батареї або шафа C&I ESS',
     cooling: 'ESS з повітряним або рідинним охолодженням',
+    batteryBoxManual: 'Посібник корпусу батареї JKESS',
   },
   fa: {
     desc: 'یک صفحه برنامه‌ریزی مرتبط برای انتخاب محصول، ارسال در اتحادیه اروپا، سازگاری و آماده‌سازی پیشنهاد باز کنید.',
@@ -468,6 +492,7 @@ export const guideCopy = {
     commercialCabinet: 'برنامه‌ریزی کابینت تجاری باتری',
     kitVsCabinet: 'کیت باتری یا کابینت C&I ESS',
     cooling: 'ESS با خنک‌کاری هوا یا مایع',
+    batteryBoxManual: 'دفترچه راهنمای جعبه باتری JKESS',
   },
   tr: {
     desc: 'Ürün seçimi, AB sevkiyatı, uyumluluk ve teklif hazırlığı için ilgili planlama sayfasını açın.',
@@ -485,6 +510,7 @@ export const guideCopy = {
     commercialCabinet: 'Ticari batarya depolama kabini planlama',
     kitVsCabinet: 'Batarya kiti veya C&I ESS kabini',
     cooling: 'Hava soğutmalı veya sıvı soğutmalı ESS',
+    batteryBoxManual: 'JKESS batarya kutusu kılavuzu (JKLR & JKLU)',
   },
 }
 
@@ -617,6 +643,11 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
   if (product.slug === 'battery-kit') {
     return [
       {
+        href: '/battery-box-manual',
+        title: guideText(lang, 'batteryBoxManual'),
+        description: guideText(lang, 'desc'),
+      },
+      {
         href: '/europe/lifepo4-battery-kit-europe',
         title: guideText(lang, 'lifepo4Europe'),
         description: guideText(lang, 'desc'),
@@ -637,6 +668,11 @@ export function getProductBuyingGuideLinks(product: Product, lang = 'en'): Produ
 
   if (product.slug === '6u-battery-kit') {
     return [
+      {
+        href: '/battery-box-manual',
+        title: guideText(lang, 'batteryBoxManual'),
+        description: guideText(lang, 'desc'),
+      },
       {
         href: '/rack-battery-enclosures',
         title: guideText(lang, 'rackPlanning'),
@@ -987,12 +1023,15 @@ const productCatalog: Product[] = [
       '1-year warranty for the supplied JKESS hardware',
     ],
     specs: [
+      { key: 'Model Series', value: 'JKLR010D (LCD + BMS) / JKLR015D (Enclosure Only) / JKLR020D (CCS)' },
       { key: 'Product Type', value: 'Battery enclosure and assembly hardware kit' },
+      { key: 'Nominal Voltage', value: '51.2V (16S LiFePO4 assembled configuration)' },
       { key: 'Supported Assembled Capacity', value: '15kWh / 16kWh after compatible cells are installed' },
       { key: 'Battery Cells Included', value: 'No' },
       { key: 'Package Options', value: 'Enclosure Only / Enclosure + LCD + BMS / CCS Version' },
       { key: 'Compatible Cells', value: '280Ah ~ 320Ah LFP (LiFePO4)' },
-      { key: 'Enclosure', value: 'Sheet-metal, IP54-rated design' },
+      { key: 'BMS Option', value: 'JK-PB V19 BMS (200A / 2A active balancing, CAN 2.0 / RS485)' },
+      { key: 'Enclosure', value: 'Galvanized steel sheet, IP54-rated design' },
       { key: 'Dimensions', value: '835 × 400 × 280 mm' },
       { key: 'Weight', value: '~28 kg empty, configuration dependent' },
       { key: 'Mobility', value: '4 heavy-duty caster wheels, 2 with brakes' },
@@ -1063,6 +1102,7 @@ const productCatalog: Product[] = [
       'Supports LFP, NMC, LMO, and LTO battery system designs',
     ],
     specs: [
+      { key: 'Model Series', value: 'HV-BC150 (100A Master) / HV-BC250 (200A Master) / HV-B6U (Slave)' },
       { key: 'Product Type', value: 'High-voltage BMS control hardware' },
       { key: 'Order Scope', value: 'One selected master or slave control box per ordered unit' },
       { key: 'Battery Included', value: 'No' },
@@ -1072,6 +1112,7 @@ const productCatalog: Product[] = [
       { key: 'Current Detection', value: '-300A ~ +300A, ≤1% accuracy' },
       { key: 'Insulation', value: '≥20MΩ, high-voltage interlock' },
       { key: 'Communication', value: 'CAN ×2 / RS485 ×4 / isoSPI daisy-chain' },
+      { key: 'Weight', value: '18.1 kg (HV-BC150) / 22.9 kg (HV-BC250) / 19.7 kg (HV-B6U)' },
       { key: 'Operating Temperature', value: '-25°C ~ +85°C' },
     ],
     images: [
@@ -1203,18 +1244,19 @@ const productCatalog: Product[] = [
       '1-year warranty for the supplied JKESS hardware',
     ],
     specs: [
-      { key: 'Model', value: 'JKLU015' },
+      { key: 'Model', value: 'JKLU010D (LCD + BMS) / JKLU015D (Enclosure Only) / JKLU020D (CCS)' },
       { key: 'Product Type', value: '6U rack battery enclosure and assembly hardware kit' },
       { key: 'Supported Assembled Capacity', value: '15kWh after compatible cells are installed' },
       { key: 'Battery Cells Included', value: 'No' },
-      { key: 'Nominal Voltage', value: '51.2V assembled configuration' },
+      { key: 'Nominal Voltage', value: '51.2V (16S LiFePO4 assembled configuration)' },
       { key: 'Package Options', value: 'Enclosure Only / Enclosure + LCD + BMS / CCS Version' },
       { key: 'Form Factor', value: '6U rack-mount, 19-inch' },
-      { key: 'Cell Chemistry', value: 'LiFePO4 compatible' },
+      { key: 'Cell Chemistry', value: 'LiFePO4 compatible (280Ah ~ 320Ah)' },
+      { key: 'BMS Option', value: 'JK-PB V19 BMS (200A / 2A active balancing, CAN 2.0 / RS485)' },
       { key: 'Communication', value: 'CAN 2.0 / RS485 with compatible BMS option' },
       { key: 'Display', value: 'Optional 4.3-inch LCD touch display' },
       { key: 'Operating Temperature', value: '-20°C ~ 60°C, component dependent' },
-      { key: 'Protection Rating', value: 'IP20 indoor enclosure design' },
+      { key: 'Protection Rating', value: 'Galvanized steel sheet, IP20 indoor enclosure design' },
       { key: 'Dimensions', value: '715 × 472 × 270 mm' },
       { key: 'Weight', value: '~25 kg empty, configuration dependent' },
       { key: 'Warranty', value: '1 year for supplied hardware' },

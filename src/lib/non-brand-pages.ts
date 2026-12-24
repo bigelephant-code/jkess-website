@@ -670,6 +670,16 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
     ],
     related: [
       {
+        href: '/battery-enclosures/15kwh-lifepo4',
+        label: '15kWh LiFePO4 battery enclosure kit',
+        description: 'Review 51.2V 16S 15kWh-class enclosure specifications for compatible 280Ah–320Ah cells.',
+      },
+      {
+        href: '/battery-enclosures/16kwh-lifepo4',
+        label: '16kWh LiFePO4 battery enclosure kit',
+        description: 'Plan a 16kWh-class 51.2V 16S assembly using 314Ah or 320Ah prismatic LiFePO4 cells.',
+      },
+      {
         href: '/rack-battery-enclosures',
         label: '6U rack battery enclosures',
         description: 'Compare rack-mount enclosure requirements for 19-inch cabinets and equipment rooms.',
@@ -854,6 +864,21 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
     ],
     related: [
       {
+        href: '/high-voltage-bms/100a',
+        label: '100A high-voltage BMS control box (HV-BC150)',
+        description: 'Review 100A BCU-B3 master and BMU-H5-16 slave hardware for moderate-current racks.',
+      },
+      {
+        href: '/high-voltage-bms/200a',
+        label: '200A high-voltage BMS control box (HV-BC250)',
+        description: 'Review 200A high-voltage rack control hardware for higher-power C&I ESS projects.',
+      },
+      {
+        href: '/bmu-battery-module',
+        label: 'BMU battery module unit',
+        description: 'Understand what the BMU slave control box measures and reports back to the BCU master.',
+      },
+      {
         href: '/commercial-energy-storage',
         label: 'Commercial energy storage cabinets',
         description: 'Review configurable C&I cabinet capacities, cooling choices, and system scope.',
@@ -862,11 +887,6 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
         href: '/guides/air-cooled-vs-liquid-cooled-ess',
         label: 'Air cooling vs liquid cooling',
         description: 'Compare thermal-management choices for commercial energy storage cabinets.',
-      },
-      {
-        href: '/bmu-battery-module',
-        label: 'BMU battery module unit',
-        description: 'Understand what the BMU slave control box measures and reports back to the BCU master.',
       },
     ],
   },
@@ -941,9 +961,39 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
     ],
     related: [
       {
+        href: '/commercial-ess-cabinet-manufacturer',
+        label: 'Commercial ESS cabinet manufacturer',
+        description: 'Review JKESS factory capacity, 64.3kWh–261kWh cabinet configurations, and B2B supply scope.',
+      },
+      {
         href: '/solutions/commercial-peak-shaving',
         label: 'Commercial peak shaving',
         description: 'Learn what site data is needed to size a battery for demand reduction.',
+      },
+      {
+        href: '/applications/solar-self-consumption-battery-storage',
+        label: 'Solar self-consumption battery storage',
+        description: 'Plan PV-coupled commercial battery storage to maximize daytime solar utilization.',
+      },
+      {
+        href: '/applications/commercial-backup-power-battery-storage',
+        label: 'Commercial backup power battery storage',
+        description: 'Size C&I energy storage cabinets for critical commercial backup loads.',
+      },
+      {
+        href: '/applications/ev-charging-station-battery-storage',
+        label: 'EV charging station battery storage',
+        description: 'Buffer peak EV charging loads with high-voltage commercial ESS cabinets.',
+      },
+      {
+        href: '/applications/warehouse-supermarket-battery-storage',
+        label: 'Warehouse & supermarket battery storage',
+        description: 'Reduce cold-chain and retail peak demand charges with configured ESS cabinets.',
+      },
+      {
+        href: '/applications/factory-energy-storage-system',
+        label: 'Factory energy storage system',
+        description: 'See how manufacturing load profiles drive cabinet capacity, PCS power, and dispatch rules.',
       },
       {
         href: '/guides/air-cooled-vs-liquid-cooled-ess',
@@ -954,11 +1004,6 @@ const baseNonBrandLandingPages: NonBrandLandingPage[] = [
         href: '/ess-cooling-system',
         label: 'ESS cooling system selection',
         description: 'Match the cooling method to duty cycle, climate, service access, and lifecycle targets.',
-      },
-      {
-        href: '/applications/factory-energy-storage-system',
-        label: 'Factory energy storage system',
-        description: 'See how manufacturing load profiles drive cabinet capacity, PCS power, and dispatch rules.',
       },
     ],
   },
@@ -2873,21 +2918,21 @@ const searchConsoleLandingPages: NonBrandLandingPage[] = [
     image: '/images/downloads-banner-bg.webp',
     highlights: [
       { label: 'Primary search', value: 'JKESS battery box manual' },
-      { label: 'Covered products', value: 'Caster battery box and 6U rack kit' },
-      { label: 'Document types', value: 'Manuals, specifications, LCD, BMS support' },
-      { label: 'Next step', value: 'Download files or request confirmation' },
+      { label: 'Covered models', value: 'JKLR010D/015D/020D & JKLU010D/015D/020D' },
+      { label: 'Platform & BMS', value: '51.2V 16S LiFePO4 · JK-PB V19 BMS' },
+      { label: 'Next step', value: 'Download files or order enclosure kits' },
     ],
     sections: [
       {
         title: 'Which manual should a battery box buyer use?',
         paragraphs: [
-          'Use the roller lithium battery sheet metal kit manual for the floor-standing caster battery enclosure route. Use the 6U lithium battery kit specification when the project is based on a 19-inch rack-mount battery module.',
-          'If the project also includes LCD, BMS, communication accessories, or high-voltage control hardware, review the accessory and high-voltage downloads together with the product page.',
+          'Use the roller lithium battery sheet metal kit manual for the floor-standing caster battery enclosure series (JKLR010D with LCD + JK-PB V19 BMS, JKLR015D enclosure-only, and JKLR020D CCS version). Use the 6U lithium battery kit specification for the 19-inch rack-mount 51.2V 16S series (JKLU010D, JKLU015D, and JKLU020D).',
+          'If the project also includes 4.3-inch LCD displays, JK-PB V19 BMS communication settings (CAN / RS485), or high-voltage BCU-B3 / BMU-H5-16 (HV-BC150 / HV-BC250 / HV-B6U) control hardware, review the accessory and high-voltage downloads together with the product page.',
         ],
         bullets: [
-          'Check the product form factor before downloading: floor-standing caster box or 6U rack enclosure.',
-          'Confirm cell dimensions, BMS option, LCD requirement, inverter protocol, and cable route before assembly.',
-          'Use the Downloads page when searching for JKESS battery box manual, JK BA424S manual, or battery kit datasheet terms.',
+          'Match your model code before downloading: JKLR010D/015D/020D (caster galvanized steel sheet box) or JKLU010D/015D/020D (6U rack enclosure).',
+          'Confirm 16S 280Ah–320Ah LiFePO4 cell dimensions, JK-PB V19 BMS option, LCD requirement, inverter CAN/RS485 protocol, and cable route before assembly.',
+          'Use the Downloads page when searching for JKESS battery box manual, JKLR/JKLU specification, JK BA424S manual, or battery kit datasheet terms.',
         ],
       },
       {

@@ -15,8 +15,10 @@ import {
   getLocalizedProductPageContent,
 } from '@/lib/product-localizations'
 import {
+  buildRobotsMetadata,
   canonicalSeoPath,
   isSeoLocaleIndexable,
+  ogImageForProduct,
   pageLanguageAlternates,
   productIndexableSeoLocales,
 } from '@/lib/seo'
@@ -140,6 +142,8 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
   const fullTitle = `${product.name} | ${product.categoryLabel} | JKESS`
   const title = fullTitle.length > 60 ? `${product.name} | JKESS` : fullTitle
 
+  const ogImageUrl = absoluteUrl(ogImageForProduct(sourceProduct.slug))
+
   return {
     title,
     description,
@@ -148,28 +152,26 @@ export async function generateMetadata(props: { params: Promise<{ lang: string; 
       canonical: absoluteUrl(canonicalPath),
       languages: productLanguageAlternates(sourceProduct),
     },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: {
-        index: indexable,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: buildRobotsMetadata(indexable),
     openGraph: {
       title: `${product.name} | JKESS`,
       description,
       url: absoluteUrl(canonicalPath),
       type: 'website',
-      images: product.images[0] ? [absoluteUrl(product.images[0])] : [],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${product.name} | JKESS`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${product.name} | JKESS`,
       description,
-      images: product.images[0] ? [absoluteUrl(product.images[0])] : [],
+      images: [ogImageUrl],
     },
   }
 }

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       'energy storage datasheet',
       'ESS technical documents',
     ],
-    image: '/images/downloads-banner-bg.webp',
+    image: '/images/og/og-battery-enclosures.jpg',
     indexableLocales: coreLocalizedSeoLocales,
   })
 }

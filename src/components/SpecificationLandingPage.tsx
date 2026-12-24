@@ -5,9 +5,11 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import type { NonBrandLandingPage } from '@/lib/non-brand-pages'
 import { getProductBySlug } from '@/lib/products'
 import {
+  buildRobotsMetadata,
   canonicalSeoPath,
   isSeoLocaleIndexable,
   localizedSeoPath,
+  ogImageForPath,
   pageLanguageAlternates,
   specificationPageIndexableSeoLocales,
 } from '@/lib/seo'
@@ -31,6 +33,8 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
   const canonical = absoluteUrl(canonicalSeoPath(lang, path, specificationPageIndexableSeoLocales))
   const indexable = isSeoLocaleIndexable(lang, specificationPageIndexableSeoLocales)
 
+  const ogImageUrl = absoluteUrl(ogImageForPath(page.path, page.kind))
+
   return {
     // Honour the short SERP-title override the page type already carries; the
     // on-page H1 keeps the longer descriptive `title`.
@@ -41,16 +45,7 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
       canonical,
       languages: pageLanguageAlternates(path, specificationPageIndexableSeoLocales),
     },
-    robots: {
-      index: indexable,
-      follow: true,
-      googleBot: {
-        index: indexable,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: buildRobotsMetadata(indexable),
     openGraph: {
       type: 'website',
       title: page.title,
@@ -58,7 +53,7 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
       url: canonical,
       images: [
         {
-          url: absoluteUrl(page.image),
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: page.title,
@@ -69,7 +64,7 @@ export function buildSpecificationMetadata(page: NonBrandLandingPage, lang: stri
       card: 'summary_large_image',
       title: page.title,
       description: page.description,
-      images: [absoluteUrl(page.image)],
+      images: [ogImageUrl],
     },
   }
 }
@@ -130,7 +125,7 @@ function specificationJsonLd(page: NonBrandLandingPage, lang: string) {
         publisher: { '@id': organizationId },
         mainEntityOfPage: url,
         datePublished: '2026-06-28',
-        dateModified: '2026-06-30',
+        dateModified: '2026-12-25',
       },
       {
         '@type': 'BreadcrumbList',

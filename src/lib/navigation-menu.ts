@@ -45,6 +45,7 @@ export const navigationGroups: NavigationGroup[] = [
     href: '/news',
     description: 'Technical guides, engineering references, and product documentation.',
     items: [
+      { label: 'Battery Box Manual', href: '/battery-box-manual', description: 'Official JKLR/JKLU 51.2V enclosure manuals, specs, and setup guides.' },
       { label: 'Technical Guides', href: '/news', description: 'JKESS original guides and clearly labeled external sources.' },
       { label: 'Downloads', href: '/downloads', description: 'Product manuals, datasheets, and technical documents.' },
       { label: 'EU Compliance', href: '/eu-compliance', description: 'Documentation, certification-scope, and EU project review notes.' },

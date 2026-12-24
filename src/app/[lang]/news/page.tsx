@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       'LiFePO4 cell selection',
       'energy storage sources',
     ],
-    image: '/images/news-featured-energy-storage.jpg',
+    image: '/images/og/og-guides.jpg',
   })
 }
 

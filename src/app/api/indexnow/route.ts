@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getIndexNowEndpoint, getIndexNowKey, getIndexNowKeyLocation, isSameSiteUrl } from '@/lib/indexnow'
 import { siteUrl } from '@/lib/site'
@@ -21,8 +22,29 @@ function normalizeSubmittedUrl(value: unknown) {
   return absolute
 }
 
+function secretsMatch(provided: string, expected: string): boolean {
+  const providedBuf = Buffer.from(provided, 'utf8')
+  const expectedBuf = Buffer.from(expected, 'utf8')
+  if (providedBuf.length !== expectedBuf.length) return false
+  return timingSafeEqual(providedBuf, expectedBuf)
+}
+
+function extractRequestSecret(request: Request, bodySecret?: string): string {
+  const authHeader = request.headers.get('authorization')?.trim()
+  if (authHeader?.toLowerCase().startsWith('bearer ')) {
+    return authHeader.slice(7).trim()
+  }
+  const headerSecret = request.headers.get('x-indexnow-secret')?.trim()
+  if (headerSecret) return headerSecret
+  return typeof bodySecret === 'string' ? bodySecret.trim() : ''
+}
+
 export async function POST(request: Request) {
   const submitSecret = process.env.INDEXNOW_SUBMIT_SECRET?.trim()
+  if (!submitSecret) {
+    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
+  }
+
   let body: IndexNowRequestBody
 
   try {
@@ -31,11 +53,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 })
   }
 
-  if (submitSecret) {
-    const headerSecret = request.headers.get('x-indexnow-secret')?.trim()
-    if (headerSecret !== submitSecret && body.secret !== submitSecret) {
-      return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
-    }
+  const providedSecret = extractRequestSecret(request, body.secret)
+  if (!providedSecret || !secretsMatch(providedSecret, submitSecret)) {
+    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
   }
 
   const candidates = [
@@ -45,7 +65,7 @@ export async function POST(request: Request) {
   const urlList = Array.from(new Set(candidates
     .map(normalizeSubmittedUrl)
     .filter((value): value is string => Boolean(value))))
-    .slice(0, 100)
+    .slice(0, 1000)
 
   if (!urlList.length) {
     return NextResponse.json(

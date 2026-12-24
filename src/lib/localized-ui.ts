@@ -7,8 +7,165 @@ export function getLocalizedGuide(lang: string): GuideCopy {
   return guideCopy[lang as keyof typeof guideCopy] || guideCopy.en
 }
 
+const localizedSectionUiByLang: Partial<Record<string, {
+  requestSupport: string
+  viewDownloads: string
+  beforeQuote: string
+  prepareInputs: string
+  startInquiry: string
+  relevantProducts: string
+  viewProductDetails: string
+  faqEyebrow: string
+  faqTitle: string
+  relatedPages: string
+  browseProducts: string
+  requestProjectQuote: string
+}>> = {
+  de: {
+    requestSupport: 'Konfigurationsberatung anfragen',
+    viewDownloads: 'Technische Downloads ansehen',
+    beforeQuote: 'Vor der Angebotsanfrage',
+    prepareInputs: 'Projektdaten vorbereiten',
+    startInquiry: 'Technische Anfrage starten',
+    relevantProducts: 'Passende Produkte',
+    viewProductDetails: 'Produktdetails ansehen',
+    faqEyebrow: 'Häufig gestellte Fragen',
+    faqTitle: 'Fragen zur Auswahl',
+    relatedPages: 'Weiterführende Technikseiten',
+    browseProducts: 'Passende Produkte ansehen',
+    requestProjectQuote: 'Projektangebot anfordern',
+  },
+  nl: {
+    requestSupport: 'Configuratieadvies aanvragen',
+    viewDownloads: 'Technische downloads bekijken',
+    beforeQuote: 'Voor uw offerteaanvraag',
+    prepareInputs: 'Projectgegevens voorbereiden',
+    startInquiry: 'Technische aanvraag starten',
+    relevantProducts: 'Relevante producten',
+    viewProductDetails: 'Productdetails bekijken',
+    faqEyebrow: 'Veelgestelde vragen',
+    faqTitle: 'Selectievragen',
+    relatedPages: 'Gerelateerde technische pagina’s',
+    browseProducts: 'Bijpassende producten bekijken',
+    requestProjectQuote: 'Projectofferte aanvragen',
+  },
+  fr: {
+    requestSupport: 'Demander une aide à la configuration',
+    viewDownloads: 'Voir les téléchargements techniques',
+    beforeQuote: 'Avant de demander un devis',
+    prepareInputs: 'Préparer les données du projet',
+    startInquiry: 'Démarrer une demande technique',
+    relevantProducts: 'Produits correspondants',
+    viewProductDetails: 'Voir la fiche produit',
+    faqEyebrow: 'Questions fréquentes',
+    faqTitle: 'Questions de sélection',
+    relatedPages: 'Pages techniques associées',
+    browseProducts: 'Parcourir les produits associés',
+    requestProjectQuote: 'Demander un devis projet',
+  },
+  es: {
+    requestSupport: 'Solicitar soporte de configuración',
+    viewDownloads: 'Ver descargas técnicas',
+    beforeQuote: 'Antes de solicitar cotización',
+    prepareInputs: 'Preparar datos del proyecto',
+    startInquiry: 'Iniciar consulta técnica',
+    relevantProducts: 'Productos relevantes',
+    viewProductDetails: 'Ver detalles del producto',
+    faqEyebrow: 'Preguntas frecuentes',
+    faqTitle: 'Preguntas de selección',
+    relatedPages: 'Páginas técnicas relacionadas',
+    browseProducts: 'Explorar productos relacionados',
+    requestProjectQuote: 'Solicitar cotización de proyecto',
+  },
+  it: {
+    requestSupport: 'Richiedi supporto configurazione',
+    viewDownloads: 'Vedi download tecnici',
+    beforeQuote: 'Prima di richiedere un preventivo',
+    prepareInputs: 'Prepara i dati di progetto',
+    startInquiry: 'Avvia richiesta tecnica',
+    relevantProducts: 'Prodotti pertinenti',
+    viewProductDetails: 'Vedi dettagli prodotto',
+    faqEyebrow: 'Domande frequenti',
+    faqTitle: 'Domande sulla selezione',
+    relatedPages: 'Pagine tecniche correlate',
+    browseProducts: 'Sfoglia i prodotti compatibili',
+    requestProjectQuote: 'Richiedi preventivo di progetto',
+  },
+  pl: {
+    requestSupport: 'Poproś o wsparcie konfiguracji',
+    viewDownloads: 'Zobacz dokumentację techniczną',
+    beforeQuote: 'Przed zapytaniem o wycenę',
+    prepareInputs: 'Przygotuj dane projektu',
+    startInquiry: 'Rozpocznij zapytanie techniczne',
+    relevantProducts: 'Powiązane produkty',
+    viewProductDetails: 'Zobacz szczegóły produktu',
+    faqEyebrow: 'Często zadawane pytania',
+    faqTitle: 'Pytania dotyczące doboru',
+    relatedPages: 'Powiązane strony techniczne',
+    browseProducts: 'Przeglądaj pasujące produkty',
+    requestProjectQuote: 'Poproś o wycenę projektu',
+  },
+  sv: {
+    requestSupport: 'Begär konfigurationsstöd',
+    viewDownloads: 'Visa tekniska nedladdningar',
+    beforeQuote: 'Innan du begär offert',
+    prepareInputs: 'Förbered projektdata',
+    startInquiry: 'Starta teknisk förfrågan',
+    relevantProducts: 'Relevanta produkter',
+    viewProductDetails: 'Visa produktdetaljer',
+    faqEyebrow: 'Vanliga frågor',
+    faqTitle: 'Urvalsfrågor',
+    relatedPages: 'Relaterade tekniksidor',
+    browseProducts: 'Bläddra bland produkter',
+    requestProjectQuote: 'Begär projektoffert',
+  },
+  cs: {
+    requestSupport: 'Požádat o podporu konfigurace',
+    viewDownloads: 'Zobrazit technické dokumenty',
+    beforeQuote: 'Před žádostí o nabídku',
+    prepareInputs: 'Připravte údaje projektu',
+    startInquiry: 'Zahájit technický dotaz',
+    relevantProducts: 'Související produkty',
+    viewProductDetails: 'Zobrazit detail produktu',
+    faqEyebrow: 'Často kladené otázky',
+    faqTitle: 'Otázky k výběru',
+    relatedPages: 'Související technické stránky',
+    browseProducts: 'Procházet odpovídající produkty',
+    requestProjectQuote: 'Vyžádat nabídku projektu',
+  },
+  pt: {
+    requestSupport: 'Pedir apoio de configuração',
+    viewDownloads: 'Ver transferências técnicas',
+    beforeQuote: 'Antes de pedir cotação',
+    prepareInputs: 'Preparar dados do projeto',
+    startInquiry: 'Iniciar pedido técnico',
+    relevantProducts: 'Produtos relevantes',
+    viewProductDetails: 'Ver detalhes do produto',
+    faqEyebrow: 'Perguntas frequentes',
+    faqTitle: 'Questões de seleção',
+    relatedPages: 'Páginas técnicas relacionadas',
+    browseProducts: 'Explorar produtos compatíveis',
+    requestProjectQuote: 'Pedir cotação de projeto',
+  },
+  ro: {
+    requestSupport: 'Solicită suport configurare',
+    viewDownloads: 'Vezi documentația tehnică',
+    beforeQuote: 'Înainte de a solicita o ofertă',
+    prepareInputs: 'Pregătește datele proiectului',
+    startInquiry: 'Începe o cerere tehnică',
+    relevantProducts: 'Produse relevante',
+    viewProductDetails: 'Vezi detaliile produsului',
+    faqEyebrow: 'Întrebări frecvente',
+    faqTitle: 'Întrebări de selecție',
+    relatedPages: 'Pagini tehnice asociate',
+    browseProducts: 'Explorează produsele potrivite',
+    requestProjectQuote: 'Solicită ofertă de proiect',
+  },
+}
+
 export function getLocalizedUiCopy(lang: string) {
   const guide = getLocalizedGuide(lang)
+  const sectionUi = localizedSectionUiByLang[lang]
 
   if (lang === 'en') {
     return {
@@ -110,8 +267,8 @@ export function getLocalizedUiCopy(lang: string) {
     showAllDocuments: guide.europe,
     showDocuments: guide.europe,
     nextStep: guide.quote,
-    browseProducts: guide.lifepo4Europe,
-    requestProjectQuote: guide.quote,
+    browseProducts: sectionUi?.browseProducts ?? guide.lifepo4Europe,
+    requestProjectQuote: sectionUi?.requestProjectQuote ?? guide.quote,
     noMatchingDocuments: guide.europe,
     tryAnotherDocument: guide.desc,
     documentsAvailable: guide.europe,
@@ -154,18 +311,18 @@ export function getLocalizedUiCopy(lang: string) {
     euCompliance: guide.enclosureEu,
     qualityManufacturing: guide.quote,
     requestQuote: guide.quote,
-    relevantProducts: guide.lifepo4Europe,
-    viewProductDetails: guide.quote,
-    requestSupport: guide.quote,
-    viewDownloads: guide.europe,
-    beforeQuote: guide.quote,
-    prepareInputs: guide.enclosureEu,
+    relevantProducts: sectionUi?.relevantProducts ?? guide.lifepo4Europe,
+    viewProductDetails: sectionUi?.viewProductDetails ?? guide.quote,
+    requestSupport: sectionUi?.requestSupport ?? guide.quote,
+    viewDownloads: sectionUi?.viewDownloads ?? guide.europe,
+    beforeQuote: sectionUi?.beforeQuote ?? guide.quote,
+    prepareInputs: sectionUi?.prepareInputs ?? guide.enclosureEu,
     prepareInputsBody: guide.desc,
-    startInquiry: guide.quote,
+    startInquiry: sectionUi?.startInquiry ?? guide.quote,
     continueSpec: guide.desc,
-    faqEyebrow: guide.europe,
-    faqTitle: guide.quote,
-    relatedPages: guide.europe,
+    faqEyebrow: sectionUi?.faqEyebrow ?? guide.europe,
+    faqTitle: sectionUi?.faqTitle ?? guide.quote,
+    relatedPages: sectionUi?.relatedPages ?? guide.europe,
     destinationCountry: guide.enclosureEu,
     estimatedQuantity: guide.quote,
     projectTimeline: guide.quote,
@@ -233,7 +390,8 @@ export function localizedNavItem(lang: string, label: string, href: string, desc
   const lower = `${label} ${href}`.toLowerCase()
   let localizedLabel = guide.europe
 
-  if (lower.includes('battery-enclosure') || lower.includes('48v')) localizedLabel = guide.enclosureEu
+  if (lower.includes('battery-box-manual')) localizedLabel = guide.batteryBoxManual
+  else if (lower.includes('battery-enclosure') || lower.includes('48v')) localizedLabel = guide.enclosureEu
   else if (lower.includes('rack') || lower.includes('6u')) localizedLabel = guide.rackPlanning
   else if (lower.includes('high-voltage') || lower.includes('bcu')) localizedLabel = guide.hvEss
   else if (lower.includes('commercial') || lower.includes('cabinet') || lower.includes('peak')) localizedLabel = guide.commercialEurope

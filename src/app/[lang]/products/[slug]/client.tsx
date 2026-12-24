@@ -515,12 +515,23 @@ export function ProductDetailClient({
             <h2 className="text-xl md:text-2xl font-bold text-gray-900">{t('product.technicalSpecs', 'Technical Specifications')}</h2>
           </div>
           <div className="border border-gray-200 rounded-2xl overflow-hidden">
-            {product.specs.map((spec, index) => (
-              <div key={`${spec.key}-${spec.value}`} className={`flex justify-between items-center gap-6 px-5 md:px-8 py-4 ${index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
-                <span className="text-gray-500 text-sm">{spec.key}</span>
-                <span className="text-gray-900 text-sm font-medium text-right">{spec.value}</span>
-              </div>
-            ))}
+            <table className="w-full border-collapse text-left">
+              <caption className="sr-only">
+                {product.name} {t('product.technicalSpecs', 'Technical Specifications')}
+              </caption>
+              <tbody>
+                {product.specs.map((spec, index) => (
+                  <tr key={`${spec.key}-${spec.value}`} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                    <th scope="row" className="px-5 md:px-8 py-4 text-gray-500 text-sm font-normal align-top">
+                      {spec.key}
+                    </th>
+                    <td className="px-5 md:px-8 py-4 text-gray-900 text-sm font-medium text-right align-top">
+                      {spec.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

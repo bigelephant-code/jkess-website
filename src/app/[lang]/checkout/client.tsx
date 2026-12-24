@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { ArrowLeft, CheckCircle, ExternalLink, Loader2, Lock, RefreshCw } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
 import { Reveal } from '@/components/ScrollReveal'
+import GoogleCustomerReviewsOptIn from '@/components/GoogleCustomerReviewsOptIn'
 import { useI18n } from '@/i18n/client'
 import { localizedPath } from '@/lib/lang'
 import { ga4Items, trackEvent } from '@/lib/analytics'
@@ -471,6 +472,11 @@ export default function CheckoutPage() {
   if (submitted) {
     return (
       <div className="min-h-screen bg-black pt-24 pb-16 flex items-center justify-center px-6">
+        <GoogleCustomerReviewsOptIn
+          orderId={invoiceNumber}
+          email={formData.email}
+          deliveryCountry={formData.countryCode}
+        />
         <div className="text-center max-w-lg">
           <CheckCircle size={64} className="mx-auto mb-6 text-green-400" />
           <h1 className="text-3xl font-bold text-white mb-3">{t('checkout.paymentSuccessful')}</h1>
